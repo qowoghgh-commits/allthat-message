@@ -3,7 +3,7 @@
 // 메시지 원문(src)·메시지함·보낸 사람·전화번호는 올리지 않고, 글자는 올리기 전에 이름·전화번호를 ○○○로 가려요.
 // 저장 위치: users/{내 uid}/events/{일정 id}  (firestore.rules 로 본인만 읽고 쓰기)
 
-const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+const SDK = 'https://www.gstatic.com/firebasejs/12.8.0/';
 const B = window.allthatBridge;
 const CFG = window.ALLTHAT_FIREBASE;
 const OWNER = 'allthat-web-owner';            // 이 브라우저의 일정이 어느 계정 것인지
@@ -177,6 +177,20 @@ async function start() {
       clearTimeout(timer); if (user && ready) await push();
       await A.signOut(auth);
       if (clearLocal) { resetLocalAll(); try { localStorage.removeItem(OWNER); } catch (e) {} }
+    },
+  };
+  // 🔑 구글 로그인으로 Gemini 쓰기 (키 없음): Firebase AI Logic(Gemini Developer API)을 거쳐 부름
+  //    로그인한 사람만 앱에서 부르게 함 · 보내는 글은 앱이 이미 이름·전화번호를 가린 것
+  let aiMod = null, aiInst = null;
+  window.allthatAI = {
+    ok: () => !!user,
+    async generate(prompt, o = {}) {
+      if (!user) throw new Error('nologin');
+      if (!aiMod) aiMod = await import(SDK + 'firebase-ai.js');
+      if (!aiInst) aiInst = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
+      const m = aiMod.getGenerativeModel(aiInst, { model: o.model || 'gemini-2.5-flash', generationConfig: o.generationConfig || {} });
+      const r = await m.generateContent(prompt);
+      return r.response.text();
     },
   };
   B.cloudUi(auth.currentUser ? 'sync' : 'out');

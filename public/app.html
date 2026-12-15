@@ -1190,6 +1190,26 @@ header h1::before{content:"📬";font-size:28px;margin-right:8px;vertical-align:
 .ai-auto .o{color:var(--faint);text-decoration:line-through}
 .ai-auto .x{flex:1;min-width:0}
 .ai-key{flex:1;min-width:180px;font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px}
+/* 🤖 Gemini 정리 탭 (AI판) */
+.gm-wrap{max-width:900px}
+.gm-steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}
+@media (max-width:760px){.gm-steps{grid-template-columns:minmax(0,1fr)}}
+.gm-step{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.gm-step h4{margin:0 0 6px;font-size:14px;color:#6b4fd8}
+.gm-step textarea{width:100%;box-sizing:border-box;min-height:90px;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);resize:vertical}
+.gm-step .ai-acts{margin-top:6px}
+.gm-sec{margin:16px 0 6px;font-size:15px;display:flex;align-items:center;gap:8px}
+.ai-cmp.gm{border-left-color:#2e9e5b}
+.ai-cmp.gm.k-chg{border-left-color:#6b4fd8}.ai-cmp.gm.k-tent{border-left-color:#d49a1b}.ai-cmp.gm.k-cancel{border-left-color:#d9363e}
+.ai-cmp.gm.k-past,.ai-cmp.gm.k-not{border-left-color:#b9b8b2}.ai-cmp.gm.k-rule{border-left-color:#c2580a}
+.gm-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gm-top .gm-ti{font-size:15px;overflow-wrap:anywhere}
+.gm-st{font-size:11.5px;font-weight:800;border-radius:999px;padding:0 8px;line-height:20px;white-space:nowrap;background:#e6f4ec;color:#2e7d4f}
+.gm-st.k-chg{background:#f0ecfd;color:#6b4fd8}.gm-st.k-tent{background:#fff6dd;color:#9a6a00}.gm-st.k-cancel{background:#fde8e8;color:#c22a32}
+.gm-st.k-past,.gm-st.k-not{background:#f1f1ef;color:#6b6a64}.gm-st.k-rule{background:#fff1e3;color:#c2580a}
+.gm-rule{font-size:13px;margin-top:6px;font-weight:700}
+.gm-rule.same{color:#2e7d4f}.gm-rule.diff,.gm-rule.only{color:#c2580a}.gm-rule.none{color:#6b4fd8}
+.gm-src summary{cursor:pointer;font-size:12.5px;color:var(--faint);margin-top:6px}
 /* 📬 일정 알림판 (#board) */
 body.board-mode{background:#f7f7f5;padding:0;margin:0;font-size:var(--bfs,14px);overflow:hidden}
 body.board-mode > *:not(#boardRoot):not(#toast):not(#nBanner):not(script):not(dialog){display:none!important}
@@ -1308,21 +1328,21 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
 .lmode button.on{background:var(--text);color:var(--bg);font-weight:700}
 .hz{display:flex;align-items:baseline;gap:8px;margin:18px 0 2px;padding-bottom:4px;border-bottom:2px solid var(--line);font-family:"BM JUA_TTF","BM JUA_OTF","배달의민족 주아","BM Jua","Jua","Malgun Gothic",sans-serif;font-size:19px;color:var(--text)}
 .hz b{font-family:"Malgun Gothic",sans-serif;font-size:13px;color:var(--muted);background:var(--hover);border-radius:999px;padding:0 8px}
-/* 📅 월 구분 띠: 달이 바뀌는 곳마다 · 넓은 화면에서는 내려도 위에 붙어 있음 */
 .mbar{display:flex;align-items:baseline;gap:10px;margin:16px 0 4px;padding:7px 14px;background:var(--hover);border:1px solid var(--line);border-radius:10px;z-index:6}
 .mbar .mb-name{font-family:"BM JUA_TTF","BM JUA_OTF","배달의민족 주아","BM Jua","Jua","Malgun Gothic",sans-serif;font-size:17px;color:var(--text)}
 .mbar .mb-cnt{font-size:12.5px;color:var(--muted)}
 .mbar .mb-emo{font-size:17px}
-/* 펼친 카드 맨 위 줄: 누르면 접힘 */
-.evrow-open .card-head{cursor:pointer}
-.evrow-open .card-head:hover{background:var(--hover);border-radius:8px}
-/* 달마다 다른 색: 왼쪽 굵은 띠 + 옅은 바탕 + 달 이름 색 (옆 달끼리 헷갈리지 않게) */
 .mbar{border-left-width:6px;border-radius:0 10px 10px 0}
 .mb-m1{--mc:#3b82c4}.mb-m2{--mc:#6a5acd}.mb-m3{--mc:#3f9b5a}.mb-m4{--mc:#d6538a}.mb-m5{--mc:#e0782f}.mb-m6{--mc:#2e9e8f}
 .mb-m7{--mc:#1f8fc9}.mb-m8{--mc:#d9534f}.mb-m9{--mc:#c98a1b}.mb-m10{--mc:#b5562b}.mb-m11{--mc:#8a6d3b}.mb-m12{--mc:#2f7d4f}
 .mbar[class*="mb-m"]{border-color:color-mix(in srgb,var(--mc) 35%,transparent);border-left-color:var(--mc);background:color-mix(in srgb,var(--mc) 12%,var(--panel,#fff))}
 .mbar[class*="mb-m"] .mb-name{color:var(--mc)}
 @media (min-width:701px){.mbar{position:sticky;top:var(--mbar-top,64px)}.mbar ~ .day:not(.day-s) .day-lbl{top:calc(var(--mbar-top,64px) + 50px)!important}}
+/* 펼친 카드 맨 위 줄: 누르면 접힘 */
+.evrow-open .card-head{cursor:pointer}
+.evrow-open .card-head:hover{background:var(--hover);border-radius:8px}
+.bk-dot{color:#e03131;font-size:10px;margin-left:3px;vertical-align:top}
+.bk-dot[hidden]{display:none}
 .evtable tr.mrow td{background:var(--hover);font-weight:700;font-size:13.5px;padding:6px 10px;border-top:2px solid var(--line)}
 .hz .linkbtn{margin-left:auto;font-family:"Malgun Gothic",sans-serif}
 .hz-more{width:100%;justify-content:center;border:1px dashed var(--line);border-radius:10px;background:var(--bg);color:var(--muted);cursor:pointer;padding:10px;font-size:16px}
@@ -1455,6 +1475,109 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
 .ref-mini button:hover{background:var(--hover);color:var(--text)}
 .ref-mini i{font-style:normal;color:var(--faint);font-size:12px}
 .ref-mini:first-child{margin-top:0}
+
+/* ===================== 12.14 디자인 정리 (①~⑦) ===================== */
+/* ③ 뜻이 있는 색 · 글자 단계 (12 / 14 / 16 / 20) */
+:root{--sig-today:#1f63c6;--sig-today-s:#e7f0fd;--sig-soon:#b4560b;--sig-soon-s:#fff1e0;--sig-late:#c23f3a;--sig-late-s:#fde8e6;--ok:#2b8a3e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sig-today:#8fc0ff;--sig-today-s:#16304f;--sig-soon:#f2b866;--sig-soon-s:#3a2a16;--sig-late:#ff8a78;--sig-late-s:#3c221e;--ok:#6fcf9f}}
+:root[data-theme="dark"]{--sig-today:#8fc0ff;--sig-today-s:#16304f;--sig-soon:#f2b866;--sig-soon-s:#3a2a16;--sig-late:#ff8a78;--sig-late-s:#3c221e;--ok:#6fcf9f}
+/* ① 머리말: 오늘 날짜·시각·날씨 */
+.hnow{display:flex;align-items:baseline;gap:8px;margin-right:8px;font-size:14px;color:var(--muted);white-space:nowrap}
+.hnow b{color:var(--text);font-size:15px;font-weight:700}
+.hnow #wxText:empty{display:none}
+#quoteLine{margin-bottom:10px;min-height:0;padding:6px 12px;font-size:14px}
+#quoteLine[hidden]{display:none}
+/* ⑦ 설정 단추: ⚙ + 알림이 켜져 있으면 초록 점 */
+#bellIco{position:relative}
+#bellIco[data-on="1"]::after{content:"";position:absolute;right:-3px;top:-1px;width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--bg)}
+/* ① 도구 줄 1줄: 분류·출처는 「☰ 필터 ▾」 안에 */
+.lhead .lh2{display:none}
+.lhead .lh2.open{display:flex;padding:8px 10px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.fbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:inherit;font-size:14px;font-weight:600;color:var(--text);cursor:pointer;white-space:nowrap;flex:none}
+.fbtn:hover{background:var(--hover)}
+.fbtn.on{border-color:var(--accent);color:var(--accent)}
+.fbtn i{font-style:normal;font-size:12px;background:var(--accent);color:#fff;border-radius:999px;padding:0 6px;line-height:18px}
+.lh1 .fsearch{flex:1 1 160px;min-width:0}
+/* ① 묶음 머리 */
+.hz{font-size:17px;margin-top:18px}
+/* ② 일정 한 줄 */
+.evrow{gap:10px;padding:8px 12px;min-height:44px}
+.evrow .er-ico{display:none}
+.evrow .er-title{font-size:16px;font-weight:700}
+.evrow .er-key{min-width:86px;font-size:14px}
+.evrow .er-slot{font-size:13.5px;color:var(--muted)}
+.evrow .er-src{opacity:.35;font-size:12px;transition:opacity .15s}
+.evrow:hover .er-src,.evrow:focus-within .er-src{opacity:.9}
+.evrow .er-chk input{width:20px;height:20px;cursor:pointer}
+.evrow.is-done .er-title{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.er-dd.d0{background:var(--sig-today-s);color:var(--sig-today)}
+.er-dd.near{background:var(--sig-soon-s);color:var(--sig-soon)}
+.er-dd.past{background:var(--sig-late-s);color:var(--sig-late)}
+.day.today .er-dd.lbl-today{display:none}
+/* ④ 옆 칸: 이번 주 마감 진행 막대 · 미니 달력 점 */
+.urgent{border-color:var(--line);background:var(--panel2)}
+.wkbox .urgent-h{font-size:17px}
+.wkbox .urgent-h b{background:var(--ok);color:#fff}
+.wkbar{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:2px 2px 8px}
+.wkbar i{display:block;height:100%;background:var(--ok);border-radius:999px}
+.wk-sub{font-size:12.5px;font-weight:700;color:var(--muted);margin:2px 2px 2px}
+.mdots .mplus{font-style:normal;font-size:11px;line-height:8px;color:var(--muted);font-weight:700}
+/* ⑤ 할 일 탭: 넓은 화면에서 여러 열 */
+.todo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;align-items:start}
+/* ⑥ 카드 · 편집 창 */
+.slot-more{font-size:12px;opacity:.7}
+.slot-more:hover{opacity:1}
+@media (min-width:1000px){
+  #dlg:has(.dform.has-src){width:min(1040px,calc(100vw - 48px));max-width:none}
+  .dform.has-src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);column-gap:20px;align-items:start}
+  .dform.has-src>h3{grid-column:1/-1}
+  .dform.has-src>.dl-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .dform.has-src>.dl-src{position:sticky;top:0;min-width:0}
+  .dform.has-src>.dl-src pre{max-height:60vh;overflow:auto}
+  .dform.has-src>.dlg-actions{grid-column:1/-1}
+}
+.dl-main{display:flex;flex-direction:column;gap:10px}
+.dform .dlg-actions{position:sticky;bottom:0;background:var(--panel);padding:10px 0 2px;border-top:1px solid var(--line);margin-top:8px;z-index:1}
+/* ⑦ 좁은 창: 탭 한 줄(가로로 밀기) · 도구 줄 정리 */
+@media (max-width:900px){
+  .hnow{display:none}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+  .tabs .tab{flex:none}
+  .lh1{flex-wrap:wrap;row-gap:8px}
+}
+@media (max-width:700px){.evrow .er-key{min-width:0}}
+/* 💬 카톡 덧붙임 · ⚠ 날짜 바뀜 후보 */
+.er-chg{flex:none;font-size:12px;font-weight:700;color:var(--sig-soon);background:var(--sig-soon-s);border-radius:999px;padding:1px 8px}
+.er-note{flex:none;font-size:12px;color:var(--muted);background:var(--hover);border-radius:999px;padding:1px 7px}
+.dchg{margin:8px 0;padding:8px 10px;border:1px solid var(--sig-soon);border-radius:10px;background:var(--sig-soon-s);font-size:14px}
+.dchg-acts{display:inline-flex;gap:6px;margin-left:6px}
+.enotes{margin-top:8px;font-size:13.5px}
+.enotes summary{cursor:pointer;color:var(--muted);font-weight:600}
+.enotes p{margin:6px 0 0;padding:6px 8px;background:var(--hover);border-radius:8px}
+/* 💌 메시지함: 🐧 쿨메신저 | 💬 카카오톡 두 칸 · 보낸 시각 순 */
+.ib-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:8px}
+.ib-col{min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px}
+.ib-col-h{display:flex;align-items:center;gap:8px;margin:2px 2px 6px;font-size:18px}
+.ib-col-h i{font-style:normal;font-size:12.5px;font-weight:700;background:var(--hover);color:var(--muted);border-radius:999px;padding:0 8px;line-height:20px}
+.ib-col-cool .ib-col-h{color:var(--cool,#1c8ef0)}
+.ib-col-kk .ib-col-h{color:var(--kk-text,#3a1d1d)}
+.ib-col .ib-list{display:flex;flex-direction:column;gap:8px}
+.ib-col .ib-item{background:var(--bg)}
+.ib-time{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;color:var(--text);background:var(--hover);border-radius:6px;padding:0 7px;line-height:24px}
+.ib-time.none{color:var(--faint);font-weight:600}
+.ib-top .ib-date{white-space:nowrap}
+.ib-rooms{margin:0 0 8px}
+.ib-me-h{margin-top:14px}
+.ib-empty{padding:8px 2px}
+.ib-coltabs{display:none;gap:6px;margin-top:8px}
+.ib-ct{flex:1;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}
+.ib-ct.on{border-color:var(--accent);color:var(--text);background:var(--panel2)}
+.ib-ct i{font-style:normal;font-size:12.5px;color:var(--muted)}
+@media (max-width:999px){
+  .ib-coltabs{display:flex}
+  .ib-cols{grid-template-columns:1fr}
+  .ib-col:not(.on){display:none}
+}
 </style>
 </head>
 <body>
@@ -1464,15 +1587,22 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
     <div class="titles"><h1><a href="#" id="homeLink" title="처음 화면으로 (새로고침)">올댓메시지</a></h1><span class="sub">쿨메신저·카톡 속 일정을 한곳에</span></div><span class="badge" id="webBadge" title="메시지 원문은 이 브라우저에만 남아요. 클라우드에는 일정·요약만 올려요.">☁️ 웹판 · 원문은 이 브라우저에만</span><button type="button" class="cloud-btn off" id="cloudBtn" hidden></button>
     <!-- 버전·업데이트 날짜: 고칠 때마다 summary의 버전·날짜와 아래 목록만 바꾸면 됨 -->
     <details class="pop verpop" id="popVer">
-      <summary class="verchip" title="버전 · 이번에 바뀐 점 보기">웹판 v0.1<span class="vd"> · 11.21</span></summary>
+      <summary class="verchip" title="버전 · 이번에 바뀐 점 보기">웹판 v0.2<span class="vd"> · 12.15</span></summary>
       <div class="pop-body ver-body">
-        <h2>올댓메시지 웹판 v0.1</h2>
-        <p class="muted small-text">업데이트 2026. 11. 21. · AI판 v2.5에서 출발</p>
+        <h2>올댓메시지 웹판 v0.2</h2>
+        <p class="muted small-text">업데이트 2026. 12. 15. · 기본판 v2.6을 합침</p>
+        <h3>12월 15일 · 기본판 v2.6 합침 · 구글 로그인으로 다듬기</h3>
+        <ul>
+          <li>🔑 <b>구글로 로그인하면 Gemini 키가 없어도</b> 모든 메시지를 다듬어요. (키를 넣어 두셨으면 키를 먼저 써요)</li>
+          <li>📥 기본판 v2.6에서 바뀐 것(카톡 공지형·대화형·잡담형 나누기, 💬 카톡 덧붙임, ⚠ 날짜 바뀜?, 반복 일정, 메시지함 두 칸, 제목·요약 다듬기, 날짜 읽기 고침 등)이 웹판에도 들어왔어요. 아래 목록에서 자세히 볼 수 있어요.</li>
+          <li>🤖 <b>Gemini 정리</b> 탭도 들어왔어요: 키 없이 구글에 로그인된 Gemini 창에 붙여 넣어 정리하는 방법이에요.</li>
+          <li>AI판은 웹판으로 합쳐서 따로 두지 않아요.</li>
+        </ul>
         <h3>☁️ 웹판에서 달라진 점</h3>
         <ul>
           <li>웹 주소로 여는 판이에요. <b>모든 메시지를 Gemini로 자동으로 다듬어요</b>(끌 수 없어요). 새 메시지는 넣자마자, 아직 안 다듬은 메시지는 웹판을 열 때 다듬어요. 다듬는 중에 들어온 메시지도 이어서 다듬어요.</li>
-          <li>메시지 원문·메시지함은 지금처럼 <b>이 브라우저에만</b> 남아요. 클라우드에는 일정·요약만 올릴 예정이에요. (구글 로그인 준비 중)</li>
-          <li>Gemini 키는 코드에 들어 있지 않아요. 각자 ⚙ 설정에서 넣고, 이 브라우저에만 저장돼요.</li>
+          <li>메시지 원문·메시지함은 지금처럼 <b>이 브라우저에만</b> 남아요. 클라우드에는 일정·요약만 올라가요(구글 로그인).</li>
+          <li>Gemini 키는 코드에 들어 있지 않아요. 구글 로그인으로 쓰거나, 각자 ⚙ 설정에서 키를 넣어요(이 브라우저에만 저장).</li>
           <li>PC 파일로 여는 AI판·기본판과 저장 공간이 따로라서 서로 섞이지 않아요.</li>
           <li>🧾 <b>같은 메시지를 다시 넣어도</b> 이미 있는 일정(Gemini가 다듬은 것 포함)·지운 일정은 다시 들어오지 않아요. 지운 일정은 묻지 않고 건너뛰어요. 휴대폰·다른 PC에서 넣어도 같아요.</li>
           <li>🧹 설정 → 지우기 → <b>「중복 일정 정리」</b>: 같은 날 같은 일정이 두 번 들어간 것을 찾아 확인 뒤 정리해요.</li>
@@ -1480,10 +1610,51 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
           <li>출처 표시가 자세해졌어요: <b>🤖 AI가 찾음</b>(미반영 메시지에서 Gemini가 찾은 일정) · <b>☁️ 다른 기기</b>(휴대폰·다른 PC에서 만든 일정) · ✏️ 직접.</li>
           <li>📅 일정 목록에 <b>월 구분 띠</b>(「2026년 12월 · 일정 9개」)가 생겼어요. 넓은 화면에서는 내려도 위에 붙어 있어 지금 몇 월인지 보여요. 표 보기에도 월 줄이 들어가요.</li>
           <li>📬 위쪽 <b>「📬 알림판」</b> 버튼을 누르면 작은 창으로 알림판이 열려요. 큰 화면에서 고치면 알림판에도 바로 반영돼요.</li>
-          <li><a href="index.html">🏠 3가지 판 소개 페이지</a>로 돌아가기</li>
+          <li><a href="index.html">🏠 판 소개 페이지</a>로 돌아가기</li>
         </ul>
-        <h3>AI판 v2.5에서 바뀐 점</h3>
+        <h3>AI판에서 가져온 것</h3>
         <ul>
+          <li>🤖 <b>Gemini 정리</b> 탭: API 키 없이, 구글에 로그인된 Gemini 창에 질문을 붙여 넣고 답을 다시 붙여 넣으면 Gemini가 먼저 읽고 정리한 일정을 카드로 보여 줘요. 기존 규칙 결과는 옆에 「다른 의견」으로 보여 주고, 「📋 일정표에 넣기」를 눌러야 일정표에 들어가요.</li>
+        </ul>
+        <h3>이번에 바뀐 점 (12월 15일) · 카톡 정리 기준</h3>
+        <ul>
+          <li>💬 카톡 메시지를 <b>📢 공지형 · 💬 업무 대화형 · ☕ 잡담형</b>으로 먼저 나눠요. 잡담(인사·ㅋㅋ·사진·집안 이야기)과 질문(「~까요?」)은 일정으로 만들지 않아요. 공지를 자주 올리는 분(예: 학년 부장님)의 말은 더 잘 받아들여요.</li>
+          <li>📋 「1. 2. 3.」 번호 목록 공지는 항목마다 그 항목 말로만 제목을 붙여요. 「■ 머리말」 아래 항목이 하나면 머리말이 제목이 돼요.</li>
+          <li>💬 같은 일정을 대화에서 다시 말하면(「17일 리허설은 3~4교시예요」) 새 일정 대신 그 일정에 <b>「💬 카톡 덧붙임」</b>으로 붙여요.</li>
+          <li>⚠ 「21일 → 23일로 미루어졌어요」 같은 소식은 그 일정에 <b>「⚠ 날짜 바뀜?」</b>으로 표시하고, 카드에서 「이 날짜로 바꾸기 / 그대로 두기」를 고를 수 있어요.</li>
+          <li>🔁 매주 같은 요일에 나오는 일정(예: 교실마실)은 반복 일정으로 기억해서 제목을 하나로 통일하고, 같은 날짜면 합쳐요.</li>
+          <li>🧹 겹침·잡담 줄이기: 「교실 마실 / 교실마실」처럼 띄어쓰기만 다른 이름, 며칠 뒤 다시 말한 같은 일정(30일 안)은 하나로 합쳐요. 「~되네요」「자랑해요」「추천 받아요」「~하면 좋을 것 같아요」 같은 감상·의견과, 「안 되면 ~까지라도」의 두 번째 날짜, 「퇴근 전까지」처럼 무엇인지 모를 조각은 일정으로 만들지 않아요.</li>
+        </ul>
+        <h3>12월 14일 · 화면 정리</h3>
+        <ul>
+          <li>💌 메시지함: <b>🐧 쿨메신저 | 💬 카카오톡</b> 두 칸으로 나누고, 칸마다 <b>보낸 시각 순</b>(⬇ 최신순 / ⬆ 오래된순)으로 정리해요. 줄마다 보낸 시각(예: 08:40)이 앞에 보이고, 카톡은 방 이름 칩으로 한 방만 볼 수 있어요. 좁은 창에서는 위쪽 단추로 칸을 바꿔 봐요.</li>
+          <li>메시지함에는 <b>모든 메시지</b>가 들어와요: 설정의 「최근 ○일 메시지만 보기」보다 오래된 메시지도 「기간 밖」으로 메시지함에 넣어요(일정은 만들지 않아요). 나중에 기간을 넓혀 다시 읽으면 일정을 다시 찾아요.</li>
+          <li>앞으로 넣는 메시지는 보낸 시각을 함께 저장해요. 예전 메시지는 한 번 시각을 찾아 채웠고, 끝내 모르는 것은 「--:--」로 그날 끝에 둬요.</li>
+          <li>🧭 첫 화면이 가벼워졌어요: 날짜·시각은 머리말 오른쪽으로, 분류·출처는 「☰ 필터 ▾」 안으로 옮겼어요. 겹치던 「오늘」 표시와 이번 달 띠를 빼서 한 화면에 일정이 더 많이 보여요. 인사말·오늘의 한마디는 설정 → 날씨·인사에서 켤 수 있어요.</li>
+          <li>📋 일정 줄: 분류는 왼쪽 색 띠로만 구분하고, 제목을 더 크게, 체크칸을 더 크게 했어요. 제목과 같은 말뿐인 「할 일」은 숨겨요.</li>
+          <li>🎨 색: 오늘 = 파랑, 1~3일 남음 = 주황, 기한 지남 = 빨강만 써요. 옆 칸은 「📌 이번 주 마감 n/m 완료」 진행 막대와 기한 지남·오늘·내일 마감만 보여요. 미니 달력은 점으로 통일했어요.</li>
+          <li>✏️ 일정 수정 창: 넓은 화면에서 왼쪽 입력 칸 · 오른쪽 원본 메시지로 나란히 보고, 저장 단추는 아래에 붙어 있어요. 할 일 탭은 넓은 화면에서 여러 열로 보여요.</li>
+          <li>⚙ 설정 단추(알림이 켜져 있으면 초록 점) · 좁은 창에서는 탭이 한 줄로 가로로 밀려요.</li>
+        </ul>
+        <h3>제목·요약 다듬기 (12월 14일)</h3>
+        <ul>
+          <li>✏️ 제목이 「무엇 + 하기」로 또렷해졌어요: 「학급 문집 원고 제출」「상담 일정표 제출」「대표 명단 제출」「과학실 사용」. 한 문장에 할 일이 둘이면(「신청해 주시고, 참관록은 제출」) 날짜마다 제목을 따로 붙여요.</li>
+          <li>✏️ 「소방 대피 훈련」「학부모 상담 주간」「생활기록부 1차 점검」「방과후학교 강사 간담회」처럼 자세한 제목이 줄어들지 않아요. 「RE:」「【 】」「요청 회신」 같은 군더더기는 빠져요.</li>
+          <li>🧠 제목을 고치시면 규칙으로 배워요: 같은 자동 제목은 다음에도 고친 제목으로, 「안내」처럼 자주 지우시는 낱말은 앞으로 빼요.</li>
+          <li>📝 한 줄 요약: 날짜만 적힌 줄 대신 중심 문장 1~2개를 골라 짧게 다듬어요 (예: 「시청각실에서 학교폭력 예방 교육 · 5, 6학년 담임 선생님은 학생 인솔 요청」). 날짜·시간은 「언제」 칸에 있으니 요약에서는 빼요.</li>
+          <li>📋 요약 칸에 <b>안건</b>·<b>방법</b>(메신저·학교종이·나이스·드라이브)이 생기고, 대상(전 교직원·위원)·제출처(교무부·행정실·공유 폴더)·준비물을 더 잘 찾아요.</li>
+          <li>📅 「다음 주 화요일부터 목요일까지」를 하나의 기간으로 잡아요.</li>
+        </ul>
+        <h3>12월 1일에 바뀐 점</h3>
+        <ul>
+          <li>📅 날짜 읽기: 「1/2은」「1/3 정도」「1/2교시」를 더 이상 1월 날짜로 읽지 않아요. 예전에 이렇게 잘못 들어간 일정은 한 번 정리해요(되돌리기 가능).</li>
+          <li>📅 「12월 둘째 주 수요일」「1월 마지막 주 금요일」을 계산해요. 「12일(금)」처럼 요일이 틀리면 먼 달로 건너뛰지 않고 가까운 12일로 잡아요.</li>
+          <li>✏️ 제목: 「상담실에서 학생 상담」은 장소를 빼고 「학생 상담」으로, 「1차 회의 10일, 2차 회의 17일」은 날짜마다 제목을 따로 붙여요. 제목에 「13 1300」「9시」「후」 같은 찌꺼기가 덜 남아요.</li>
+          <li>⏰ 「2~4교시」「1/2교시」를 그대로 저장해요(알림판 시정표 계산에도 쓰여요). 「일시: … / 내용: ○○」 꼴은 「내용」 줄을 제목으로 써요.</li>
+          <li>🧾 하나씩 지운 일정은 「전체 다시 읽기」를 해도 다시 들어오지 않아요. 🧹 설정 → 지우기에 「중복 일정 정리」가 생겼어요.</li>
+          <li>펼친 일정 카드의 맨 위 줄을 누르면 접혀요. 설정 → 💾에 저장 공간·마지막 백업이 보이고, 백업한 지 한 달이 넘으면 설정에 빨간 점이 떠요.</li>
+          <li>📅 일정 목록에서 달이 바뀌는 곳마다 「🍃 2026년 11월 · 일정 6개」 띠가 생겨요. 달마다 색과 계절 그림이 달라요. 표 보기에도 달 줄이 들어가요.</li>
+          <li>📬 위쪽 <b>「📬 알림판」</b> 버튼을 누르면 작은 창으로 알림판이 바로 열려요. 큰 화면에서 고치면 알림판에도 바로 반영돼요.</li>
           <li>🤖 AI판 다듬기를 더 정교하게: 달력표를 함께 보내 날짜 계산 실수를 줄이고, 「미정·변경·취소·지난 일」을 나눠 알려 줘요.</li>
           <li>카톡 앞뒤 대화와 관련 메시지를 함께 보내고, Gemini의 근거가 원문에 정말 있는지 앱이 다시 검사해요.</li>
           <li>의견이 갈린 것은 Pro 모델로 한 번 더 확인하고, 선생님이 고른 결과를 다음 질문에 예시로 써요.</li>
@@ -1508,6 +1679,8 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
     </details>
   </div>
   <div class="hacts">
+    <!-- 오늘 날짜 · 시각 · 날씨 (예전 인사말 줄을 머리말로 옮김) -->
+    <div class="hnow" aria-label="오늘"><b id="nowDate"></b><span id="nowTime"></span><span id="wxText"></span></div>
     <!-- 메시지 넣기: 쿨메신저 · 카카오톡 · 파일 · 붙여넣기를 한 창에 -->
     <details class="pop" id="popAdd">
       <summary class="hbtn accent" title="쿨메신저·카카오톡 메시지를 넣어 일정을 찾아요">+ 메시지 넣기</summary>
@@ -1552,7 +1725,7 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
     <button class="hbtn" id="btnBoard" type="button" title="작은 창으로 급한 마감·오늘·다음 일정을 띄워 둬요">📬 알림판</button>
     <!-- 설정: 알림 · 날씨 · 넣기 설정 · 백업을 한 창에 -->
     <details class="pop" id="popCfg">
-      <summary class="hbtn" title="알림·날씨·넣기 설정·백업"><span id="bellIco">🔕</span> 설정</summary>
+      <summary class="hbtn" title="알림·날씨·넣기 설정·백업"><span id="bellIco">🔕</span> 설정<span id="bkDot" class="bk-dot" hidden title="백업한 지 한 달이 넘었어요 · 설정 → 💾 백업 저장">●</span></summary>
       <div class="pop-body cfg-body">
         <h2>설정</h2>
         <section class="cfg-sec">
@@ -1573,9 +1746,10 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
           <p class="hint">알림은 올댓메시지 창이 열려 있을 때 와요. 창을 최소화해 두어도 돼요.</p>
         </section>
         <section class="cfg-sec">
-          <h3>🌤 날씨</h3>
+          <h3>🌤 날씨 · 인사</h3>
           <label class="inline" style="color:var(--text)">지역 <select id="wxCity" aria-label="날씨 지역"></select></label>
-          <p class="hint">지역을 고르면 그 도시의 날씨만 받아와요. 메시지·일정은 밖으로 보내지 않아요.</p>
+          <label class="inline" style="color:var(--text);margin-left:12px"><input type="checkbox" id="optQuote"> 인사말·오늘의 한마디 보기</label>
+          <p class="hint">처음엔 꺼져 있어요. 지역을 고르면 그 도시의 좌표로 날씨 사이트(open-meteo)에서 날씨만 받아와요. 선생님의 실제 위치·메시지·일정은 보내지 않아요. 「날씨 끄기」를 고르면 인터넷에 전혀 연결하지 않아요.</p>
         </section>
         <section class="cfg-sec">
           <h3>📥 메시지 넣을 때</h3>
@@ -1608,6 +1782,7 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
             <button class="btn small" id="btnRestore">백업 불러오기</button>
             <button class="btn small" id="btnIcs" title="구글·아웃룩 달력에 가져올 수 있는 파일로 저장">달력 파일(.ics)</button>
           </div>
+          <p class="hint" id="storeInfo" style="margin-top:8px"></p>
         </section>
         <section class="cfg-sec">
           <h3>🗑 지우기</h3>
@@ -1629,12 +1804,8 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
 <div class="wrap">
  <main class="mainc">
   <div id="storageWarn"></div>
-  <!-- 얇은 한 줄: 날짜 · 시각 · 날씨 · 인사 · 오늘의 한마디 -->
-  <div class="infoline">
-    <span class="il-date" id="nowDate"></span>
-    <span class="il-time" id="nowTime"></span>
-    <span class="il-wx" id="wxText"></span>
-    <span class="il-sep"></span>
+  <!-- 인사 · 오늘의 한마디: 설정에서 켤 때만 (날짜·시각·날씨는 머리말 오른쪽) -->
+  <div class="infoline" id="quoteLine" hidden>
     <span class="il-quote" id="greet"></span>
   </div>
   <section class="panel preview-panel"><div id="preview"></div></section>
@@ -1668,7 +1839,7 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
 // ☁️ 웹판: PC 파일로 여는 기본판·AI판과 저장 공간을 나눠요 (같은 PC에서 열어도 서로 섞이지 않게)
 const WEB_BUILD = true;
 // 웹판 버전: 고쳐서 배포할 때마다 바꿈 → 오래 열어 둔 창(알림판 등)이 새 버전을 알아채고 저절로 새로고침
-const BUILD = '2026-11-23f';
+const BUILD = '2026-12-15a';
 const KEY = 'allthat-web-v1';
 const PREF = 'allthat-web-pref';
 let state = { messages: [], events: [] };
@@ -1687,18 +1858,31 @@ function load() {
     if (s) { const d = JSON.parse(s); if (d && Array.isArray(d.messages) && Array.isArray(d.events)) state = d; }
   } catch (e) { storageOk = false; }
 }
+let storageFull = false;
 function save() {
   if (DEMO) return;   // 데모: 화면에서만 바뀌고 저장하지 않음
-  try { localStorage.setItem(KEY, JSON.stringify(state)); }
-  catch (e) { storageOk = false; showStorageWarn(); }
+  try { localStorage.setItem(KEY, JSON.stringify(state)); storageFull = false; }
+  catch (e) { storageOk = false; storageFull = !!e && (e.name === 'QuotaExceededError' || e.code === 22 || e.code === 1014); showStorageWarn(); }
   if (window.allthatCloud) window.allthatCloud.queue();   // ☁️ 로그인해 있으면 일정·요약을 잠시 뒤 클라우드에 맞춤
   if (typeof nDriveQueue === 'function') nDriveQueue();   // 🗂 N 드라이브 폴더가 연결돼 있으면 잠시 뒤 파일에도 저장
+}
+// 💾 저장 공간: 크롬은 이 파일(로컬 파일)마다 글자 약 500만 개까지 저장 (AI판·알림판과 같은 공간을 씀)
+function storeUsage() { let n = 0; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += k.length + (localStorage.getItem(k) || '').length; } } catch (e) {} return n / 5e6; }
+// 백업 알림: 일정이 있는데 마지막 백업(처음엔 이 기능을 처음 쓴 날)에서 30일이 지나면 설정에 빨간 점
+function backupNag() {
+  const p = getPref(); if (!p.backupSince) setPref({ backupSince: Date.now() });
+  const last = p.lastBackup || p.backupSince || Date.now(), days = Math.floor((Date.now() - last) / 864e5);
+  const due = state.events.length > 0 && days >= 30, dot = document.getElementById('bkDot'); if (dot) dot.hidden = !due;
+  const el = document.getElementById('storeInfo'); if (!el) return;
+  const u = storeUsage();
+  el.innerHTML = `저장 공간 <b>${Math.max(1, Math.round(u * 100))}%</b> 사용 중${u > 0.8 ? ' · <b style="color:#c92a2a">거의 찼어요</b>' : ''} · 마지막 백업: ${p.lastBackup ? (days ? days + '일 전' : '오늘') : '아직 없음'}${due ? ' · <b style="color:#c92a2a">백업을 저장해 두세요</b>' : ''}`;
 }
 function getPref() { if (DEMO) return demoPref; try { return JSON.parse(localStorage.getItem(PREF)) || {}; } catch (e) { return {}; } }
 function setPref(p) { if (DEMO) { demoPref = { ...demoPref, ...p }; return; } try { localStorage.setItem(PREF, JSON.stringify({ ...getPref(), ...p })); } catch (e) {} }
 function showStorageWarn() {
-  if (!storageOk) document.getElementById('storageWarn').innerHTML =
-    '<div class="warnbar">이 브라우저에서 저장소를 사용할 수 없어 창을 닫으면 내용이 사라져요. "백업 저장"을 이용하세요.</div>';
+  if (!storageOk) document.getElementById('storageWarn').innerHTML = storageFull
+    ? '<div class="warnbar">저장 공간이 꽉 찼어요. 방금 바꾼 내용이 저장되지 않았어요. 설정 → 💾 「백업 저장」을 먼저 누른 뒤, 보관함 비우기나 안 쓰는 메시지 지우기로 공간을 비워 주세요.</div>'
+    : '<div class="warnbar">이 브라우저에서 저장소를 사용할 수 없어 창을 닫으면 내용이 사라져요. "백업 저장"을 이용하세요.</div>';
 }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
@@ -1723,7 +1907,8 @@ function inferYear(m, d, base) {
 }
 function dayWithWeekday(day, wd, base) {
   const w = WD.indexOf(wd);
-  for (const off of [0, 1, -1, 2]) {
+  // 요일이 맞는 달을 이번 달·다음 달·지난달에서만 찾음 (두 달 뒤로 건너뛰지 않음 → 요일이 틀리면 가까운 날 + ⚠ 표시)
+  for (const off of [0, 1, -1]) {
     const y = base.getFullYear(), m = base.getMonth() + off;
     const dt = new Date(y, m, day);
     if (dt.getDate() === day && dt.getDay() === w) return dt;
@@ -1742,12 +1927,29 @@ function weekdayRel(prefix, wd, base) {
 
 /* ===================== 메시지 분석 ===================== */
 const WDP = '[월화수목금토일]';
+// 「12월 둘째 주 수요일」「1월 마지막 주 금요일」 → 그달의 n번째 ○요일
+const NTH_WEEK = { 첫: 1, 둘: 2, 셋: 3, 넷: 4, 다섯: 5 };
+function nthWeekday(m, nth, wd, base) {
+  const y0 = inferYear(m, 1, base) || inferYear(m, 28, base); if (!y0) return null;
+  const y = y0.getFullYear(), w = WD.indexOf(wd);
+  if (nth === '마지막') { const last = new Date(y, m, 0); return addDays(last, -((last.getDay() - w + 7) % 7)); }
+  const first = new Date(y, m - 1, 1), d = addDays(first, (w - first.getDay() + 7) % 7 + (NTH_WEEK[nth] - 1) * 7);
+  return d.getMonth() === m - 1 ? d : null;
+}
+// 「1/2」 뒤에 이런 말이 오면 날짜가 아니라 몫·교시 (「1/2은 오늘까지」「1/3 정도」「1/2교시」)
+const FRACTION_TAIL = /^\s*(?:은|는|이(?![가-힣])|가|을|를|만|씩|정도|가량|쯤|이상|이하|미만|초과|이내)/;
 const DATE_RULES = [
+  { re: new RegExp('(?<!\\d)(\\d{1,2})\\s*월\\s*(첫|둘|셋|넷|다섯|마지막)\\s*(?:째|번째)?\\s*주\\s*(?:의\\s*)?(' + WDP + ')요일', 'g'), f: (m, b) => nthWeekday(+m[1], m[2], m[3], b) },
   { re: /(?<!\d)(\d{4})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})(?!\d)\s*일?\.?/g, f: (m) => valid(+m[1], +m[2], +m[3]) ? new Date(+m[1], m[2] - 1, +m[3]) : null },
   { re: /(?<!\d)(\d{1,2})\s*월\s*(\d{1,2})\s*일/g, f: (m, b) => inferYear(+m[1], +m[2], b) },
   { re: new RegExp('(?<![\\d./])(\\d{1,2})\\.\\s?(\\d{1,2})\\.?(?=\\s*\\(\\s*' + WDP + ')', 'g'), f: (m, b) => inferYear(+m[1], +m[2], b) },
   // 「1/2위전」「3/4등」「1/2팀」처럼 순위·몫을 나타내는 숫자는 날짜로 보지 않음 (「11/20 점심」「1/2 등교」는 날짜)
-  { re: /(?<![\d.\/])(\d{1,2})\s*\/\s*(\d{1,2})(?![\d\/]|\s*학기|\s?(?:위(?!원)|등(?![교원산록기하])|팀|조(?![회사퇴례기])|쪽|이닝|세트|라운드|분기|번째))/g, f: (m, b) => inferYear(+m[1], +m[2], b) },
+  { re: /(?<![\d.\/])(\d{1,2})\s*\/\s*(\d{1,2})(?![\d\/]|\s*학기|\s?(?:위(?!원)|등(?![교원산록기하])|팀|조(?![회사퇴례기])|쪽|이닝|세트|라운드|분기|번째))/g, f: (m, b) => {
+    const tail = m.input.slice(m.index + m[0].length);
+    if (/^\s*교시/.test(tail)) return null;                                          // 「1/2교시」는 교시
+    if (+m[1] < +m[2] && +m[2] <= 4 && FRACTION_TAIL.test(tail)) return null;        // 「1/2은」「1/3 정도」는 몫
+    return inferYear(+m[1], +m[2], b);
+  } },
   { re: new RegExp('(?<![\\d월/.])(\\d{1,2})\\s*일\\s*(?=\\(\\s*(' + WDP + '))', 'g'), f: (m, b) => dayWithWeekday(+m[1], m[2], b) },
   { re: /(오늘|금일|내일|명일|모레)/g, f: (m, b) => addDays(b, { 오늘: 0, 금일: 0, 내일: 1, 명일: 1, 모레: 2 }[m[1]]) },
   { re: new RegExp('(?:(이번\\s*주|금주|다음\\s*주|차주|다다음\\s*주)\\s*)?(' + WDP + ')요일', 'g'), f: (m, b) => weekdayRel(m[1], m[2], b) },
@@ -1763,7 +1965,7 @@ function findDates(line, base) {
   const found = [];
   const overlaps = (s, e) => found.some(f => s < f.e && e > f.s);
   for (const [ri, r] of DATE_RULES.entries()) {
-    const explicit = ri < 5; // 숫자로 쓴 날짜(11월 20일, 11/20 등). 오늘·내일·요일은 상대 표현
+    const explicit = ri < 6; // 숫자로 쓴 날짜(11월 20일, 11/20, 12월 둘째 주 수요일 등). 오늘·내일·요일은 상대 표현
     r.re.lastIndex = 0;
     let m;
     while ((m = r.re.exec(line))) {
@@ -1776,7 +1978,7 @@ function findDates(line, base) {
       if (!d) continue;
       const wdChar = ((ext ? ext[0] : m[0]).match(/[월화수목금토일](?=요일|\s*\))/) || [])[0];
       const wdMismatch = wdChar && WD.indexOf(wdChar) !== d.getDay() ? wdChar : '';
-      found.push({ s, e, date: d, wdMismatch, explicit, mo: ri < 4 });
+      found.push({ s, e, date: d, wdMismatch, explicit, mo: ri < 5, ...(ri === DATE_RULES.length - 1 ? { wdRel: true, prefix: m[1] || '', wd: m[2] } : {}) });
     }
   }
   // 월 없이 "일"만 쓴 날짜: "16일", "16일, 17일", "23, 24일", "23~24일", "(30, 1일)" → 받은 날 기준으로 가장 가까운 앞날
@@ -1822,6 +2024,8 @@ function findDates(line, base) {
   const out = [];
   for (let i = 0; i < found.length; i++) {
     const cur = found[i], nx = found[i + 1];
+    // 「다음 주 화요일부터 목요일까지」: 뒤 요일에 「다음 주」가 없으면 앞 요일과 같은 주로 봄
+    if (nx && cur.wdRel && nx.wdRel && cur.prefix && !nx.prefix && RANGE_GAP.test(line.slice(cur.e, nx.s))) nx.date = weekdayRel(cur.prefix, nx.wd, base);
     if (nx && RANGE_GAP.test(line.slice(cur.e, nx.s)) && nx.date >= cur.date) {
       cur.end = nx.date; cur.e = nx.e; i++;
     } else {
@@ -1858,9 +2062,10 @@ function findTime(line) {
 const TIME_TAIL = /^\s*[~∼〜\-–]\s*(?:오전|오후)?\s*\d{1,2}\s*(?::\s*\d{2}|시(?:\s*\d{1,2}\s*분|\s*반)?)/;
 const SENT_SPLIT = /(?<=(?:다|요|음|함|람|임|바람)[.!])\s+/;
 const POLITE_END = /\s*(?:(?:이|가)?\s*있(?:습니다|어요|어용|음)|이에요|예요|해요|하세요|드려요|바랍니다|부탁드립니다|부탁드려요|해\s*주시기\s*바랍니다|해\s*주세요|입니다|합니다)[.!]?$/;
-const PERIOD_RE = /(\d{1,2})\s*교시|방과\s*후|점심\s*시간/;
+const PERIOD_RE = /(\d{1,2})(?:\s*[~∼〜\-–\/,·]\s*\d{1,2})?\s*교시|방과\s*후(?!\s*(?:학교|강사|실|교실|부서|프로그램|수강|과정))|점심\s*시간/;   // 「3교시」「2~4교시」「1/2교시」
+const periodText = s => s.replace(/\s+/g, '').replace(/[∼〜\-–\/]/g, '~');               // 「1/2교시」 → 「1~2교시」 (알림판 시정표 계산과 맞춤)
 const PLACE_LABEL = /장\s*소\s*[:：]\s*([^\n,/]+)/;
-const PLACE_EOS = /([가-힣A-Za-z0-9]+(?:실|관|강당|교실|운동장|도서관|체육관|회의실|교무실))\s*에서/;
+const PLACE_EOS = /((?:[가-힣A-Za-z0-9]+(?:실|관))|(?:[가-힣A-Za-z0-9]*(?:강당|교실|운동장|도서관|체육관|회의실|교무실)))\s*에서/;   // 「강당에서」처럼 앞말 없이 쓴 장소도
 const DEADLINE_RE = /까지|마감|제출|기한|회신|입력\s*(?:바랍|요망|부탁)|완료\s*(?:바랍|요망|부탁)/;
 const HEADER_RE = /^\s*(보낸\s*사람|보낸이|발신자?|받는\s*사람|수신자?|보낸\s*(?:시간|날짜|일시)|받은\s*(?:시간|날짜|일시)|From|To|Date|Sent)\s*[:：]/i;
 const CATS = ['제출·마감', '회의·연수', '행사·학사', '일정'];
@@ -1876,8 +2081,8 @@ function categorize(text, deadline) {
 function cleanTitle(line, spans, subject) {
   let t = line;
   [...spans].sort((a, b) => b.s - a.s).forEach(sp => { t = t.slice(0, sp.s) + ' ' + t.slice(sp.e); });
-  t = t.replace(/\(\s*\)/g, ' ').replace(/[~∼〜]/g, ' ')
-       .replace(/(^|\s)(까지|부터|중|중으로|에|에는)(?=\s|$|[,.])/g, ' ')
+  t = t.replace(/\(\s*\)/g, ' ').replace(/(?<!\d)[~∼〜]|[~∼〜](?!\d)/g, ' ')   // 「1~2단원」의 물결은 살림
+       .replace(/(^|\s)(까지|부터|중|중으로|에|에는|로|으로|은|는|이|가|을|를|에서|의)(?=\s|$|[,.])/g, ' ')   // 날짜를 빼고 남은 조사 (「12월 11일로」 → 「로」)
        .replace(/^[\s\-•·*○●◎■□▶▷►※☞✔✓\u2460-\u2473]+/, '')
        .replace(/^\d{1,2}[.)]\s+/, '')
        .replace(/\s+/g, ' ').replace(/^[\s,:：\-–.]+|[\s,:：\-–]+$/g, '').trim()
@@ -1889,18 +2094,21 @@ function cleanTitle(line, spans, subject) {
 }
 
 /* ===================== 짧은 제목 · 할 일 만들기 (AI 없이 규칙으로) ===================== */
-const T_FILLER = /^(이에|어제|그래서|따라서|다름이|아니라|말씀드린|안내드린|보내드린|알려드린|요청드린|해당|의견|아래|위|다음|한|번|것|거|수|분들?|미리|오늘|내일|모레|금일|명일|선생님들?|쌤들?|선생님께서|부장님|다들|모두|혹시|그럼|그러면|제가|저도|저희|저희는|우리|오늘도|진짜|정말|그냥|꼭|좀|다시|한번|이번|함께|같이|네|넵|넹|아|앗|오|와|및|등|관련|관련하여|위한|대한|대해|통해|위하여|위해|하는|있는|있으면|없으면|ㅎ+|ㅋ+|ㅜ+|ㅠ+)$/;
+const T_FILLER = /^(이에|어제|후|오는|올해|금년|그래서|따라서|다름이|아니라|말씀드린|안내드린|보내드린|알려드린|요청드린|해당|의견|아래|위|다음|한|번|것|거|수|분들?|미리|오늘|내일|모레|금일|명일|선생님들?|쌤들?|선생님께서|부장님|다들|모두|혹시|그럼|그러면|제가|저도|저희|저희는|우리|오늘도|진짜|정말|그냥|꼭|좀|다시|한번|이번|함께|같이|네|넵|넹|아|앗|오|와|및|등|관련|관련하여|위한|대한|대해|통해|위하여|위해|하는|있는|있으면|없으면|ㅎ+|ㅋ+|ㅜ+|ㅠ+)$/;
 const T_JOSA = /(에서는|에서도|에게서|으로는|에서|에게|께서|으로|하고|이랑|까지|부터|처럼|보다|에는|에도|은|는|이|가|을|를|에|로|와|과|도|의|께|랑|만)$/;
 const T_VERB = /(요|죠|까|네|니다|세요|셔요|어요|아요|해서|하셔서|다고|라고|는데|은데|니까|으면|지만|든요|겠|었|았|하여|게|고)$/;
 const T_HA = /(하는|하고|해요|합니다|하기|할|한|하자|하셔서|하신|하여|해서|드립니다|드려요|되는|된|될)$/;
-const T_TOPIC = /회의|협의회|협의|연수|회식|참관|설명회|상담|면담|평가|시험|고사|축제|행사|체험학습|현장학습|수련회|졸업식|입학식|방학식|개학식|방학|개학|공개수업|반편성|모임|워크숍|출장|교육|수업|명단|설문|조사|운동회|체육대회|대회|간담회|위원회|발표|공연|캠프|결재|점검|소독|훈련|검진|검사|계획서|보고서|신청서|동의서|시간표|생활기록부|학습준비물|준비물|예산/;
+const T_TOPIC = /회의|협의회|협의|연수|회식|참관|설명회|상담|면담|평가|시험|고사|축제|행사|체험학습|현장학습|수련회|졸업식|입학식|방학식|개학식|방학|개학|공개수업|반편성|모임|워크숍|출장|교육|수업|명단|설문|조사|운동회|체육대회|대회|결정전|위전|결승|예선|경기|촬영|만족도|리허설|간담회|사정회|송년회|골든벨|예방접종|업데이트|간담회|위원회|발표|공연|캠프|결재|점검|소독|훈련|검진|검사|계획서|보고서|신청서|동의서|시간표|생활기록부|학습준비물|준비물|예산/;
 const T_ACTION = /^(제출|신청|회신|공유|작성|입력|확인|준비|반납|등록|주문|정리|배부|수합|승인|안내|참석|참여)$/;
 
 function titleTokens(text) {
   const out = [];
-  for (let raw of text.replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').split(/[\s,·/]+/)) {
-    let t = raw.replace(/[^0-9A-Za-z가-힣]/g, '');
+  // 숫자 사이의 「/ ~ -」는 살림: 「1/2위전」「1~2단원」「5-3」
+  for (let raw of text.replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').split(/[\s,·]+|(?<!\d)\/|\/(?!\d)/)) {
+    let t = raw.replace(/(?<!\d)[\/~\-]|[\/~\-](?!\d)/g, '').replace(/[^0-9A-Za-z가-힣\/~\-]/g, '');
     if (!t || T_FILLER.test(t)) continue;
+    t = t.replace(/^([가-힣A-Za-z0-9]{2,})(?:입니다|이에요|예요)$/, '$1');   // 「상담 주간입니다」 → 「주간」
+    if (/^\d+(?:시(?:\d+분?|반)?|분|:\d+)?$|^\d{3,4}$|^\d+(?:월\d+)?(?:일|월|년)$/.test(t) || /^\d{1,2}:\d{2}/.test(raw)) continue;   // 「9시」「13:00」「12일」 같은 시각·날짜는 제목에 넣지 않음
     if (T_VERB.test(t) && !T_TOPIC.test(t)) {
       const stem = t.replace(T_HA, '');             // "회식하는" → "회식"
       if (stem !== t && stem.length >= 2 && !T_VERB.test(stem)) t = stem; else continue;
@@ -1911,6 +2119,7 @@ function titleTokens(text) {
       t = c;
     }
     if (!t || T_FILLER.test(t)) continue;
+    if (out.length && out[out.length - 1].t === t) continue;   // 「체육대회 체육대회」처럼 같은 말이 겹치면 한 번만
     out.push({ t, topic: T_TOPIC.test(t), action: T_ACTION.test(t) });
   }
   return out;
@@ -1920,7 +2129,9 @@ function smartTitle(text) {
   if (!tk.length) return '';
   let i = tk.findIndex(x => x.topic), parts = [];
   if (i >= 0) {
-    let j = i; while (j + 1 < tk.length && (tk[j + 1].topic || tk[j + 1].action) && j - i < 3) j++;
+    // 주제 뒤에 이어지는 주제·동작·「주간·1차·만족도」 같은 말까지 한 제목으로 (「학부모 상담 주간」「생활기록부 1차 점검」)
+    const cont = x => x.topic || x.action || /^(?:주간|기간|\d+차|만족도|결과|계획|일정표)$/.test(x.t);
+    let j = i; while (j + 1 < tk.length && cont(tk[j + 1]) && j - i < 3) j++;
     const st = Math.max(0, i - 2);
     parts = tk.slice(st, j + 1).map(x => x.t);
     if (parts.length > 1 && parts[parts.length - 1] === '안내') parts.pop();
@@ -1993,7 +2204,7 @@ const DEPT_RE = /^(?:[가-힣A-Za-z0-9·\s]{1,10}(?:부|실|팀|과|청|센터|�
 // 일정으로 보지 않을 줄: 메시지 전달 머리말, 인사만 있는 줄
 const SKIP_LINE = /메시지\s*전달|보낸\s*메시지|>>\s*\d{4}[\/.\-]\d|^\s*[-=]{3,}\s*(?:원본|전달)|^\s*(?:선생님들?|쌤들?)?\s*[,~!:)]*\s*안녕하(?:세요|십니까)[\s.!?~^:)]*(?:오늘도|오늘 하루도)?\s*(?:고생|수고)?[^0-9]{0,12}$/;
 // "오늘·내일·요일"처럼 숫자가 아닌 날짜로만 잡힌 일정은 학교 일정 낱말·시간·마감 표현이 있을 때만 인정
-const REL_STRONG = /회의|협의회|연수|마감|제출|회신|신청|참관|설명회|출장|방학|시험|평가|상담|체험|현장\s*학습|수련|졸업|입학|행사|모임|회식|일정|까지|등산|리그전|보결|보강|장학|마실|견학|소풍|운동회|축제|발표회|학예회|공개\s*수업|동아리|답사|점검|선거|위원회|교육|수업|시간표|급식|방송|조회|종례|강당|체육관|시청각실|도서관|운영/;
+const REL_STRONG = /회의|협의회|연수|마감|제출|회신|신청|참관|설명회|출장|방학|시험|평가|상담|체험|현장\s*학습|수련|졸업|입학|행사|모임|회식|일정|까지|등산|리그전|보결|보강|장학|마실|견학|소풍|운동회|축제|발표회|학예회|공개\s*수업|동아리|답사|점검|선거|위원회|교육|수업|시간표|급식|방송|조회|종례|강당|체육관|시청각실|도서관|운영|대회|골든벨|리허설|촬영|간담회|사정회|접종/;
 const GREET_TITLE = /^\s*(?:\S{0,8}\s*)?(?:선생님들?|쌤들?)?\s*[,~!:)]*\s*(?:안녕하(?:세요|십니까)|오늘도\s*(?:고생|수고)|(?:고생|수고)\s*많|감사합니다|반갑습니다)/;
 const THANKS = /고생\s*많|수고\s*많|감사(?:합니다|드립니다|드려요|해요)|고맙습니다|잘\s*부탁|함께해\s*주셔서|덕분에|축하/;
 function relevantEvent(e) {
@@ -2018,6 +2229,7 @@ function tidyTitle(s) {
     .replace(/(?:하겠습니다|합니다|입니다|있습니다|됩니다)[.!~^]*$/, '')
     .replace(/([가-힣]{2,})(?:해도|해야|하면|해요|해)$/, '$1')
     .replace(/\s+(?:있도록|하도록|되도록|할\s*수|하기\s*위해|위해|위하여|관련|관련하여|대해|대하여)$/, '')
+    .replace(/\s+(?:잊지\s*마\S*|꼭\s*챙겨\S*|챙겨\s*주\S*)$/, '')
     .replace(/[\s.,!?~^;:·\-]+$/, '').trim();
   const parts = t.split(/\s*·\s*/);
   if (parts.length === 2) {
@@ -2069,7 +2281,7 @@ function refineTitle(title, line, prevSegs, subject) {
   const ctxTopic = () => [...[...prevSegs].reverse(), subject].map(topicFrom).find(Boolean) || '';
   // "이름: 날짜" 꼴의 줄: "- 운영 기간: (더배움 담임): 9월 7일 ~", "(더배움 강사(기초)): 8월 31일 ~", "1학년: 11월 9일 ~ 13일"
   const GEN_LBL = /기간|일정|일시|날짜|기한|시간|시기/;
-  const la = src.match(/^[\s\-•·*○●▶※]*(?:\d{1,2}[.)]\s*)?([^:：()\[\]]{1,20}?)\s*[:：]\s*(?:\(([^:：]{1,30})\)\s*[:：]\s*)?(?=\d)/);
+  const la = src.match(/^[\s\-•·*○●▶※]*(?:\d{1,2}[.)]\s*)?([^:：()\[\]]{1,20}?)(?<!\d)\s*[:：]\s*(?:\(([^:：]{1,30})\)\s*[:：]\s*)?(?=\d)/);
   const lb = src.match(/^[\s\-•·*○●▶※]*\(([^:：]{1,30})\)\s*[:：]\s*(?=\d)/);
   if (la && !/제출|마감|신청|회신|작성/.test(la[1])) {
     const lbl = la[1].trim(), par = (la[2] || '').trim();
@@ -2106,7 +2318,7 @@ function refineTitle(title, line, prevSegs, subject) {
     const cands = [...[...prevSegs].reverse(), subject].map(topicFrom).filter(Boolean);
     const pick = cands.find(c => !words.length || words.some(w => c.includes(w))) || cands[0];
     if (pick && pick.length >= core.length) core = pick;
-  } else if (obj) {
+  } else if (obj && (!core.includes(obj) || /·/.test(core))) {   // 「소방 대피 훈련 실시」처럼 이미 대상이 들어 있으면 줄이지 않음
     // 주제 낱말(안전점검)만 남기고 대상+할 일을 붙임: "담당자 메모 안전점검" + 결과 제출 → "안전점검 결과 제출"
     const tp = titleTokens(core).filter(x => x.topic).map(x => x.t);
     if (tp.length) core = tp.slice(0, 2).join(' ');
@@ -2126,6 +2338,45 @@ function refineTitle(title, line, prevSegs, subject) {
   core = core.replace(/\s+/g, ' ').trim();
   if (names.length && weakTitle(core.replace(/\s*(?:준비|작성|제출|회신)$/, '')) ) core = `${core} (${names.map(n => n.replace(/선생님$/, '쌤')).join('·')})`;
   return tidyTitle(core || title);
+}
+/* ----- 「무엇을 + 하기」 찾기: 「학급 문집 원고는 … 올려 주세요」 → { obj: '학급 문집 원고', act: '제출' } -----
+   대상(은/는/을/를) 뒤 45자 안, 쉼표·마침표 전에 나오는 동작 낱말을 찾음. 사람(선생님·학생)·때 말은 대상에서 뺌 */
+const OA_VERBS = [[/확인하/, '확인'], [/올려|업로드|탑재/, '제출'], [/보내(?!\s*드)|제출|내\s*주|(?:에게|께|까지)\s*주(?:세요|시면|십시오)/, '제출'], [/회신|알려(?!\s*드)/, '회신'], [/반납/, '반납'], [/입력/, '입력'], [/작성/, '작성'], [/신청/, '신청'], [/회수/, '회수'], [/이수/, '이수'], [/배부/, '배부']];
+const OA_VERB_RE = new RegExp(OA_VERBS.map(([re]) => re.source).join('|'));
+const OA_GENERIC = /^(?:영수증|명단|대표\s*명단|이수증|신청서|계획서|보고서|동의서|자료|사진|서류|결과|일정표|양식|참석\s*여부|의견|파일)$/;
+const OA_PERSON = /(?:선생님들?|선생|쌤|교사|학생들?|분들?|담임|교직원|부장님?|여러분|위원님?들?)(?:께서|께|이|가)?$/;
+const OA_SKIPW = /^(?:오늘|내일|모레|이번|다음|지난|금일|각|각자|학급별|반|모든|전|꼭|반드시|미리|혹시|아래|위|해당|희망|참여|대상|퇴근|전까지|귀속|\d.*)$/;
+function objAct(text) {
+  const s = String(text || '').replace(/\([^)]*\)/g, '').replace(/\[[^\]]*\]|【[^】]*】/g, ' ').replace(/\s+/g, ' ').trim();
+  // 「과학실 쓰실 분」 → 과학실 사용
+  const use = s.match(/([가-힣]{1,6}(?:실|관|강당|운동장))\s*(?:을|를)?\s*(?:쓰실|쓰려|사용하실|사용할|사용하려|빌리)/); if (use) return { obj: use[1], act: '사용' };
+  // 「사진 몇 장만 보내」 → 「사진을 보내」, 「대표 2명씩 명단을」 → 「대표 명단을」
+  // 「소개글 한 편씩 보내」 → 「소개글을 보내」 / 「대표 2명씩 명단을」 → 「대표 명단을」 (뒤에 조사 붙은 낱말이 오면 수량만 뺌)
+  const s2 = s.replace(/(\S)\s+(?:몇|한|두|세|네|\d+)\s*[가-힣]{1,2}(?:씩|만)\s+(\S+)/g, (m0, a, nx) => /(?:을|를|은|는)$/.test(nx) || /(?:을|를|은|는)$/.test(a) ? `${a} ${nx}` : `${a}을 ${nx}`);
+  const re = /(\S+?)(은|는|을|를)(?=\s)/g; let m;
+  while ((m = re.exec(s2))) {
+    const end = m.index + m[0].length, rest = s2.slice(end, end + 45).split(/[.,?!~]/)[0];
+    let vm = rest.match(OA_VERB_RE);
+    if (!vm) continue;
+    // 「작성하여 … 보내」「입력한 뒤 … 제출」처럼 이어지는 동작이면 마지막 동작을 씀
+    const after = rest.slice(vm.index + vm[0].length); if (/^\s*(?:하여|해서|한\s*뒤|한\s*후|하신\s*뒤)/.test(after)) { const v2 = after.match(OA_VERB_RE); if (v2) vm = v2; }
+    const words = (s2.slice(0, m.index) + m[1]).split(' ');
+    let obj = [];
+    for (let k = words.length - 1; k >= 0 && obj.length < 4; k--) {
+      let w = words[k].replace(/[^가-힣A-Za-z0-9·\-]/g, '');
+      if (k < words.length - 1 && /^[가-힣]{2,}(?:와|과)$/.test(w) && obj.length) { obj.unshift(w.slice(0, -1)); continue; }   // 「태블릿과 충전기」 → 둘 다
+      if (k < words.length - 1 && /(?:린|한|된|던|할|운|는|은|을|를|에서|으로|로|에|께서|에게|까지|부터|고|며|해서|어서|아서|여서|하신|가신|주신|오신|내신|보신)$/.test(w) && !TOPIC_ANY(w)) break;   // 꾸미는 말·조사가 붙은 낱말에서 멈춤
+      if (!w || findDates(w, new Date()).length || /^\d+[가-힣]{0,2}씩?$/.test(w)) continue;   // 날짜·「2명씩」은 건너뜀
+      obj.unshift(w);
+    }
+    while (obj.length && OA_PERSON.test(obj[obj.length - 1])) obj.pop();       // 「공개 희망 선생님」 → 「공개 희망」
+    obj = obj.filter(w => !OA_SKIPW.test(w));                                   // 때·꾸밈 말 빼기
+    const o = obj.slice(-3).join(' ');
+    if ((o.replace(/[^가-힣A-Za-z]/g, '').length < 2 && o !== '책') || OA_PERSON.test(o)) continue;
+    const act = OA_VERBS.find(([r]) => r.test(vm[0]))[1];
+    return { obj: o, act };
+  }
+  return null;
 }
 // 지난 일을 말하는 문장 ("지난 10월 13~15일 … 열린", "2월 27일 결재 내용이라")은 일정으로 만들지 않음
 const PAST_RE = /지난\s*\d|열린|열렸|있었던|있었습니다|진행된|진행되었|진행했|결재\s*내용|결재된|했었|다녀왔|마쳤습니다/;
@@ -2332,15 +2583,29 @@ function chooseTitles(d, c) {
   const nEv = d.events.length;
   const hl = headlineOf(c.subject, c.body, !!c.kk);
   d.events.forEach(e => {
-    if (hl) {
-      // 일정이 하나이거나, 그 줄에 자기만의 주제 낱말이 없으면 첫머리 제목을 씀
+    if (hl && !e.perTitle) {
+      // 일정이 하나이거나, 그 줄에 자기만의 주제 낱말이 없으면 첫머리 제목을 씀 (날짜마다 따로 붙인 제목은 그대로)
       const own = topicFrom(e.src || ''), hf = hl.replace(/\s/g, '');
-      if (nEv === 1 || !own || hf.includes(own.replace(/\s/g, '')) || own.split(' ').some(w => w.length >= 2 && hf.includes(w))) { e.alts0 = e.title; e.title = hl; e.fromHL = true; }
+      if (e.title.replace(/\s/g, '').includes(hf) && e.title.length > hl.length) { /* 「학부모 상담 주간」이 「학부모 상담」보다 자세하면 그대로 */ }
+      else if (nEv === 1 || !own || hf.includes(own.replace(/\s/g, '')) || own.split(' ').some(w => w.length >= 2 && hf.includes(w))) { e.alts0 = e.title; e.title = hl; e.fromHL = true; }
     }
     e.title = e.title.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, ' ').replace(/\s+/g, ' ').trim() || e.title;   // 제목 속 이모지(📅) 빼기
     const cs = titleCands(e, { ...c, nEv });
     const cur = cs.find(x => x.t === tidyTitle(stripJunkWords(e.title))) || { sc: -99 };
-    if (!e.fromHL && cs[0] && cs[0].kind !== 'line' && cs[0].sc > cur.sc + 1.5) e.title = cs[0].t;
+    if (!e.fromHL && !e.perTitle && cs[0] && cs[0].kind !== 'line' && cs[0].sc > cur.sc + 1.5) e.title = cs[0].t;
+    // 할 일(제출·회신·반납…)이면 「무엇 + 하기」가 제목에 드러나게: 대상이 제목에 없으면 바꾸거나 덧붙임
+    const oa = !e.perTitle && objAct(e.oaSrc || e.src);
+    if (oa && (e.deadline || e.category === '제출·마감' || oa.act === '사용')) {
+      const flat = x => x.replace(/\s/g, ''), core = e.title.split(' ').filter(w => !/^(?:제출|회신|신청|입력|작성|요청|안내|이수|마감|협조|반납)$/.test(w)).join(' ');
+      if (oa.act === '사용' && !/사용/.test(e.title)) { e.alts0 = e.alts0 || e.title; e.title = `${oa.obj} 사용`; }   // 「과학실 쓰실 분」 → 「과학실 사용」
+      else if (!flat(e.title).includes(flat(oa.obj).replace(/서$/, ''))) {          // 「돌봄교실 신청」 ⊃ 「돌봄교실 신청서」
+        const add = `${oa.obj} ${oa.act}`, lastW = core.split(' ').pop() || '';
+        // 「송년회」+「참석 여부 회신」처럼 주제(행사 이름)가 분명하고 대상이 흔한 서류면 앞에 주제를 붙임
+        const share = oa.obj.split(' ').some(w => core.includes(w));
+        e.alts0 = e.alts0 || e.title;
+        e.title = OA_GENERIC.test(oa.obj) && !share && new RegExp('^(?:' + T_TOPIC.source + ')$').test(lastW) && (core + add).length <= 22 ? `${core} ${add}` : add;
+      }
+    }
     e.title = formulaTitle(e.title, e);
     const extra = e.alts0 ? [{ t: e.alts0, kind: 'line' }] : [];
     e.alts = extra.concat(cs).map(x => ({ t: formulaTitle(x.t, e), k: x.kind })).filter((x, i, a) => x.t && x.t !== e.title && a.findIndex(y => y.t === x.t) === i).slice(0, 3);
@@ -2360,26 +2625,30 @@ function chooseTitles(d, c) {
 const PLACE_TOK = /^(?:[가-힣0-9]{0,6}(?:교무실|행정실|보건실|연구실|시청각실|회의실|교장실|교감실|과학실|음악실|미술실|컴퓨터실|체육관|강당|운동장|교실|급식실|방송실|상담실|채움터|만담터))(?:에서|으로|로|에)?$/;
 const LABEL_TOK = /^(?:일시|일정|기간|날짜|장소|시간)$/;
 const TERMS = /학년\s*협의회|학업성적관리위원회|학교운영위원회|운영위원회|학교폭력|선도위원회|동의서|가정통신문|생활기록부|생기부|나이스|공개수업|수업\s*나눔|수업\s*공개|보결|보강|교실마실|다모임|건강검사|신체발달|체험학습|현장체험|수련회|졸업식|졸업앨범|입학식|종업식|방학식|개학식|연말정산|청렴연수|직무연수|연수비|교원평가|학부모\s*상담|상담주간|안전점검|소방훈련|대피훈련|예방교육|성교육|학예회|운동회|체육대회|축제|반편성|평가\s*계획|성적\s*처리|교과서|추경/;
-const ACTION_RE = /(제출|회신|신청|입력|작성|등록|투표|응답)/;
+const ACTION_RE = /(제출|회신|신청|입력|작성|등록|투표|응답|이수|반납|배부|회수|확인|사용)/;
 function formulaTitle(title, e) {
   let t = String(title || '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, ' ').replace(/\s+/g, ' ').trim();
   if (!t) return t;
   // 앞의 [부서] 꼬리표 빼기, 긴 제목은 뒤쪽 괄호·"/ …" 덧붙임을 줄임
   t = t.replace(/^\s*[\[【]([^\]】]{1,12})[\]】]\s*/, (m, x) => DEPT_RE.test(x.trim()) ? '' : m);
+  t = t.replace(/^\s*[【\[〈<]\s*([^\]】〉>]{2,40}?)\s*[\]】〉>]\s*$/, '$1').replace(/^\s*(?:re|fw|fwd)\s*:\s*/i, '');   // 제목 전체를 감싼 【 】, 앞의 RE:
+  if (e.category === '제출·마감' || e.deadline) t = t.replace(/\s+요청$/, '');            // 「연수 이수 요청」 → 「연수 이수」
   for (let k = 0; k < 3 && t.replace(/\s/g, '').length > 18; k++) { const u = t.replace(/\s*[(\[][^)\]]*[)\]]\s*$/, '').replace(/\s*\/[^/]*$/, '').replace(/\s*[(\[][^)\]]*$/, '').trim(); if (u === t || u.replace(/[^가-힣]/g, '').length < 4) break; t = u; }
   // "A · 교무실 제출" → "A 제출" (점 뒤가 장소·동작뿐이면 합침)
   t = t.replace(/\s*·\s*([가-힣]{0,6}(?:실|관|부|강당|운동장))?\s*(제출|회신|신청|입력|작성)$/, ' $2');
   let w = t.split(' ').filter(Boolean);
   const strip = x => x.replace(/[^가-힣A-Za-z0-9]/g, '');
   // 장소·이름표·"학급별/각" 같은 앞말 빼기 (다 빼면 원래 제목 유지)
-  const kept = w.filter((x, i) => !(PLACE_TOK.test(strip(x)) && !/^(?:사용|이용|대여|정리|청소|점검|공사|배정|개방)/.test(strip(w[i + 1] || ''))) && !LABEL_TOK.test(strip(x)) && !(i === 0 && /^(?:학급별|각|모든|전체|대상)$/.test(strip(x))));
-  if (kept.length && kept.join('').replace(/[^가-힣]/g, '').length >= 3) w = kept;
+  // 「학부모 독서 교실」처럼 이름 뒤의 「교실」은 살림
+  const kept = w.filter((x, i) => !(PLACE_TOK.test(strip(x)) && !/^(?:돌봄교실|방과후교실)$/.test(strip(x)) && !(strip(x) === '교실' && i > 0) && !/^(?:사용|이용|대여|정리|청소|점검|공사|배정|개방|신청|운영|모집)/.test(strip(w[i + 1] || ''))) && !LABEL_TOK.test(strip(x)) && !(i === 0 && /^(?:학급별|각|모든|전체|대상)$/.test(strip(x))));
+  // 다 빼고 낱말 하나만 남으면(「교실 안전점검」 → 「안전점검」) 원래대로 둠
+  if (kept.length && kept.join('').replace(/[^가-힣]/g, '').length >= 3 && !(kept.length === 1 && w.length > 1 && kept[0].length <= 4)) w = kept;
   // 회의·행사·일정 제목 끝의 "안내/알림/공지"는 빼기 (낱말이 2개 이상 남을 때)
   if (w.length >= 2 && /^(?:안내|알림|공지|공지사항|안내드립니다)$/.test(strip(w[w.length - 1])) && e.category !== '제출·마감') w.pop();
   if (w.length >= 3 && /^(?:안내|알림)$/.test(strip(w[w.length - 1]))) w.pop();
   t = w.join(' ').replace(/^[\s\/·,\-]+|[\s\/·,\-]+$/g, '');
   // 제출·마감은 끝을 동작으로: "현장체험학습 동의서" + 줄에 "제출" → "현장체험학습 동의서 제출"
-  if (e.category === '제출·마감' && !ACTION_RE.test(t) && !/(?:개최|실시|운영|안내|공고|계획|모집|변경|조사|점검|회의|협의회|연수)$/.test(t)) { const a = String(e.src || '').match(ACTION_RE); if (a && t.replace(/[^가-힣]/g, '').length <= 14) t += ' ' + a[1]; }
+  if (e.category === '제출·마감' && !ACTION_RE.test(t.replace(/(?:신청서|계획서|보고서|확인서)$/, '')) &&!/(?:개최|실시|운영|안내|공고|계획|모집|변경|조사|점검|회의|협의회|연수)$/.test(t)) { const a = /(?:신청서|계획서|보고서|확인서)$/.test(t) ? [0, '제출'] : String(e.src || '').match(ACTION_RE); if (a && t.replace(/[^가-힣]/g, '').length <= 14) t += ' ' + a[1]; }   // 「신청서」 → 「신청서 제출」
   t = t.replace(/\s+(?:제출|회신|신청)\s+(제출|회신|신청)$/, ' $1').replace(/수업공개/g, '공개수업').trim();
   return numFix(tidyTitle(t)) || title;
 }
@@ -2504,6 +2773,27 @@ function keyInfo(body) {
   if (!info.to) { const m = flat.match(/([가-힣A-Za-z0-9]{2,12}(?:부|실|팀|메신저|메일|폼|드라이브|패들렛|링크|밴드|단톡방?|폴더|시트|게시판))\s*(?:으로|로|에|에게)\s*(?:제출|회신|보내|올려|탑재|업로드|작성)/); if (m) info.to = m[1]; }
   return info;
 }
+/* 정보 칸 (v2): 이름표(일시·장소·안건…) + 문장 속 「~에서」「~을 대상으로」「~로 제출」「~을 지참」 + 방법(메신저·학교종이·나이스…) */
+const BRING_JUNK = /^(?:꼭|미리|반드시|각자|모두|잊지\s*말고|빠짐없이)\s+|\s+(?:꼭|미리|반드시|각자|모두)$/g;
+function msgInfo(body, e) {
+  const info = keyInfo(body), flat = String(body || '').replace(/\s+/g, ' ');
+  e = e || {};
+  // 어디서: 일정 칸 → 이름표 → 문장 속 「○○에서」
+  if (!info.where) info.where = e.place || ((flat.match(PLACE_EOS) || [])[1] || '');
+  if (e.place && !info.where) info.where = e.place;
+  // 누가(대상): 「전 교직원께서는」「위원 선생님들께서는」「6학년 담임 선생님은」「전 교직원 참석 대상」
+  if (!info.who) { const m = flat.match(/(전\s*교직원|교직원\s*전체|전체\s*교직원|[1-6](?:\s*[,·~]\s*[1-6])?\s*학년\s*(?:담임\s*(?:선생님)?|학생|전체)?|위원(?:\s*선생님)?|부장(?:\s*선생님|님)?|담임\s*선생님|교과\s*전담|희망자)\s*(?:들)?\s*(?:께서는|께서|은|는|이|가)?\s*(?:모두\s*)?(?:[^.!?]{0,45}?)(?:참석|대상|참여|이수|제출|신청)/); if (m) info.who = m[1].replace(/\s+/g, ' ').trim(); }
+  // 무엇을 가져오나: 「출석부 꼭 챙겨」「신분증을 지참」「진도표 초안을 준비해 오세요」「운동화를 챙겨 오세요」
+  if (!info.bring) { const m = flat.match(/([가-힣A-Za-z0-9·, ]{2,20}?)\s*(?:을|를)?\s*(?:꼭\s*|미리\s*|반드시\s*)?(?:지참|챙겨\s*(?:주|오)|가져\s*오|준비해\s*(?:오|와|주))/); if (m) { const v = m[1].replace(/^.*(?:별로|에서|께서는|은|는)\s+/, '').trim(); if (!/선생님|학생|^(?:오늘|내일|금일|모레|이번|다음)/.test(v) && v.replace(/[^가-힣A-Za-z]/g, '').length >= 2) info.bring = v; } }
+  if (info.bring) info.bring = info.bring.replace(BRING_JUNK, '').replace(/\s*(?:을|를)$/, '').trim();
+  // 어디로 제출: 「교무부 메신저로」「학년 공유 폴더에」「체육 창고로」「행정실로」「정보실로」
+  if (!info.to) { const m = flat.match(/([가-힣A-Za-z0-9]{1,8}(?:\s[가-힣A-Za-z0-9]{1,8}){0,2}?\s?(?:부|실|팀|폴더|창고|드라이브|패들렛|게시판|밴드|부장님?|담당(?:자)?))\s*(?:메신저)?\s*(?:으로|로|에|에게|께)\s*(?:[가-힣]{0,6}\s)?(?:제출|회신|보내|올려|탑재|업로드|반납|내\s*주|주세요|알려|모아|부탁)/); if (m) info.to = m[1].replace(/^.*(?:까지|을|를|와|과|은|는)\s+/, '').replace(/^(?:각|해당|모두)\s+/, '').trim(); }
+  // 어떻게: 메신저 · 학교종이 · 나이스 · 설문 · 드라이브 · 메일
+  if (!info.how || info.how.length > 12) { const h = [[/메신저/, '메신저'], [/학교종이/, '학교종이'], [/나이스|neis/i, '나이스'], [/forms\.gle|구글\s*폼|설문/i, '설문(링크)'], [/드라이브/, '드라이브'], [/패들렛/, '패들렛'], [/메일/, '메일'], [/댓글/, '댓글']].find(([re]) => re.test(info.how || flat)); if (h) info.how = h[1]; }
+  // 안건: 「안건: …」「협의 내용: …」「내용: …」
+  if (!info.agenda) { const m = String(body || '').match(/(?:안\s*건|협의\s*내용|내\s*용|주\s*제)\s*[:：]\s*([^\n]{2,40})/); if (m) info.agenda = m[1].trim(); }
+  return info;
+}
 // 낱말이 다른 메시지에 얼마나 드문지 (내 메시지들 안에서만 계산, 밖으로 보내지 않음)
 let dfCache = { n: -1, df: new Map() };
 const sumWords = s => [...new Set(titleTokens(String(s || '').replace(/\d+/g, ' ')).map(x => x.t).filter(w => w.length >= 2 && !NP_STOP.test(w) && !NAME_TOK.test(w) && !WD_TOK.test(w)))];
@@ -2513,46 +2803,92 @@ function docFreq() {
   state.messages.forEach(m => sumWords(m.body).forEach(w => df.set(w, (df.get(w) || 0) + 1)));
   return (dfCache = { n: state.messages.length, df });
 }
-function summaryLine(body) {
+/* 한 줄 요약 (v2): 중심 문장 1~2개를 골라 짧게 다듬음. 날짜·시간·장소는 카드 칸에 따로 보이므로 요약에서는 뺌
+   · 점수: 할 일·주제 낱말·드문 낱말 + 다른 문장·메시지 제목과 겹치는 정도(중심성, TextRank 비슷)
+   · 날짜·이름표만 있는 줄(「일시: 12월 17일 15:30」)은 고르지 않음 · 할 일이 다른 문장에 있으면 「 · 」로 이어 붙임 */
+const SUM_LBL_ONLY = /^[\s\-•·*○●◎■□▶▷►※☞]*(?:\d{1,2}[.)]\s*)?(?:일\s*시|일\s*정|기\s*간|날\s*짜|장\s*소|시\s*간|기\s*한|신청\s*기간|제출\s*기한|대\s*상|문\s*의)\s*[:：]/;
+function sumCompress(s) {
+  let t = String(s || '').replace(/^[\s\-•·*○●◎■□▶▷►※☞✔✓¿<>]+/, '').replace(/^(?:선생님들?|쌤들?|여러분)\s*[~,!]*\s*/, '').replace(/^(?:\d{1,2}|[가-하])\s*[.)]\s*/, '')
+    .replace(/^\s*[\[【(]\s*(?:긴급|중요|필독|공지|안내|재안내)\s*[\]】)]\s*/, '').replace(/^(?:혹시|다름이\s*아니라|다름이\s*아니오라)\s*/, '')
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/ㅎ+|ㅋ+|ㅜ+|ㅠ+|\^+;*|~+(?=\s|$)/g, '')
+    .replace(/\s*(?:아래|다음)과\s*같이\s*/g, ' ').replace(/https?:\/\/\S+/g, '');
+  // 날짜·시각(+까지/부터/에)은 칸에 보이므로 뺌: 「12월 18일(금)까지 학년 공유 폴더에」 → 「학년 공유 폴더에」
+  const base = new Date(), spans = findDates(t, base).map(d => [d.s, d.e]); const tm = findTime(t); if (tm) spans.push([tm.s, tm.e]);
+  const pm = t.match(PERIOD_RE); if (pm) spans.push([pm.index, pm.index + pm[0].length]);
+  if (findDates(t, base).length >= 2) spans.length = 0;   // 「1차는 10일, 2차는 17일」처럼 날짜가 핵심인 문장은 날짜를 남김
+  spans.sort((a, b) => b[0] - a[0]).forEach(([a, b]) => { const tail = t.slice(b).match(/^\s*(?:까지|부터|에는|에|은|는|의)?/)[0]; t = t.slice(0, a) + ' ' + t.slice(b + tail.length); });
+  t = t.replace(/(?:^|\s)(?:오늘|내일|모레|금일|이번\s*주|다음\s*주|오전|오후|아침|후에|후)(?=\s)/g, ' ').replace(/\(\s*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  // 말꼬리 줄이기: 「제출해 주세요」→「제출」, 「올려 주세요」→「올리기」, 「마쳐 주세요」→「마치기」, 그 밖의 부탁 → 「요청」
+  const REQ = '(?:주시기\\s*바랍니다|주세요|주십시오|주시면\\s*됩니다|주실\\s*수\\s*있을까요|주시길\\s*바랍니다)';
+  const VMAP = { 올려: '올리기', 보내: '보내기', 마쳐: '마치기', 내: '내기', 알려: '알리기', 챙겨: '챙기기', 가져와: '가져오기', 모아: '모으기', 넣어: '넣기', 켜: '켜기', 꺼: '끄기', 입고: '입기', 써: '쓰기', 맞춰: '맞추기', 받아: '받기' };
+  t = t.replace(/\s*보내\s*드립니다[.!~]*$/, ' 배부').replace(/\s*알려\s*드립니다[.!~]*$/, ' 안내')
+    .replace(/(?:하실|할)\s*수\s*(?:있습니다|있어요)[.!~]*$/, ' 가능').replace(/(?:이|가)\s*없습니다[.!~]*$/, ' 없음')
+    .replace(/([가-힣]{2,})해\s*(?:오세요|와\s*주세요)[.!~]*$/, '$1').replace(/\s챙겨\s*오세요[.!~]*$/, ' 챙기기').replace(/\s(켜|꺼)\s*두세요[.!~]*$/, (m, v) => ' ' + v + ' 두기')
+    .replace(/\s*(?:할게요|할께요|하겠습니다|드릴게요)[.!~]*$/, '').replace(/\s*나눠요[.!~]*$/, ' 나누기').replace(/\s+있어요[.!~]*$/, '');
+  t = t.replace(new RegExp('([가-힣]{2,})(?:을|를)\\s*' + REQ + '[.!?~]*$'), '$1 제출')   // 「명단을 주세요」 → 「명단 제출」
+    .replace(new RegExp('([가-힣]{2,})(?:해|하여)\\s*' + REQ + '[.!?~]*$'), '$1')
+    .replace(new RegExp('\\s(' + Object.keys(VMAP).join('|') + ')\\s*' + REQ + '[.!?~]*$'), (m, v) => ' ' + VMAP[v])
+    .replace(/\s*(?:해\s*주시기\s*바랍니다|해\s*주세요|하시기\s*바랍니다|부탁드립니다|부탁드려요|부탁해요|바랍니다|해\s*주실\s*수\s*있을까요|주세요|주시면\s*됩니다)[.!?~]*$/, ' 요청')
+    .replace(/(?:이|가)\s*(?:있습니다|있어요|있어용|있음)[.!~]*$/, '').replace(/(?:을|를)\s*(?:개최합니다|엽니다|실시합니다|진행합니다|운영합니다)[.!~]*$/, ' 개최')
+    .replace(/(?:에서|으로)?\s*(?:합니다|해요|엽니다|열립니다|진행됩니다|진행|있습니다|입니다|됩니다|돼요|바뀝니다|예정입니다|하겠습니다|했습니다|드립니다|되었습니다)[.!~]*$/, '')
+    .replace(/(?:을|를)\s*개최하오니/, ' 개최,').replace(/\s*(?:이|가|은|는|을|를)$/, '').replace(/[\s,.!]+$/, '').replace(/요청\s+요청$/, '요청').trim();
+  // 「학교폭력 예방 교육이 시청각실」 → 「시청각실에서 학교폭력 예방 교육」, 「도서관 이용이 중단」 → 「도서관 이용 중단」
+  t = t.replace(/^(.{2,40}?)(?:이|가|을|를|은|는)\s+((?:[가-힣A-Za-z0-9○]+\s){0,2}[가-힣A-Za-z0-9○]*(?:실|관|강당|운동장|교실|체육관|식당))$/, '$2에서 $1')
+    .replace(/(\S+)(?:이|가)\s+(중단|변경|취소|연기|시작|종료)$/, '$1 $2').replace(/\s+,/g, ',').replace(/\s+/g, ' ').trim();
+  return t;
+}
+function summaryLine(body, subject) {
   const { n, df } = docFreq();
   const strip = l => l.replace(/^(?:선생님들?|쌤들?)?\s*[,~!]*\s*(?:안녕하(?:세요|십니까)|수고\s*많으십니다|고생\s*많으십니다|좋은\s*아침입니다)[\s.!?~^:)]*/, '').trim();
   const segs = String(body || '').split(/\r?\n/).flatMap(l => l.split(SENT_SPLIT)).map(s => strip(s.trim()))
-    .filter(s => s.replace(/[^가-힣A-Za-z0-9]/g, '').length >= 6 && !GREET.test(s) && !CLOSING.test(s) && !HEADER_RE.test(s) && !SKIP_LINE.test(s) && !/^>|님이\s*보낸\s*글/.test(s) && !(THANKS.test(s) && s.length < 30));
+    .filter(s => s.replace(/[^가-힣A-Za-z0-9]/g, '').length >= 6 && !GREET.test(s) && !CLOSING.test(s) && !HEADER_RE.test(s) && !SKIP_LINE.test(s) && !/^>|님이\s*보낸\s*글/.test(s)
+      && !(THANKS.test(s) && s.length < 30)
+      && !/^[가-힣\s]{2,10}(?:부|실|팀)입니다[.!]?$/.test(s));   // 「교무부입니다.」 같은 자기소개 줄
   if (!segs.length) return '';
-  let best = null, bs = -99;
-  segs.slice(0, 25).forEach((s, i) => {
+  const words = segs.map(s => sumWords(s)), subjW = sumWords(subject || '');
+  const scored = segs.slice(0, 25).map((s, i) => {
     let sc = 0;
-    if (findDates(s, new Date()).length) sc += 3;
-    if (findTime(s)) sc += 1.5;
-    if (PLACE_LABEL.test(s) || PLACE_EOS.test(s)) sc += 1;
-    if (ACTS.some(([re]) => re.test(s))) sc += 2;
-    if (/까지/.test(s)) sc += 1.5;
-    if (TOPIC_ANY(s)) sc += 1.5;
-    const rare = sumWords(s).filter(w => (df.get(w) || 0) <= Math.max(2, n * 0.03)).length;
-    sc += Math.min(rare, 3) * 0.6;
-    if (i < 3) sc += 1;
-    const L = s.length; if (L >= 15 && L <= 90) sc += 1; else if (L > 150) sc -= 1.5;
-    if (/[?？]\s*$/.test(s)) sc -= 1;
-    if (sc > bs) { bs = sc; best = s; }
-  });
-  // 앞의 번호·기호·"방법:" 같은 이름표를 떼고, 끝의 높임 말꼬리만 줄임 (~ 같은 기간 표시는 살림)
-  let t = best.replace(/^[\s\-•·*○●◎■□▶▷►※☞✔✓¿<>]+/, '').replace(/^(?:선생님들?|쌤들?|여러분)\s*[~,!]*\s*/, '').replace(/^(?:\d{1,2}|[가-하])\s*[.)]\s*/, '').replace(/^[^:：\s]{1,8}\s*[:：]\s*/, '')
-    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/ㅎ+|ㅋ+|ㅜ+|ㅠ+|\^+;*/g, '')
-    .replace(/\s*(?:해\s*주시기\s*바랍니다|해\s*주세요|하시기\s*바랍니다|부탁드립니다|부탁드려요|바랍니다)[.!~]*$/, ' 요청')
-    .replace(/(?:하겠습니다|했습니다|있습니다|입니다|합니다|드립니다|되었습니다|됩니다|예정입니다)[.!~]*$/, '').replace(/[\s,.!]+$/, '').replace(/요청\s+요청$/, '요청').trim();
-  if (t.length > 80) t = t.slice(0, 80).replace(/\s+\S*$/, '') + '…';
+    const content = sumCompress(s).replace(/[^가-힣A-Za-z]/g, '');
+    if (content.length < 5 && !/^(?:안\s*건|내\s*용|주\s*제)\s*[:：]/.test(s.trim())) sc -= 6;   // 날짜·시간만 남는 줄
+    if (SUM_LBL_ONLY.test(s)) sc -= 2.5;
+    if (s.length <= 32 && !/(?:다|요|함|음|죠|니다)[.!?~^]*$/.test(s.trim()) && i === 0) sc -= 1.5;   // 첫 줄 머리글(제목과 같은 말)은 덜 고름
+    if (findDates(s, new Date()).length) sc += 1.5;
+    if (ACTS.some(([re]) => re.test(s)) || /부탁|주세요|바랍니다|해\s*주/.test(s)) sc += 2.5;
+    if (/까지/.test(s)) sc += 1;
+    if (TOPIC_ANY(s) || TERMS.test(s)) sc += 1.5;
+    const rare = words[i].filter(w => (df.get(w) || 0) <= Math.max(2, n * 0.03)).length;
+    sc += Math.min(rare, 3) * 0.5;
+    // 중심성: 다른 문장·메시지 제목과 겹치는 낱말
+    const ov = words[i].filter(w => words.some((o, j) => j !== i && o.includes(w)) || subjW.includes(w)).length;
+    sc += Math.min(ov, 4) * 0.5;
+    if (i < 3) sc += 0.5;
+    const L = s.length; if (L >= 12 && L <= 90) sc += 1; else if (L > 150) sc -= 1.5;
+    if (/[?？]\s*$/.test(s)) sc -= 0.5;
+    return { s, i, sc, w: words[i] };
+  }).sort((a, b) => b.sc - a.sc);
+  const best = scored[0];
+  let pick = [best];
+  // 둘째 문장: 할 일이거나 새 낱말을 더해 주면 이어 붙임 (원래 순서대로)
+  const second = scored.slice(1).find(x => x.sc >= best.sc - 4.5 && x.sc > -1 && sumCompress(x.s).replace(/[^가-힣A-Za-z]/g, '').length >= 5 && x.w.filter(w => !best.w.includes(w)).length >= 2);
+  if (second) pick.push(second);
+  pick.sort((a, b) => a.i - b.i);
+  let parts = pick.map(x => sumCompress(x.s)).filter(x => x.replace(/[^가-힣A-Za-z]/g, '').length >= 3);
+  if (!parts.length) parts = [sumCompress(best.s)];
+  let t = parts.join(' · ');
+  if (parts.length > 1 && t.length > 100) t = parts.find((x, k) => pick[k] === best) || parts[0];
+  if (t.length > 90) t = t.slice(0, 90).replace(/\s+\S*$/, '') + '…';
   return t;
 }
 function summaryHTML(e, m) {
-  const info = keyInfo(m.body), one = summaryLine(m.body);
+  const info = msgInfo(m.body, e), one = summaryLine(m.body, m.subject);
   const when = info.when || (fmtDate(e.date) + (e.endDate && e.endDate !== e.date ? ' ~ ' + fmtDate(e.endDate) : '') + (e.time ? ' ' + e.time : '') + (e.period ? ' ' + e.period : ''));
   const todo = todoList(e).filter(x => !x.done).map(x => x.t)[0];
-  const rows = [['🗓 언제', when], ['📍 어디', e.place || info.where], ['👥 대상', info.who], ['✅ 할 일', todo], ['🎒 준비물', info.bring], ['📮 제출처', info.to], ['☎ 문의', info.ask]].filter(r => r[1]);
+  const rows = [['🗓 언제', when], ['📍 어디', e.place || info.where], ['👥 대상', info.who], ['✅ 할 일', todo], ['📋 안건', info.agenda], ['🎒 준비물', info.bring], ['📮 제출처', info.to], ['💻 방법', info.how], ['☎ 문의', info.ask]].filter(r => r[1]);
   if (!one && rows.length < 2) return '';
   return `<div class="sumbox">${one ? `<div class="sum1"><span class="orig-label">한 줄 요약</span><p>${esc(one)}</p></div>` : ''}<dl class="sumgrid">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`;
 }
 
-function parseMessage(text, baseStr, senderIn) {
+function parseMessage(text, baseStr, senderIn, opts = {}) {   // opts.ownItems: 번호 목록 항목은 그 항목 말로만 제목 (카톡 공지형)
   const lines = text.split(/\r?\n/);
   let sender = senderIn || '', received = null;
   for (const ln of lines) {
@@ -2592,22 +2928,69 @@ function parseMessage(text, baseStr, senderIn) {
       if (nx && !findDates(nx, base).length) { const t2 = findTime(nx); if (t2) tm = { time: t2.time, s: 0, e: 0 }; }
     }
     const pm = line.match(PERIOD_RE);
-    const period = pm ? pm[0].replace(/\s+/g, '') : '';
+    const period = pm ? periodText(pm[0]) : '';
     const deadline = DEADLINE_RE.test(line);
-    const place = ((line.match(PLACE_LABEL) || line.match(PLACE_EOS) || [])[1] || (deadline ? '' : msgPlace) || '').trim().slice(0, 40);
+    const eosM = line.match(PLACE_EOS), lblM = line.match(PLACE_LABEL);
+    const place = ((lblM || eosM || [])[1] || (deadline ? '' : msgPlace) || '').trim().slice(0, 40);
     const spans = ds.map(d => ({ s: d.s, e: d.e }));
     if (tm && tm.e > tm.s) spans.push({ s: tm.s, e: tm.e });
     if (pm) spans.push({ s: pm.index, e: pm.index + pm[0].length });
+    // 「상담실에서 ○○○ 학생 상담」: 장소(상담실에서)는 장소 칸으로 → 제목은 「학생 상담」 (장소를 빼면 제목이 남을 때만)
+    if (!lblM && eosM) { const rest = line.slice(0, eosM.index) + ' ' + line.slice(eosM.index + eosM[0].length); if (smartTitle(cleanTitle(rest, [], ''))) spans.push({ s: eosM.index, e: eosM.index + eosM[0].length }); }
     const nonOverlap = spans.filter((sp, k) => !spans.some((o, j) => j < k && sp.s < o.e && sp.e > o.s));
     const longTitle = cleanTitle(line, nonOverlap, subject);
+    const prevSegs = segs.slice(0, i).filter(s => s.trim().length > 2 && !SKIP_LINE.test(s)).slice(-3);
     // 줄 제목 → 줄의 핵심 명사("리그전 교감 보결") → 메시지 제목 → 줄 앞부분 순서
-    const rawTitle = tidyTitle(smartTitle(longTitle) || nounPhraseTitle(longTitle, '', 2, true) || smartTitle(subject) || (longTitle.length > 32 ? longTitle.slice(0, 32) + '…' : longTitle));
-    const title = refineTitle(rawTitle, line, segs.slice(0, i).filter(s => s.trim().length > 2 && !SKIP_LINE.test(s)).slice(-3), subject);
+    // ② 번호 목록 항목(카톡 공지형): 앞줄·머리말의 말이 섞이지 않게 그 항목 말로만 제목, 너무 짧으면 머리말의 주제를 붙임
+    const isItem = !!opts.ownItems && KK_LIST_LINE.test(line);
+    let rawTitle, title0;
+    if (isItem) {
+      const own = cleanTitle(line, nonOverlap, '');
+      rawTitle = tidyTitle(smartTitle(own) || nounPhraseTitle(own, '', 1, true) || (own.length > 32 ? own.slice(0, 32) + '…' : own));
+      title0 = refineTitle(rawTitle, line, [], '');
+      const first = body.find(l => l.trim()) || '', hdrIsMark = /^\s*(?:[【\[■◆▣]|<)/.test(first);   // 「■ 제목」 줄은 목록 표시가 아니라 머리말
+      const hdr = hdrIsMark ? first : (body.find(l => l.trim() && !KK_LIST_LINE.test(l)) || ''), itemsN = body.filter(l => KK_LIST_LINE.test(l) && l !== hdr).length;
+      // 「■ 겨울방학 생활 안내 가정통신문 / - 23일까지 배부해 주세요」처럼 머리말 아래 항목이 하나뿐이면 머리말이 곧 제목 (+ 항목의 할 일)
+      const lblLine = /^[\s\-•·▸▶*]*(?:\d{1,2}[.)]\s*)?(?:일\s*시|기\s*간|기\s*한|일\s*정|날\s*짜|장\s*소|시\s*간)\s*[:：]/.test(line);   // 「- 일시 : 5월 17일 15:00」 = 제목 없는 이름표 줄
+      if (lblLine && hdr) { const h = hlClean(hdr).replace(/^[■◆▣【\[<\s]+|[】\]>\s]+$/g, ''); if (h.replace(/[^가-힣]/g, '').length >= 3) title0 = tidyTitle(h); }
+      else if (itemsN === 1 && /^\s*(?:[【\[■◆▣]|<)/.test(hdr)) { const h = hlClean(hdr).replace(/^[■◆▣【\[<\s]+|[】\]>\s]+$/g, ''), act = (line.match(/(배부|제출|회신|신청|입력|작성|반납|확인|참석)/) || [])[1]; if (h.replace(/[^가-힣]/g, '').length >= 3) title0 = tidyTitle(act && !h.includes(act) ? `${h} ${act}` : h); }
+      else if (weakTitle(title0)) { const tp = topicFrom(hlClean(hdr)); if (tp && !title0.includes(tp)) title0 = tidyTitle(`${title0} ${tp}`); }
+    } else {
+      rawTitle = tidyTitle(smartTitle(longTitle) || nounPhraseTitle(longTitle, '', 2, true) || smartTitle(subject) || (longTitle.length > 32 ? longTitle.slice(0, 32) + '…' : longTitle));
+      title0 = refineTitle(rawTitle, line, prevSegs, subject);
+    }
+    // 「도서관에서 학부모 독서 교실이 열립니다」: 「~이/가 열립니다·있습니다·진행됩니다」의 앞말이 행사 이름 (제목에 주제 낱말이 없을 때)
+    if (!TOPIC_ANY(title0)) { const es = line.replace(/\([^)]*\)/g, ' ').match(/([가-힣A-Za-z0-9]{2,}(?:\s+[가-힣A-Za-z0-9]{2,}){0,3})(?:이|가)\s*(?:열립니다|열려요|있습니다|있어요|진행됩니다|실시됩니다|예정입니다)/);
+      if (es) { const ws = es[1].split(/\s+/); let k = ws.length; while (k > 0 && !/(?:에서|에|까지|부터|에는)$/.test(ws[k - 1]) && !findDates(ws[k - 1], base).length && !/^\d/.test(ws[k - 1])) k--; const name = ws.slice(k).join(' '); if (name.replace(/[^가-힣]/g, '').length >= 4) title0 = tidyTitle(name); } }
+    // 「일시: 12. 16.(수) 14:30 / 장소: … / 내용: 교육과정 협의회」 → 제목은 「내용:」 줄에서
+    if (/^(?:일\s*시|일\s*자|날\s*짜|기\s*간|시\s*간)$/.test(title0)) { const cm = body.map(l => l.match(/^\s*(?:내\s*용|제\s*목|행\s*사\s*명|건\s*명|주\s*제)\s*[:：]\s*(.{2,40})/)).find(Boolean); if (cm) title0 = tidyTitle(cm[1].trim()); }
+    // 「1차 회의는 12월 10일, 2차 회의는 12월 17일」「회의는 2일, 연수는 9일」: 날짜마다 그 앞(또는 뒤)의 말로 제목
+    const perTitle = (() => {
+      if (ds.length < 2 || ds.some(d => d.listItem)) return null;
+      const topicOf = c => { const x = cleanTitle(c, [], ''); return x && (T_TOPIC.test(x) || EXTRA_TOPIC.test(x)) ? x : ''; };
+      const before = ds.map((d, k) => topicOf(line.slice(k ? ds[k - 1].e : 0, d.s)));
+      const after = ds.map((d, k) => topicOf(line.slice(d.e, k < ds.length - 1 ? ds[k + 1].s : line.length)));
+      const pick = before.every(Boolean) ? before : after.every(Boolean) ? after : null;
+      if (!pick) return null;
+      const ts = pick.map(c => refineTitle(tidyTitle(smartTitle(c) || nounPhraseTitle(c, '', 1, true) || c), c, prevSegs, subject));
+      return new Set(ts).size > 1 ? ts : null;
+    })();
+    // 한 문장에 할 일이 둘: 「4일까지 신청해 주시고, 참관록은 11일까지 제출해 주세요」 → 쉼표 앞뒤 마디마다 「무엇 + 하기」
+    const cuts = [0]; for (const cm of line.matchAll(/(?:고|며|면서|시고|하고),\s+/g)) cuts.push(cm.index + cm[0].length); cuts.push(line.length);
+    const clauseOf = d => { let a = 0, b = line.length; for (let k = 0; k < cuts.length - 1; k++) if (d.s >= cuts[k] && d.s < cuts[k + 1]) { a = cuts[k]; b = cuts[k + 1]; } return line.slice(a, b); };
+    const perOA = (() => {
+      if (perTitle || ds.length < 2 || cuts.length < 3) return null;
+      const ctx = topicFrom(subject) || '';
+      const ts = ds.map(d => { const o = objAct(clauseOf(d)); if (!o) return ''; return o.obj.replace(/[^가-힣]/g, '').length <= 2 && ctx && !ctx.includes(o.obj) ? `${ctx} ${o.obj} ${o.act}` : `${o.obj} ${o.act}`; });
+      return ts.every(Boolean) && new Set(ts).size === ts.length ? ts.map(t => tidyTitle(t)) : null;
+    })();
     const past = PAST_RE.test(line) && !/까지|마감/.test(line);
-    ds.forEach(d => {
+    ds.forEach((d, di) => {
+      const title = perTitle ? perTitle[di] : perOA ? perOA[di] : title0;
       if (past) return;   // 지난 일 (해를 넘겨 내년 날짜로 잘못 잡히는 것도 막음)
       const ev = {
         keep: true, title, todos: [], _seg: i, date: ymd(d.date), endDate: d.end ? ymd(d.end) : '',
+        ...(perTitle || perOA || isItem ? { perTitle: true } : {}), ...(cuts.length > 2 ? { oaSrc: clauseOf(d) } : {}),
         time: tm ? tm.time : '', period, place, deadline,
         // 분류는 그 줄 내용을 먼저 보고, 줄에서 알 수 없을 때만 메시지 제목을 참고
         category: (() => { const c = categorize(line, deadline); return c !== '일정' ? c : categorize(line + ' ' + subject, deadline); })(), src: line.trim(), wdMismatch: d.wdMismatch, explicit: !!d.explicit,
@@ -2827,13 +3210,18 @@ async function coolMessagesFromXls(arrayBuffer, name) {
 // 새 메시지가 없을 때 이유를 알려 줌 (너무 오래됨 / 이미 넣음)
 function whyNoNew(total, oldCnt, seenCnt, days, last) {
   if (!total) return '파일 안에서 메시지를 찾지 못했어요.';
-  if (oldCnt === total) return `파일 안 메시지가 모두 최근 ${days}일보다 오래됐어요 (가장 최근 ${last ? fmtDate(last) : '-'}). 설정 → "최근 ○일 메시지만 보기"를 비우면 전체를 읽어요.`;
+  if (oldCnt === total) return `파일 안 메시지가 모두 최근 ${days}일보다 오래됐어요 (가장 최근 ${last ? fmtDate(last) : '-'}). 메시지함에는 「기간 밖」으로 넣었고, 일정은 만들지 않았어요. 일정까지 찾으려면 설정 → "최근 ○일 메시지만 보기"를 비우고 다시 「새 메시지 확인」을 눌러 주세요.`;
   if (seenCnt) return `이미 넣은 메시지예요 (${seenCnt}개). 같은 파일은 한 번만 읽어요. 처음부터 다시 정리하려면 설정의 "전체 다시 읽기"를 눌러 주세요.`;
   return '새 메시지가 없어요.';
 }
 /* ----- 반영되지 않은 메시지 (미반영 탭) -----
    일정으로 만들지 않은 메시지도 버리지 않고 이유와 함께 모아 둠. 목록엔 앞부분만, 원문 전체는 브라우저 안 큰 저장소(IndexedDB)에 */
-const INBOX_REASON = { nodate: '날짜 없음', past: '지난 일정', weak: '일정으로 보기 어려움', reply: '짧은 답장·인사' };
+const INBOX_REASON = { nodate: '날짜 없음', past: '지난 일정', weak: '일정으로 보기 어려움', reply: '짧은 답장·인사', old: '기간 밖 (일정 안 만듦)' };
+// 「최근 ○일」보다 오래된 메시지: 일정은 만들지 않고 메시지함에만 넣음. 나중에 기간을 넓혀 다시 읽으면 이 표시를 지우고 일정을 다시 찾음
+function dropOldInbox(key) {
+  const i = (state.inbox || []).findIndex(x => x.key === key && x.reason === 'old');
+  if (i >= 0) { const [it] = state.inbox.splice(i, 1); idb.delMany(['body:' + it.id]).catch(() => {}); }
+}
 let rescanAll = false;          // "전체 다시 읽기": 이미 읽은 메시지도 다시 봄
 let pendingInbox = [];
 const msgDays = () => { const v = +(getPref().kkDays || 0); return v > 0 ? v : 0; };   // 0 = 전체
@@ -2863,6 +3251,28 @@ async function commitInbox() {
   save();
   return items.length;
 }
+// 쿨메신저 메시지 하나의 일정 제목 정하기 (가져오기와 시험 문제집이 같이 씀). m = { title, body, attach }
+function coolTitles(d, m) {
+  // 제목 칸이 비었거나 "제목 없음"이면 내용을 보고 제목을 만듦
+  // 제목 칸이 인사말("선생님 안녕하세요…")이거나 한두 글자뿐이면 제목이 없는 것으로 봄
+  const noTitle = NO_TITLE.test(m.title) || GREET_TITLE.test(m.title) || m.title.replace(/[^가-힣A-Za-z0-9]/g, '').length < 2;
+  const made = noTitle ? contentTitle(m.body, m.attach) : '';
+  d.subject = noTitle ? made : (m.title.length > 60 ? m.title.slice(0, 60) + '…' : m.title);
+  // 쿨메신저는 제목 칸이 잘 정리돼 있음: [대괄호] 안 제목 → 제목 칸 핵심어 순으로 사용
+  // [교무부]처럼 부서 이름만 든 괄호는 제목으로 쓰지 않고, 괄호 뒤 글로 제목을 만듦
+  const brAll = [...(m.title + '\n' + m.body.split(/\n/).slice(0, 2).join('\n')).matchAll(/[\[【]([^\]】]{2,40})[\]】]/g)].map(x => x[1].trim());
+  const br = brAll.find(b => !DEPT_RE.test(b) && b.length >= 3);
+  const titleRest = m.title.replace(/^\s*(?:\([^)]*\)\s*)?(?:[\[【][^\]】]*[\]】]\s*)+/, '').trim();
+  const subjTitle = tidyTitle((br && br.trim()) || (!noTitle && titleRest ? (smartTitle(titleRest) || nounPhraseTitle(titleRest, '', 2, true) || (titleRest.length <= 24 ? titleRest : '')) : '') || made || '');
+  // 메시지 제목은 그 줄에서 만든 제목이 약할 때만 씀 ("선거 홍보물 제작"처럼 줄 제목이 좋으면 그대로 둠)
+  const weakT = s => !s || s.replace(/[^가-힣A-Za-z0-9]/g, '').length < 4 || GREET_TITLE.test(s) || !/[가-힣]{2,}\s+[가-힣]{2,}/.test(s);
+  // 인사말로 만든 메시지 제목("이양 고생많으셨습니당")이나, 이미 문맥으로 다듬은 제목("준비 (다정·수빈쌤)")은 바꾸지 않음
+  const subjClean = stripJunkWords(subjTitle);
+  const subjOk = subjClean && !/고생|수고|안녕|감사|많으셨|반갑/.test(subjClean) && !/^(?:제출|작성|회신|입력|신청|실시|준비|안내)$/.test(subjClean);
+  const keepT = s => /\([^)]+\)$/.test(s) || / (?:제출|작성|회신|입력|신청|실시|준비|지도|협의)$/.test(s);
+  if (subjOk) d.events.forEach(e => { if (keepT(e.title) || e.perTitle) return; if (weakT(e.title) && !weakT(subjClean)) e.title = subjClean; else if (weakT(e.title) && d.events.length === 1) e.title = subjClean; });
+  chooseTitles(d, { subject: noTitle ? '' : m.title, attach: m.attach, body: m.body });   // 첨부파일 이름·제목 칸·머리글 후보와 비교
+}
 async function importCoolXls(arrayBuffer, label, deferFinish) {
   let res;
   try { res = await coolMessagesFromXls(arrayBuffer, label); } catch (e) { toast(`${label}: ${e.message}`); setCoolStatus(`${label}: ${e.message}`); return; }
@@ -2874,9 +3284,11 @@ async function importCoolXls(arrayBuffer, label, deferFinish) {
   let newCnt = 0, found = 0, oldCnt = 0, seenCnt = 0, inboxCnt = 0; const dupSeen = new Set();
   const last = res.msgs.reduce((a, m) => m.date > a ? m.date : a, '');
   for (const m of res.msgs) {
-    if (m.date < from) { oldCnt++; continue; }
     collectLinks((m.title || '') + '\n' + m.body, { src: 'cool', source: '쿨메신저', sender: m.sender, date: m.date, time: m.time, title: m.title });   // 🔗 링크 모으기 (이미 본 메시지도)
     const k = 'cool|' + m.date + '|' + m.time + '|' + m.sender + '|' + m.title.slice(0, 60);
+    // 「최근 ○일」보다 오래된 메시지: 일정은 만들지 않지만 메시지함에는 모두 보이게 (「이미 읽음」으로는 표시하지 않음)
+    if (m.date < from) { oldCnt++; if (!seen.has(k) && (m.body.trim() || m.title.trim())) { queueInbox({ key: k, src: 'cool', source: '쿨메신저', sender: m.sender, date: m.date, time: m.time, title: (m.title || m.body.split('\n')[0] || '').slice(0, 60), body: m.body || m.title, reason: 'old', ...(m.attach ? { attach: m.attach } : {}) }); inboxCnt++; } continue; }
+    dropOldInbox(k);
     if (seen.has(k) || pendingSeen.includes(k)) { seenCnt++; continue; }
     pendingSeen.push(k); newCnt++;
     const d = parseMessage(m.body, m.date, m.sender);
@@ -2889,27 +3301,9 @@ async function importCoolXls(arrayBuffer, label, deferFinish) {
       if (m.body.trim() || m.title.trim()) { queueInbox({ key: k, src: 'cool', source: '쿨메신저', sender: m.sender, date: m.date, time: m.time, title: (m.title || m.body.split('\n')[0] || '').slice(0, 60), body: m.body || m.title, reason: inboxReason(m.body, raw, afterPast), ...(m.attach ? { attach: m.attach } : {}) }); inboxCnt++; }
       continue;
     }
-    // 제목 칸이 비었거나 "제목 없음"이면 내용을 보고 제목을 만듦
-    // 제목 칸이 인사말("선생님 안녕하세요…")이거나 한두 글자뿐이면 제목이 없는 것으로 봄
-    const noTitle = NO_TITLE.test(m.title) || GREET_TITLE.test(m.title) || m.title.replace(/[^가-힣A-Za-z0-9]/g, '').length < 2;
-    const made = noTitle ? contentTitle(m.body, m.attach) : '';
-    d.subject = noTitle ? made : (m.title.length > 60 ? m.title.slice(0, 60) + '…' : m.title);
-    // 쿨메신저는 제목 칸이 잘 정리돼 있음: [대괄호] 안 제목 → 제목 칸 핵심어 순으로 사용
-    // [교무부]처럼 부서 이름만 든 괄호는 제목으로 쓰지 않고, 괄호 뒤 글로 제목을 만듦
-    const brAll = [...(m.title + '\n' + m.body.split(/\n/).slice(0, 2).join('\n')).matchAll(/[\[【]([^\]】]{2,40})[\]】]/g)].map(x => x[1].trim());
-    const br = brAll.find(b => !DEPT_RE.test(b) && b.length >= 3);
-    const titleRest = m.title.replace(/^\s*(?:\([^)]*\)\s*)?(?:[\[【][^\]】]*[\]】]\s*)+/, '').trim();
-    const subjTitle = tidyTitle((br && br.trim()) || (!noTitle && titleRest ? (smartTitle(titleRest) || nounPhraseTitle(titleRest, '', 2, true) || (titleRest.length <= 24 ? titleRest : '')) : '') || made || '');
-    // 메시지 제목은 그 줄에서 만든 제목이 약할 때만 씀 ("선거 홍보물 제작"처럼 줄 제목이 좋으면 그대로 둠)
-    const weakT = s => !s || s.replace(/[^가-힣A-Za-z0-9]/g, '').length < 4 || GREET_TITLE.test(s) || !/[가-힣]{2,}\s+[가-힣]{2,}/.test(s);
-    // 인사말로 만든 메시지 제목("이양 고생많으셨습니당")이나, 이미 문맥으로 다듬은 제목("준비 (다정·수빈쌤)")은 바꾸지 않음
-    const subjClean = stripJunkWords(subjTitle);
-    const subjOk = subjClean && !/고생|수고|안녕|감사|많으셨|반갑/.test(subjClean) && !/^(?:제출|작성|회신|입력|신청|실시|준비|안내)$/.test(subjClean);
-    const keepT = s => /\([^)]+\)$/.test(s) || / (?:제출|작성|회신|입력|신청|실시|준비|지도|협의)$/.test(s);
-    if (subjOk) d.events.forEach(e => { if (keepT(e.title)) return; if (weakT(e.title) && !weakT(subjClean)) e.title = subjClean; else if (weakT(e.title) && d.events.length === 1) e.title = subjClean; });
-    chooseTitles(d, { subject: noTitle ? '' : m.title, attach: m.attach, body: m.body });   // 첨부파일 이름·제목 칸·머리글 후보와 비교
-    d.events = dedupeDraft(d.events, dupSeen); if (!d.events.length) continue;
-    d.received = m.date; d.source = '쿨메신저'; d.dup = state.messages.some(x => x.body === d.body); if (m.attach) d.attach = m.attach;
+    coolTitles(d, m);
+    d.events = dedupeDraft(d.events, dupSeen).filter(e => !isGone(e, d)); if (!d.events.length) continue;   // 🧾 선생님이 지운 일정은 다시 넣지 않음
+    d.received = m.date; d.time = m.time || ''; d.source = '쿨메신저'; d.dup = state.messages.some(x => x.body === d.body); if (m.attach) d.attach = m.attach;
     drafts.push(d); found++;
   }
   setPref({ coolLastCheck: Date.now() });
@@ -3042,6 +3436,39 @@ function kkAnnounce(body) {
   const chatty = /ㅋㅋ|ㅎㅎ|ㅠㅠ|ㅜㅜ|\^\^;|[?？]\s*[~!.^]*\s*$/.test(b);
   return (strong && (req || list)) || (req && b.length >= 40 && !chatty) || (list && lines >= 3 && !chatty);
 }
+/* ===== 카톡 전용 정리 기준 (12.15) =====
+   ① 메시지 종류: 📢 공지형(번호 목록·【】■ 머리말·길고 「안내·부탁드립니다」) / 💬 업무 대화형 / ☕ 잡담형(인사·ㅋㅋ·사진·집안 이야기)
+   ⑥ 보낸 사람 무게: 이 방에서 공지형을 자주 올리는 사람(예: 학년 부장)의 업무 대화는 일정으로 더 잘 받아들임 */
+const KK_LIST_LINE = /^\s*(?:\d{1,2}\s*[.)]|\(\d{1,2}\)|[-•▶▷►☆★✅✔※■□○●◆◇])\s*\S/;
+const KK_PERSONAL = /(?:저희|우리|제)\s*(?:집\s*)?(?:아들|딸|애|아이들?|남편|아내|와이프|신랑|가족|엄마|아빠|부모님)|공연\s*보러|여행\s*(?:가|을)|병원\s*(?:가|예약|진료)|조퇴(?:해요|합니다|할게요)|연가\s*(?:써요|냅니다|예정)|개인\s*(?:사정|일정)/;
+const KK_QUESTION = /[?？]|(?:까요|나요|가요|인가요|건가요|맞나요|될까요|할까요|아니예요|아닌가요|어때요|있나요|있을까요|되나요)[\s.!~^]*$/;
+const KK_CHANGE = /(?:로|으로)\s*(?:미루어|미뤄|연기|변경|바뀌|옮겨|당겨)|(?:미루어|미뤄|연기|변경|바뀌|옮겨|당겨)(?:졌|었|되었|됐|됩니다|합니다)/;
+const KK_RECALL = /말씀\s*드렸었|안내\s*드렸었|했었는데|였었는데|라고\s*했/;
+const KK_FRAG = /(?:하니|가야|이라|라서|는데|니까|할게요|드릴게요|해요|에요|예요|이나|까지만|주시면|되나요|보러|있어요|됩니다|이에요|인데|던데|거든요)$|^(?:까지|부터|만|은|는)\s/;
+const KK_TITLE_JUNK = /^(?:역시|오늘|내일|어떤|헤헤|아까|그럼|혹시|일단|우선|저희|우리|다들|모두|이번|다음|담주|주제|주제는|때|간식|있으니|있으신|물론|충분히|저희반|옆반|지난|생각|필요하심|먼저|퇴근전|쿨메|일시|께|그래서|바로|진짜|너무|정말)$/;
+const KK_CHATTY = /ㅠ|ㅜ|ㅎㅎ|ㅋㅋ|쥬|\^\^|~~|♡/;
+// B. 잡담 더 걸러 내기: 감상·관찰 말꼬리(부탁이 없을 때) · 의견·제안 · 「안 되면 ~까지라도」 같은 두 번째 날짜
+const KK_OBSERVE = /(?:네요|넹|더라구요|더라고요|군요|던데요|신기해요|부럽네요|좋네요|굿밤|궁금해서요)[\s.!~^ㅎㅋㅠ]*$|자랑해요|자랑합니다|궁금해서/;
+const KK_ASK = /부탁|주세요|주시기|바랍니다|해\s*주/;
+const KK_SUGGEST = /좋을\s*것\s*같아요|좋겠어요|좋겠습니다|추천\s*받아요|추천해\s*주세요|해도\s*될까요|어떨까요|어때요/;
+const KK_ALT_BEFORE = /(?:어려우면|안\s*되면|아니면|혹은|또는|늦어도)\s*$/, KK_ALT_AFTER = /^\s*(?:까지)?\s*(?:라도|도\s*괜찮)/;
+// C. 무엇인지 알 수 없는 조각 제목 (「퇴근 전까지」「적용 일자」「신청」 하나만)
+const KK_NOTOPIC = /^(?:신청|평가|제출|확인|입력|준비|안내|회의|수업|일정|출장|공유|참고)$|(?:까지|일자|오실|나올|하심|하실|드릴|중으로)$/;
+const KK_REQ = /부탁|주세요|주시기|바랍니다|까지|제출|회신|신청|입력|참석|확정|예정|있습니다|합니다|입니다/;
+function kkKind(body) {
+  const b = String(body || '').trim();
+  if (!b || KK_MEDIA.test(b)) return 'chat';
+  const lines = b.split('\n').filter(l => l.trim()), listN = lines.filter(l => KK_LIST_LINE.test(l)).length;
+  const header = /^\s*(?:[【\[■◆▣]|<[^>]{2,30}>)/.test(lines[0] || '');
+  const req = /안내|공지|전달|알려\s*드립|부탁\s*드립니다|부탁드려요|바랍니다|해\s*주세요|주시기|확인\s*부탁|필독|참고\s*(?:하세요|해\s*주세요|바랍니다)/.test(b);
+  const chatty = /ㅋㅋ|ㅎㅎ|ㅠㅠ|ㅜㅜ|\^\^|~~|♡/.test(b);
+  if (KK_PERSONAL.test(b) && listN < 2 && !header) return 'chat';
+  if (listN >= 2 || (header && lines.length >= 2) || (b.length >= 80 && req && !chatty)) return 'notice';
+  if (chatty && b.length < 60 && !KK_EXPLICIT_HINT.test(b)) return 'chat';
+  if (b.length < 40 && (THANKS.test(b) || GREET.test(b) || /^(?:네|넵|넹|예|확인|알겠|감사|좋아요|수고)/.test(b)) && !KK_EXPLICIT_HINT.test(b.replace(/^(?:네|넵|넹|예)[~!.,\s]*/, ''))) return 'chat';
+  if (b.length < 40 && /^(?:네|넵|넹|예)[~!.,\s]/.test(b) && !KK_EXPLICIT_HINT.test(b)) return 'chat';
+  return 'work';
+}
 async function importKakao(text, label, deferFinish) {
   const { room, msgs } = parseKakaoExport(text);
   if (!msgs.length) { const t = '카카오톡 대화 형식을 찾지 못했어요. 카톡 채팅방 → 대화 내보내기(텍스트)로 저장한 .txt 파일인지 확인해 주세요.'; toast(t); setKkStatus(`${label ? label + ': ' : ''}${t}`); return; }
@@ -3056,6 +3483,12 @@ async function importKakao(text, label, deferFinish) {
   // 기간보다 오래된 메시지도, "12월 22일 회식"처럼 숫자로 쓴 앞으로의 날짜가 있으면 놓치지 않게 봄 (최근 120일까지)
   const farFrom = ymd(addDays(toDate(todayStr()), -120));
   const dupSeen = new Set(), phMap = new Map();
+  // ① 메시지 종류 · ⑥ 보낸 사람 무게 (이 방에서 공지형을 2번 넘게, 또는 공지형의 30% 넘게 올린 사람)
+  const kinds = msgs.map(m => kkKind(m.body)), noticeBy = {};
+  msgs.forEach((m, i) => { if (kinds[i] === 'notice') noticeBy[m.sender] = (noticeBy[m.sender] || 0) + 1; });
+  const totalNotice = Object.values(noticeBy).reduce((a, b) => a + b, 0);
+  const isLead = s => (noticeBy[s] || 0) >= 2 || (totalNotice >= 3 && (noticeBy[s] || 0) / totalNotice >= 0.3);
+  const d0 = drafts.length, rawEvs = [];   // rawEvs: 반복 일정 찾기용 (지난 날짜 포함)
   for (const [mi, m] of msgs.entries()) {
     const old = m.date < from;
     if (old) oldCnt++;
@@ -3063,38 +3496,70 @@ async function importKakao(text, label, deferFinish) {
       const nb = [msgs[mi - 1], msgs[mi + 1], msgs[mi - 2]].find(x => x && x.sender === m.sender && x.date === m.date && !/https?:\/\//.test(x.body) && (x.body.match(/[가-힣]/g) || []).length >= 4 && !KK_MEDIA.test(x.body));
       collectLinks(m.body, { src: 'kk', source: '카톡 · ' + room, sender: m.sender, date: m.date, time: m.time, title: nb ? nb.body.split('\n')[0] : '' });
     }
-    if (old && (m.date < farFrom || !KK_EXPLICIT_HINT.test(m.body))) continue;
+    // 기간 밖 카톡: 안내 글(공지처럼 생긴 메시지)은 메시지함에 「기간 밖」으로 넣음 (잡담은 지금처럼 넣지 않음)
+    if (old && (m.date < farFrom || !KK_EXPLICIT_HINT.test(m.body))) { const ko = kkKey(room, m); if (!seen.has(ko) && !(me && m.sender === me) && kkAnnounce(m.body)) queueInbox({ key: ko, src: 'kk', source: '카톡 · ' + room, sender: m.sender, date: m.date, time: m.time, title: m.body.split('\n')[0].slice(0, 60), body: m.body, reason: 'old' }); continue; }
     const k = kkKey(room, m);
+    if (!old) dropOldInbox(k);
     const ph = kkPhotos(msgs, mi), phAt = ph ? room + '|' + m.date + '|' + m.time : '';   // 📷 바로 앞뒤에 같은 사람이 보낸 사진
     if (ph) phMap.set(k, { ph, at: phAt, date: m.date, body: m.body });
     if (seen.has(k) || pendingSeen.includes(k)) { if (!old) seenCnt++; continue; }
     pendingSeen.push(k); if (!old) newCnt++;
     if (me && m.sender === me) continue;
-    const d = parseMessage(m.body, m.date, m.sender);
+    const kind = kinds[mi], lead = isLead(m.sender);
+    if (kind === 'chat') continue;                                    // ☕ 잡담형: 일정도 미반영도 만들지 않음
+    const d = parseMessage(m.body, m.date, m.sender, { ownItems: kind === 'notice' });   // ② 번호 목록 공지는 항목마다 그 항목 말로 제목
     if (known && known.has(m.date + '|' + d.body)) continue;      // 다시 읽기: 이미 일정으로 넣은 메시지
+    d.events.forEach(e => rawEvs.push({ date: e.date, time: e.time, toks: titleTokens(e.title).map(x => x.t) }));
     const raw = d.events.length;
     const afterPast = d.events.filter(e => !((skipPast || old) && (e.endDate || e.date) < todayStr())).length;
-    // 카톡은 잡담이 많아서 더 엄격하게: 숫자 날짜가 있거나, "내일·월요일" 같은 표현이면 일정 관련 단어가 함께 있어야 함
+    // ③ 「21일로 말씀드렸었는데 23일로 미루어졌어요」: 앞 날짜(예전 말)는 버리고 마지막 날짜만, 날짜 바뀜 후보로 표시
+    const chg = KK_CHANGE.test(m.body), recall = KK_RECALL.test(m.body);
+    if (chg || recall) d.events.forEach(e => { const ds = findDates(e.src, toDate(m.date)); if (ds.length >= 2) { const lastD = ymd(ds[ds.length - 1].date); if (e.date !== lastD) e._drop = true; } if (chg) e._chg = true; });
+    // 「오늘 중으로 부탁… 어려우면 15일까지라도」: 「~라도 / 혹은 / 안 되면」으로 덧붙인 두 번째 날짜는 버림
+    d.events.forEach(e => { findDates(e.src, toDate(m.date)).forEach(x => { if (ymd(x.date) !== e.date) return; const before = e.src.slice(Math.max(0, x.s - 14), x.s), after = e.src.slice(x.e, x.e + 10); if (KK_ALT_BEFORE.test(before.replace(/[\s,.]+$/, ' ').trimEnd() + ' ') || KK_ALT_BEFORE.test(before.trim()) || KK_ALT_AFTER.test(after)) e._drop = true; }); });
+    d.events = d.events.filter(e => !e._drop);
+    // 카톡은 잡담이 많아서 더 엄격하게
     d.events = d.events.filter(e => {
       if ((skipPast || old) && (e.endDate || e.date) < todayStr()) return false;
       if (old && !e.explicit) return false;
-      if (KK_CHAT.test(e.src.trim()) && (!e.explicit || !KK_STRONG.test(e.src))) return false;
+      const s = e.src.trim();
+      if (kind === 'notice') {                                         // 📢 공지형: 지금까지의 기준
+        if (KK_CHAT.test(s) && (!e.explicit || !KK_STRONG.test(s))) return false;
+        if (!relevantEvent(e)) return false;
+        return e.explicit || KK_STRONG.test(s) || ((e.time || e.period) && KK_WEAK.test(s));
+      }
+      // 💬 업무 대화형: 질문 아님 + (숫자 날짜·시각·교시, 또는 공지를 자주 올리는 사람) + 학교 일정 낱말
+      if (KK_QUESTION.test(s)) return false;
+      if (!(e.explicit || e.time || e.period || lead)) return false;
+      if (PAST_TALK.test(s) && !FUTURE_TALK.test(s)) return false;          // 지난 일·고마움 이야기
+      if (KK_OBSERVE.test(m.body.trim()) && !KK_ASK.test(m.body)) return false;   // 「~되네요」「~하더라구요」「자랑해요」
+      if (KK_SUGGEST.test(m.body)) return false;                             // 「~하면 좋을 것 같아요」「추천 받아요」
+      if (KK_CHATTY.test(s) && !KK_REQ.test(s)) return false;               // ㅠ·ㅎㅎ·쥬가 섞인 말은 분명한 요청·안내일 때만
       if (!relevantEvent(e)) return false;
-      return e.explicit || KK_STRONG.test(e.src) || ((e.time || e.period) && KK_WEAK.test(e.src));
+      return KK_STRONG.test(s) || (lead && (KK_WEAK.test(s) || T_TOPIC.test(s) || EXTRA_TOPIC.test(s)));
     });
     const relevantN = d.events.length;
     chooseTitles(d, { subject: '', attach: '', body: m.body, kk: true });   // 카톡: 본문 머리글(【 】 ■ 제목:) 후보와 비교
-    d.events = dedupeDraft(d.events, dupSeen);
+    // ⑤ 카톡 제목: 군말(역시·오늘·헤헤…)·앞의 「안내」를 빼고, 문장 조각이면 다른 후보 → 없으면 「조각」 표시(대화 묶기에서만 씀)
+    d.events.forEach(e => {
+      let t = e.title.split(/\s+/).filter(w => !KK_TITLE_JUNK.test(w.replace(/[^가-힣A-Za-z0-9]/g, ''))).join(' ').replace(/^(?:안내|공지)\s+/, '');
+      if (t.replace(/[^가-힣]/g, '').length >= 2) e.title = tidyTitle(t);
+      if (KK_FRAG.test(e.title) || badTitle(e.title)) { const alt = (e.alts || []).map(a => a.t).find(a => a && !KK_FRAG.test(a) && !badTitle(a) && hlOk(a)); if (alt) e.title = alt; else e._frag = true; }
+      if (!e._frag && (e.title.replace(/[^가-힣]/g, '').length < 2 || KK_NOTOPIC.test(e.title.trim()))) e._frag = true;   // C. 주제 없는 조각
+    });
+    d.events = dedupeDraft(d.events, dupSeen).filter(e => !isGone(e, d));   // 🧾 선생님이 지운 일정은 다시 넣지 않음
+    d._kind = kind; d._sender = m.sender;
     if (!d.events.length) {
       if (!relevantN && kkAnnounce(m.body)) queueInbox({ key: k, src: 'kk', source: '카톡 · ' + room, sender: m.sender, date: m.date, time: m.time, title: m.body.split('\n')[0].slice(0, 60), body: m.body, reason: inboxReason(m.body, raw, afterPast), ...(ph ? { photos: ph, photoAt: phAt } : {}) });
       continue;
     }
-    d.received = m.date; d.source = '카톡 · ' + room; d.dup = false;
+    d.received = m.date; d.time = m.time || ''; d.source = '카톡 · ' + room; d.dup = false;
     if (ph) { d.photos = ph; d.photoAt = phAt; }
     // 원문 보기용: 앞뒤 대화 3개씩 (같은 날짜만)
     d.ctx = msgs.slice(Math.max(0, mi - 3), mi + 4).filter(x => x.date === m.date).map(x => ({ sender: x.sender, time: x.time, body: x.body.slice(0, 400), me: x === m }));
     drafts.push(d); found++;
   }
+  kkPost(room, d0, rawEvs); found = drafts.length - d0;   // ③ 대화 묶기·날짜 바뀜 · ④ 반복 일정
   setPref({ kkLastCheck: Date.now() });
   // 📷 이미 저장된 메시지에도 사진 표시를 붙임 (이전 버전에서 넣은 메시지)
   if (phMap.size) {
@@ -3112,6 +3577,52 @@ async function importKakao(text, label, deferFinish) {
     toast(newCnt ? `새 메시지 ${newCnt}개를 확인했는데 일정은 없었어요.${inb ? ` 안내성 메시지 ${inb}개는 메시지함(📭 미반영)에 모아 두었어요.` : ''}` : why);
   }
   if (!deferFinish) finishImport(); else render();
+}
+/* ③ 대화 묶기 · 날짜 바뀜 · ④ 반복 일정 (카톡 가져오기 끝에 한 번)
+   · 반복 일정: 같은 낱말(예: 교실마실)이 같은 요일에 3번 넘게 나오면 기억 (state.kkRecurring[방] = [{ t, wd, time, n }]) → 제목 통일
+   · 같은 날짜를 3일 안에 다시 말하면(낱말이 겹치거나 같은 반복 일정이거나 짧은 덧붙임) 새 일정 대신 앞 일정의 「💬 덧붙임」(e.notes)
+   · 「~로 미루어졌어요·변경」: 같은 주제의 다른 날짜 일정에 「⚠ 날짜 바뀜 후보」(e.dateChange), 새 일정은 만들지 않음 */
+function kkPost(room, d0, rawEvs) {
+  const src = '카톡 · ' + room, newDr = drafts.slice(d0);
+  const GEN = /^(?:회의|수업|연수|교육|협의회|협의|행사|모임|평가|시험|상담|일정|안내|준비|제출|확인|학년|교실|연구실|과학실)$/;
+  const cnt = {};
+  rawEvs.forEach(r => { const wd = toDate(r.date).getDay(); new Set(r.toks).forEach(t => { if (t.length < 3 || GEN.test(t) || !(T_TOPIC.test(t) || EXTRA_TOPIC.test(t))) return; const c = cnt[t + '|' + wd] = cnt[t + '|' + wd] || { t, wd, dates: new Set(), times: {} }; c.dates.add(r.date); if (r.time) c.times[r.time] = (c.times[r.time] || 0) + 1; }); });
+  const R = (state.kkRecurring = state.kkRecurring || {}), list = R[room] = R[room] || [];
+  Object.values(cnt).filter(c => c.dates.size >= 3).forEach(c => { const tm = Object.entries(c.times).sort((a, b) => b[1] - a[1])[0]; const o = list.find(x => x.t === c.t && x.wd === c.wd); if (o) { o.n = Math.max(o.n || 0, c.dates.size); if (tm) o.time = tm[0]; } else list.push({ t: c.t, wd: c.wd, time: tm ? tm[0] : '', n: c.dates.size }); });
+  if (!list.length) delete R[room];
+  const nk = s => String(s || '').replace(/\s+/g, '');   // A1. 띄어쓰기 무시 (「교실 마실」=「교실마실」)
+  const recOf = e => (R[room] || []).find(x => nk(e.title).includes(x.t) || nk(e.src).includes(x.t));
+  // A2. 핵심 낱말: 3글자 이상이고 흔하지 않은 말(「담근마켓」「학습준비물」「야외마실」), 제목 전체도 띄어쓰기 없이
+  const dw = e => { const ws = e.title.split(/\s+/).map(nk).filter(w => w.replace(/[^가-힣A-Za-z]/g, '').length >= 3 && !GEN.test(w)); const whole = nk(e.title); if (whole.replace(/[^가-힣]/g, '').length >= 3 && !GEN.test(whole)) ws.push(whole); return ws; };
+  const strongSame = (a, b) => dw(a.e).some(w => nk(b.e.title).includes(w)) || dw(b.e).some(w => nk(a.e.title).includes(w));
+  const items = [];
+  state.events.forEach(e => { const m = msgOf(e); if (m && m.source === src) items.push({ e, at: m.received + ' ' + (m.time || ''), words: sumWords(e.src || e.title), saved: true }); });
+  newDr.forEach(d => d.events.forEach(e => { const rc = recOf(e); if (rc) e.title = rc.t; items.push({ e, d, at: d.received + ' ' + (d.time || ''), words: sumWords(e.src || e.title), kind: d._kind, by: d._sender }); }));
+  items.sort((a, b) => a.at.localeCompare(b.at));
+  const kept = [], gap = (a, b) => diffDays(b.slice(0, 10), a.slice(0, 10));
+  const overlap = (a, b) => a.words.filter(w => b.words.includes(w) || (w.length >= 2 && b.e.title.includes(w))).length + (a.e.title === b.e.title ? 2 : 0);
+  const sameRec = (a, b) => { const x = recOf(a.e), y = recOf(b.e); return !!(x && y && x.t === y.t); };
+  const addNote = (t, x) => { const n = { t: String(x.e.src || '').replace(/\s+/g, ' ').slice(0, 140), at: x.at.trim(), by: x.by || '' }; t.e.notes = t.e.notes || []; if (!t.e.notes.some(o => o.t === n.t)) t.e.notes.push(n); if (t.saved) t.changed = true; };
+  const remove = x => { x.d.events = x.d.events.filter(y => y !== x.e); };
+  for (const x of items) {
+    if (x.saved) { kept.push(x); continue; }
+    if (x.e._chg) {
+      const t = kept.filter(y => y.e.date !== x.e.date && gap(y.at, x.at) >= 0 && gap(y.at, x.at) <= 30 && overlap(x, y) >= 1).sort((a, b) => overlap(x, b) - overlap(x, a))[0];
+      if (t) { t.e.dateChange = { to: x.e.date, at: x.at.trim(), src: String(x.e.src || '').replace(/\s+/g, ' ').slice(0, 140), by: x.by || '' }; if (t.saved) t.changed = true; remove(x); continue; }
+    }
+    // 같은 날짜: 같은 이름·핵심 낱말·반복 일정이면 30일 안, 낱말만 겹치면 3일 안 → 앞 일정의 덧붙임. 조각 제목은 같은 날 일정에 붙임
+    const same = kept.filter(y => y.e.date === x.e.date && gap(y.at, x.at) >= 0 && gap(y.at, x.at) <= 30);
+    if (same.length) {
+      const strong = y => strongSame(x, y) || sameRec(x, y);
+      const sc = y => (strong(y) ? 5 : 0) + (gap(y.at, x.at) <= 3 ? overlap(x, y) : 0);
+      const best = same.slice().sort((a, b) => sc(b) - sc(a))[0];
+      if (strong(best) || (gap(best.at, x.at) <= 3 && overlap(x, best) >= 1) || x.e._frag) { addNote(best, x); remove(x); continue; }
+    }
+    if (x.e._frag) { remove(x); continue; }   // 묶일 곳이 없는 문장 조각은 일정으로 만들지 않음
+    kept.push(x);
+  }
+  for (let i = drafts.length - 1; i >= d0; i--) if (!drafts[i].events.length) drafts.splice(i, 1);
+  if (items.some(x => x.changed)) save();
 }
 function commitSeen() {
   if (!pendingSeen.length) return;
@@ -3410,7 +3921,7 @@ function saveDrafts(auto) {
   const mergeTodos = (same, e) => { const tl = todoList(same); (e.todos || []).forEach(t => { if (!tl.some(o => o.t === t)) tl.push({ t, done: false }); }); same.todos = tl; };
   drafts.forEach(d => {
     if (auto && d.dup) return; // 자동 저장 때는 이미 저장된 같은 메시지를 건너뜀
-    const msg = { id: uid(), subject: d.subject.trim() || '(제목 없음)', sender: d.sender, received: d.received, body: d.body, source: d.source || '', createdAt: Date.now() };
+    const msg = { id: uid(), subject: d.subject.trim() || '(제목 없음)', sender: d.sender, received: d.received, body: d.body, source: d.source || '', createdAt: Date.now(), ...(d.time ? { time: d.time } : {}) };   // time = 보낸 시각(메시지함 정렬용)
     if (d.ctx) msg.ctx = d.ctx;
     if (d.attach) msg.attach = String(d.attach).slice(0, 300);
     if (d.photos) { msg.photos = d.photos; msg.photoAt = d.photoAt || ''; }
@@ -3443,13 +3954,13 @@ function saveDrafts(auto) {
     }
     dups.forEach(x => { mergeTodos(x.k.same, x.e); if (!x.k.same.msgId) { x.k.same.msgId = host.id; delete x.k.same.fromCloud; } if (!x.k.same.rk && x.k.rk) x.k.same.rk = x.k.rk; if (!x.k.same.sk && x.k.sk) x.k.same.sk = x.k.sk; });
     keepEvs.forEach(e => {
-      if (e.autoTitle && e.title.trim() !== e.autoTitle && e.src) learnTitle(e.src, e.title);   // 확인 화면에서 고친 제목 기억
+      if (e.autoTitle && e.title.trim() !== e.autoTitle && e.src) learnTitle(e.src, e.title, e.autoTitle);   // 확인 화면에서 고친 제목 기억
       // 같은 날짜·같은 제목 일정이 이미 있으면 (예: 안내 → 재안내) 할 일만 합치고 새로 만들지 않음
       const same = state.events.find(x => x.date === e.date && x.title === e.title.trim());
       if (same) { mergeTodos(same, e); return; }
       const id = uid();
       const sk0 = sentKey(d.received, e.src || '');
-      state.events.push({ id, msgId: host.id, rk: evRk(fp, e.date, e.src || e.title.trim()), ...(sk0 ? { sk: sk0 } : {}), origTitle: e.title.trim(), origDate: e.date, title: e.title.trim(), todos: (e.todos || []).map(t => ({ t, done: false })), date: e.date, endDate: e.endDate || '', time: e.time || '', period: e.period || '', place: e.place || '', category: e.category, deadline: !!e.deadline, done: false, addedAt: Date.now(), src: (e.src || '').slice(0, 300), ...(e.alts && e.alts.length ? { alts: e.alts.filter(a => a.t !== e.title.trim()).slice(0, 3) } : {}) });
+      state.events.push({ id, msgId: host.id, rk: evRk(fp, e.date, e.src || e.title.trim()), ...(sk0 ? { sk: sk0 } : {}), origTitle: e.title.trim(), origDate: e.date, title: e.title.trim(), todos: (e.todos || []).map(t => ({ t, done: false })), date: e.date, endDate: e.endDate || '', time: e.time || '', period: e.period || '', place: e.place || '', category: e.category, deadline: !!e.deadline, done: false, addedAt: Date.now(), src: (e.src || '').slice(0, 300), ...(e.alts && e.alts.length ? { alts: e.alts.filter(a => a.t !== e.title.trim()).slice(0, 3) } : {}), ...(e.notes && e.notes.length ? { notes: e.notes.slice(0, 20) } : {}), ...(e.dateChange ? { dateChange: e.dateChange } : {}) });   // notes = 💬 카톡 덧붙임 · dateChange = ⚠ 날짜 바뀜 후보
       batch.evIds.push(id); cats[e.category] = (cats[e.category] || 0) + 1; cnt++;
     });
   });
@@ -3488,7 +3999,25 @@ function memSim(w, ew) {
   const inter = w.filter(x => ew.some(y => x === y || (x.length >= 2 && y.length >= 2 && (x.includes(y) || y.includes(x))))).length;
   return { inter, ratio: inter / (Math.min(w.length, ew.length) || 1), jac: inter / (new Set([...w, ...ew]).size || 1) };
 }
-function learnTitle(src, title) {
+/* 🧠 제목 규칙 (state.titleRules = { swap: { 자동 제목: { t: 고친 제목, n } }, drop: { 낱말: 지운 횟수 } })
+   · 같은 자동 제목을 같은 제목으로 고치면 → 다른 메시지에서 그 자동 제목이 나와도 고친 제목으로
+   · 「안내」「관련」처럼 같은 낱말을 2번 넘게 지우시면 → 앞으로 제목에서 그 낱말을 뺌 */
+function learnTitleRule(oldT, newT) {
+  const o = String(oldT || '').trim(), n = String(newT || '').trim(); if (!o || !n || o === n) return;
+  const R = (state.titleRules = state.titleRules || { swap: {}, drop: {} });
+  const k = o.replace(/\s+/g, ''), cur = R.swap[k]; R.swap[k] = cur && cur.t === n ? { t: n, n: cur.n + 1 } : { t: n, n: 1 };
+  const nw = n.replace(/\s+/g, '');
+  o.split(/\s+/).filter(w => w.length >= 2 && !nw.includes(w)).forEach(w => { R.drop[w] = (R.drop[w] || 0) + 1; });
+  const ks = Object.keys(R.swap); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach(x => delete R.swap[x]);
+}
+function ruleTitle(t) {
+  const R = state.titleRules; if (!R || !t) return t;
+  const s = R.swap[t.replace(/\s+/g, '')]; if (s) return s.t;
+  const w = t.split(/\s+/), kept = w.filter(x => !((R.drop[x] || 0) >= 2));
+  return kept.length && kept.length < w.length && kept.join('').length >= 2 ? kept.join(' ') : t;
+}
+function learnTitle(src, title, oldTitle) {
+  if (oldTitle) learnTitleRule(oldTitle, title);
   const w = memWords(src), t = String(title || '').trim();
   if (w.length < 2 || !t) return;
   const mem = (state.titleMemory = state.titleMemory || []);
@@ -3513,13 +4042,13 @@ function recallTitle(src) {
 // 가져온 뒤: "확인 없이 바로 저장"이 켜져 있으면 자동 저장, 아니면 확인 화면
 const autoSaveOn = () => getPref().autoSave !== false;
 function finishImport() {
-  drafts.forEach(d => d.events.forEach(e => { const r = recallTitle(e.src); if (r) e.title = r; e.autoTitle = e.title; }));
+  drafts.forEach(d => d.events.forEach(e => { const r = recallTitle(e.src); e.title = r || ruleTitle(e.title); e.autoTitle = e.title; }));   // 기억·규칙을 먼저 적용 (확인 화면에서 또 고치면 그때 새로 배움)
   if (drafts.length && autoSaveOn()) saveDrafts(true);
   else { renderPreview(); if (drafts.length) document.getElementById('preview').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 }
 
 /* ===================== 화면 ===================== */
-let tab = getPref().tab === 'inbox' ? 'messages' : ['upcoming', 'academic', 'todo', 'messages', 'links'].includes(getPref().tab) ? getPref().tab : 'upcoming';
+let tab = getPref().tab === 'inbox' ? 'messages' : ['upcoming', 'academic', 'todo', 'messages', 'links', ...(AI_BUILD && !BOARD ? ['gemini'] : [])].includes(getPref().tab) ? getPref().tab : 'upcoming';
 let showPast = false, showDone = false, msgQuery = '';
 let calMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 
@@ -3555,7 +4084,7 @@ function evHTML(e, opts = {}) {
   const range = e.endDate && e.endDate !== e.date;
   const dateStr = opts.noDate ? (range ? '~ ' + fmtDate(e.endDate) : '') : fmtDate(e.date) + (range ? ' ~ ' + fmtDate(e.endDate) : '');
   const tm = [e.time, e.period].filter(Boolean).join(' · ');
-  const todos = todoList(e);
+  const todos = liveTodos(e);   // 제목과 같은 말뿐인 할 일은 카드에서도 숨김 (번호는 그대로)
   // 메시지가 없는 일정의 출처: 🤖 미반영 메시지에서 AI가 찾음(via) · ☁️ 다른 기기(클라우드) · ✏️ 직접
   const via = !m && e.via ? e.via : null;
   const from = m ? [m.sender, m.source].filter(Boolean).join(' · ') : via ? [via.sender, via.source].filter(Boolean).join(' · ') + ' (미반영 메시지에서 AI가 찾음)' : e.fromCloud ? '다른 기기(휴대폰·다른 PC)에서 만든 일정' : '직접 추가';
@@ -3590,6 +4119,10 @@ function evHTML(e, opts = {}) {
       ${slotsHTML(e)}
       ${todos.length ? `<ul class="todos">${todos.map((t, i) =>
         `<li class="${t.done ? 'done' : ''}"><label><input type="checkbox" data-todo="${e.id}" data-i="${i}" ${t.done ? 'checked' : ''}><span>${esc(t.t)}</span></label></li>`).join('')}</ul>` : ''}
+      ${e.dateChange ? `<div class="dchg">⚠ 날짜 바뀜 소식: ${fmtDate(e.date)} → <b>${fmtDate(e.dateChange.to)}</b>
+        <span class="dchg-acts"><button type="button" class="cbtn" data-dchg="${e.id}" data-v="1">이 날짜로 바꾸기</button><button type="button" class="cbtn" data-dchg="${e.id}" data-v="0">그대로 두기</button></span>
+        <div class="muted small-text">${esc(e.dateChange.by || '')} ${esc(e.dateChange.at || '')} · ${esc(e.dateChange.src || '')}</div></div>` : ''}
+      ${(e.notes || []).length ? `<details class="enotes"><summary>💬 카톡 덧붙임 ${e.notes.length}</summary>${e.notes.map(n => `<p><b>${esc(n.by || '')}</b> <span class="muted small-text">${esc(n.at || '')}</span><br>${esc(n.t)}</p>`).join('')}</details>` : ''}
     </div>
     <div class="card-foot">${srcBadge}${who ? `<span class="from" title="${esc(from)}">${esc(who)}</span>` : ''}${mediaChips(m)}<span class="sp"></span>
       <span class="cacts">
@@ -3751,6 +4284,7 @@ function renderStats() {
   const g = greeting(now), q = todayQuote(now);
   // 얇은 한 줄: 인사 + 오늘의 한마디
   document.getElementById('greet').innerHTML = `<span class="il-hello" title="${esc(g.sub)}">${g.emo} ${g.hello}</span><span class="il-q" title="오늘의 한마디${q[1] ? ' — ' + esc(q[1]) : ''}">🌿 ${esc(q[0])}</span>`;
+  document.getElementById('quoteLine').hidden = !getPref().showQuote;   // 설정 → 날씨·인사에서 켤 때만
   // 요약 알약 (누르면 해당 탭으로)
   const pill = (go, ic, k, v, cls, tip) => `<button class="spill ${cls}${v ? '' : ' zero'}" data-go="${go}" title="${esc(tip)}"><span>${ic} ${k}</span><b>${v}</b></button>`;
   const vac = nextAcad(/방학/), vn = vac ? diffDays(vac.date, t) : 0;
@@ -3767,7 +4301,8 @@ const srcOfMsg = m => !m ? '' : m.source === '쿨메신저' ? 'cool' : /^카톡/
 const srcOfEv = e => srcOfMsg(msgOf(e));
 const ACAD_DAYS = 60; // 일정표에는 앞으로 60일 안의 학사일정만 함께 보여줌
 // 일정표 걸러 보기: 검색어 · 출처(전체/쿨메신저/카카오톡/직접) · 분류(전체/제출·마감/회의·연수/행사·학사/일정/학사일정)
-let fQuery = '', fSrc = '', fCat = '';
+let fQuery = '', fSrc = '', fCat = '', filterOpen = false;   // filterOpen: 「☰ 필터 ▾」로 분류·출처 칸을 펼쳤는지
+document.addEventListener('click', ev => { if (ev.target.closest('[data-ftoggle]')) { filterOpen = !(filterOpen || fSrc || fCat); render(); } });
 // 보관함: 끝난 지 30일이 넘은 일정은 일정표에서 숨기고 보관함에 모아 둠 (지우지는 않음. 안 끝낸 마감은 계속 보임)
 const ARCHIVE_DAYS = 30;
 let showArchive = false;
@@ -3781,6 +4316,25 @@ let urgentHTML = '', longHTML = '';
 // ⋯ 메뉴: 바깥을 누르면 닫힘
 document.addEventListener('click', ev => { document.querySelectorAll('details.lmore[open]').forEach(d => { if (!d.contains(ev.target)) d.open = false; }); });
 const openRow = new Set();
+// 할 일이 제목과 사실상 같은 말인지 (「교원 연수 만족도 설문 제출」 ≈ 「교원 연수 만족도 설문 제출」) → 같은 말은 칩·목록에서 숨김
+function todoSameAsTitle(td, title) {
+  const n = s => String(s || '').replace(/[^가-힣A-Za-z0-9]/g, ''), a = n(td), b = n(title);
+  if (!a || !b) return false;
+  if (a.includes(b) || b.includes(a)) return true;
+  const ws = String(title).split(/\s+/).map(n).filter(w => w.length >= 2);
+  return ws.length >= 2 && ws.filter(w => a.includes(w)).length >= Math.max(2, Math.ceil(ws.length * 0.7));
+}
+const liveTodos = e => { const tl = todoList(e); return tl.length === 1 && todoSameAsTitle(tl[0].t, e.title) ? [] : tl; };
+// ⚠ 날짜 바뀜 후보: 「이 날짜로 바꾸기」 / 「그대로 두기」 (되돌리기 가능)
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-dchg]'); if (!b) return;
+  const e = state.events.find(x => x.id === b.dataset.dchg); if (!e || !e.dateChange) return;
+  const snap = snapshot(), to = e.dateChange.to, from = e.date;
+  if (b.dataset.v === '1') { if (e.endDate && e.endDate !== e.date) e.endDate = ymd(addDays(toDate(e.endDate), diffDays(to, e.date))); e.date = to; }
+  e.notes = (e.notes || []).concat(b.dataset.v === '1' ? [{ t: `날짜를 ${fmtDate(from)} → ${fmtDate(to)}로 바꿨어요. (${e.dateChange.src || ''})`.slice(0, 160), at: e.dateChange.at || '', by: e.dateChange.by || '' }] : []);
+  delete e.dateChange; save(); render();
+  toast(b.dataset.v === '1' ? `${fmtDate(to)}로 날짜를 바꿨어요.` : '날짜를 그대로 두었어요.', '되돌리기', () => restoreSnap(snap));
+});
 function evRow(e, sibs, urgent) {
   const dd = dday(e), cc = CAT_CLS[e.category] || 'c4', def = SLOT_DEF[e.category] || SLOT_DEF['일정'], m = msgOf(e), sk = srcOfMsg(m);
   const s = eventSlots(e), slot = e.category === '제출·마감' ? (s.to || s.how) : (s.where || '');
@@ -3788,13 +4342,14 @@ function evRow(e, sibs, urgent) {
   const key = urgent ? (e.category === '제출·마감' || e.deadline ? `${fmtDate(e.endDate || e.date)}${e.time ? ' ' + e.time : ''}까지` : `${fmtDate(e.date)}${tm ? ' ' + tm : ''}`)
     : (e.category === '제출·마감' || e.deadline ? (e.time ? `⏰ ${e.time}까지` : '⏰ 마감') : tm);
   const dates = sibs && sibs.length > 1 ? sibs.map(x => fmtDate(x.date).replace(/\(.\)/, '')).join(' · ') : '';
-  const todos = todoList(e).filter(x => !x.done).length, fresh = sibs && sibs.length > 1 ? sibs.some(isNew) : isNew(e);
-  return `<div class="evrow ${cc}${e.done ? ' is-done' : ''}"${urgent ? '' : ` id="card-${e.id}"`}>
-    <span class="er-dd ${dd.cls}">${dd.label}</span>
-    <span class="er-ico" title="${esc(e.category)}">${def.icon}</span>
-    <button type="button" class="er-title" data-expand="${e.id}" title="눌러서 자세히 보기">${esc(e.title)}</button>${aiMarkHTML(e)}
+  const todos = liveTodos(e).filter(x => !x.done).length, fresh = sibs && sibs.length > 1 ? sibs.some(isNew) : isNew(e);
+  // 분류는 왼쪽 색 띠로만 (이모지 없이) · 오늘 묶음 안에서는 「오늘」 배지를 숨김(CSS: .day.today .er-dd.lbl-today)
+  return `<div class="evrow ${cc}${e.done ? ' is-done' : ''}"${urgent ? '' : ` id="card-${e.id}"`} title="${esc(e.category)}">
+    <span class="er-dd ${dd.cls}${dd.label === '오늘' ? ' lbl-today' : ''}">${dd.label}</span>
+    <button type="button" class="er-title" data-expand="${e.id}" title="눌러서 자세히 보기 · ${esc(e.category)}">${esc(e.title)}</button>${aiMarkHTML(e)}
     ${key ? `<span class="er-key">${esc(key)}</span>` : ''}${dates ? `<span class="er-key">📅 ${esc(dates)}</span>` : ''}
     ${slot ? `<span class="er-slot">${esc(slot)}</span>` : ''}
+    ${e.dateChange ? `<span class="er-chg" title="카톡에서 날짜가 ${esc(fmtDate(e.dateChange.to))}로 바뀌었다는 소식이 있어요 · 눌러서 확인">⚠ 날짜 바뀜?</span>` : ''}${(e.notes || []).length ? `<span class="er-note" title="같은 일정에 대한 카톡 덧붙임">💬 ${e.notes.length}</span>` : ''}
     ${todos ? `<span class="er-todo" title="남은 할 일">할 일 ${todos}</span>` : ''}${fresh ? '<span class="newtag">NEW</span>' : ''}${(() => { const md = mediaOf(m); return md && md.ph ? `<button type="button" class="photo-chip er-photo" data-photo="${esc(m.id)}" title="사진 ${md.ph}${md.kk ? '장' : '개'}이 함께 온 메시지 · 눌러서 어디서 찾는지 보기">📷 ${md.ph}</button>` : ''; })()}
     <span class="er-src" title="${esc(m ? (m.sender || '') + ' · ' + (m.source || '') : '직접 추가')}">${sk === 'kk' ? '💬' : sk === 'cool' ? '🐧' : '✏️'}</span>
     <label class="chk er-chk" title="일정 완료 표시"><input type="checkbox" data-done="${e.id}" ${e.done ? 'checked' : ''} aria-label="일정 완료"></label>
@@ -3849,9 +4404,10 @@ function renderUpcoming(opts = {}) {
   let html = `<div class="lhead">
     <div class="lh1"><div class="viewseg" role="group" aria-label="보기 방식"><button type="button" class="vbtn${calV ? '' : ' on'}" data-view="list" aria-pressed="${!calV}">📋 목록</button><button type="button" class="vbtn${calV ? ' on' : ''}" data-view="cal" aria-pressed="${calV}">📅 달력</button></div>
       <div class="fsearch"><span aria-hidden="true">🔍</span><input type="search" id="evSearch" placeholder="일정 검색 (제목 · 할 일 · 보낸 사람 · 장소)" value="${esc(fQuery)}" aria-label="일정 검색"></div>
+      ${showArchive ? '' : `<button type="button" class="fbtn${fSrc || fCat ? ' on' : ''}" data-ftoggle="1" aria-expanded="${!!(filterOpen || fSrc || fCat)}" title="분류·출처로 걸러 보기">☰ 필터${fSrc || fCat ? ` <i>${(fSrc ? 1 : 0) + (fCat ? 1 : 0)}</i>` : ''} ▾</button>`}
       ${calV || showArchive ? '' : `<span class="lmode" role="group" aria-label="목록 보기 방식">${[['simple', '간단히', '한 줄씩'], ['full', '자세히', '카드로'], ['table', '표', '표로 (마감·제출처를 열로)']].map(([v, l, tt]) => `<button type="button" data-lmode="${v}" class="${listModeOf() === v ? 'on' : ''}" aria-pressed="${listModeOf() === v}" title="${tt}">${l}</button>`).join('')}</span>`}
       ${showArchive ? '' : more}</div>
-    <div class="lh2"><div class="fgroup" role="group" aria-label="분류">${seg('', fCat, '전체', 'data-fcat')}${CATS.map(c => seg(c, fCat, `${(SLOT_DEF[c] || {}).icon || ''} ${c} <i>${cnt(c)}</i>`, 'data-fcat', CAT_CLS[c])).join('')}${seg('학사일정', fCat, '🏫 학사', 'data-fcat')}</div>${srcSel}</div>
+    <div class="lh2${filterOpen || fSrc || (fCat && fCat !== '') ? ' open' : ''}"><div class="fgroup" role="group" aria-label="분류">${seg('', fCat, '전체', 'data-fcat')}${CATS.map(c => seg(c, fCat, `${(SLOT_DEF[c] || {}).icon || ''} ${c} <i>${cnt(c)}</i>`, 'data-fcat', CAT_CLS[c])).join('')}${seg('학사일정', fCat, '🏫 학사', 'data-fcat')}</div>${srcSel}</div>
     ${status ? `<div class="lh3">${status}</div>` : ''}
   </div>`;
   if (opts.headerOnly) return html;
@@ -3888,16 +4444,24 @@ function renderUpcoming(opts = {}) {
     const urgent = state.events.filter(e => !e.done && !isArchived(e) && isTodo(e) && diffDays(due(e), t) >= -7 && diffDays(due(e), t) <= 3)
       .sort((a, b) => due(a).localeCompare(due(b)) || sortEv(a, b)).filter(e => { const k = gkey(e) || e.id; if (seenG.has(k)) return false; seenG.add(k); return true; });
     // 넓은 화면: 오른쪽 달력 아래(스크롤해도 붙어 있음) · 좁은 화면이나 출처별 보기: 목록 위
-    if (urgent.length) {
-      const uh = cls => `<section class="urgent ${cls}"><div class="urgent-h">🔥 급한 것 <b>${urgent.length}</b><span class="muted small-text"> · 3일 안에 끝내야 할 일 (지난 마감 포함)</span></div>${urgent.slice(0, 8).map(e => evRow(e, null, true)).join('')}${urgent.length > 8 ? `<div class="muted small-text" style="padding:4px 10px">외 ${urgent.length - 8}개는 아래 목록·할 일 탭에 있어요</div>` : ''}</section>`;
-      if (!opts.src) { urgentHTML = uh('urg-side'); html += uh('urg-list'); } else html += uh('');
-    }
+    const uh = cls => `<section class="urgent ${cls}"><div class="urgent-h">🔥 급한 것 <b>${urgent.length}</b><span class="muted small-text"> · 3일 안에 끝내야 할 일 (지난 마감 포함)</span></div>${urgent.slice(0, 8).map(e => evRow(e, null, true)).join('')}${urgent.length > 8 ? `<div class="muted small-text" style="padding:4px 10px">외 ${urgent.length - 8}개는 아래 목록·할 일 탭에 있어요</div>` : ''}</section>`;
+    // 넓은 화면 옆 칸: 목록과 겹치지 않게 「이번 주 마감 진행 막대」 + 기한 지남·오늘·내일 마감만
+    const sideBox = () => {
+      const td0 = toDate(t), mon = ymd(addDays(td0, -((td0.getDay() + 6) % 7))), sun = ymd(addDays(toDate(mon), 6));
+      const wk = []; const sg = new Set(); state.events.filter(e => !isArchived(e) && isTodo(e) && due(e) >= mon && due(e) <= sun).forEach(e => { const k = gkey(e) || e.id; if (!sg.has(k)) { sg.add(k); wk.push(e); } });
+      const doneN = wk.filter(e => e.done).length, pct = wk.length ? Math.round(doneN / wk.length * 100) : 0;
+      const hot = urgent.filter(e => diffDays(due(e), t) <= 1);
+      if (!wk.length && !hot.length) return '';
+      return `<section class="urgent urg-side wkbox"><div class="urgent-h">📌 이번 주 마감 <b>${doneN}/${wk.length}</b><span class="muted small-text"> 완료</span></div>
+        ${wk.length ? `<div class="wkbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="이번 주 마감 ${pct}% 완료"><i style="width:${pct}%"></i></div>` : ''}
+        ${hot.length ? `<div class="wk-sub">기한 지남 · 오늘 · 내일</div>${hot.slice(0, 6).map(e => evRow(e, null, true)).join('')}${hot.length > 6 ? `<div class="muted small-text" style="padding:4px 10px">외 ${hot.length - 6}개는 할 일 탭에 있어요</div>` : ''}` : `<div class="muted small-text" style="padding:4px 2px">오늘·내일 마감은 없어요 👍</div>`}</section>`;
+    };
+    if (!opts.src) { urgentHTML = sideBox(); if (urgent.length) html += uh('urg-list'); } else if (urgent.length) html += uh('');
   }
   // 「표」 보기: 한 줄에 한 일정, 칸(어디로·어떻게…)을 열로 — 제출·마감만 골라 보면 한 주 마감을 한 화면에
   if (!showArchive && listModeOf() === 'table') {
     const rows = list.filter(e => { const g = gmap.get(gkey(e)); return !g || g[0] === e; });
     const isDue = fCat === '제출·마감';
-    // 📅 달이 바뀌는 첫 줄 앞에 「○년 ○월 · 일정 n개」 줄
     const monOf = e => (isTodo(e) ? (e.endDate || e.date) : e.date).slice(0, 7), mCnt = {}, mFirst = new Set();
     let lmk = ''; rows.forEach(e => { const mk = monOf(e); mCnt[mk] = (mCnt[mk] || 0) + 1; if (mk !== lmk) { mFirst.add(e); lmk = mk; } });
     const mrowOf = e => { if (!mFirst.has(e)) return ''; const mk = monOf(e); return `<tr class="mrow"><td colspan="7">📅 ${+mk.slice(0, 4)}년 ${+mk.slice(5)}월 <span class="muted">· 일정 ${mCnt[mk]}개</span></td></tr>`; };
@@ -3932,12 +4496,13 @@ function renderUpcoming(opts = {}) {
       }
     }
     const mon = k.slice(0, 7);
-    if (mon !== lastMon) { lastMon = mon; const mm = +mon.slice(5); html += `<div class="mbar mb-m${mm}" id="mon-${mon}"><span class="mb-emo" aria-hidden="true">${MON_EMO[mm - 1]}</span><span class="mb-name">${+mon.slice(0, 4)}년 ${mm}월</span><span class="mb-cnt">일정 ${monCount[mon]}개</span></div>`; }
+    // 월 띠: 달이 바뀔 때만 (맨 처음이 이번 달이면 띠 없이 바로 시작)
+    if (mon !== lastMon && !(lastMon === '' && mon === t.slice(0, 7) && useHz)) { lastMon = mon; const mm = +mon.slice(5); html += `<div class="mbar mb-m${mm}" id="mon-${mon}"><span class="mb-emo" aria-hidden="true">${MON_EMO[mm - 1]}</span><span class="mb-name">${+mon.slice(0, 4)}년 ${mm}월</span><span class="mb-cnt">일정 ${monCount[mon]}개</span></div>`; }
     const n = diffDays(k, t), d = toDate(k);
-    const rel = n === 0 ? '오늘' : n === 1 ? '내일' : n > 0 ? 'D-' + n : -n + '일 전';
+    const rel = useHz && (n === 0 || n === 1) ? '' : n === 0 ? '오늘' : n === 1 ? '내일' : n > 0 ? 'D-' + n : -n + '일 전';   // 「오늘」「내일」 묶음 머리가 있으면 겹치지 않게 뺌
     const cls = [n === 0 ? 'today' : '', n > 0 && n <= 3 ? 'soon' : '', d.getDay() === 0 || ac.some(a => a.holiday || a.kind === '휴업일') ? 'sun' : '', d.getDay() === 6 ? 'sat' : ''].join(' ');
     const yr = d.getFullYear() !== new Date().getFullYear() ? d.getFullYear() + '년 ' : '';
-    html += `<section class="day ${cls}${simple ? ' day-s' : ''}" id="day-${k}"><div class="day-lbl"><span class="dnum">${d.getDate()}</span><span class="dmon">${yr}${d.getMonth() + 1}월 · ${WD[d.getDay()]}요일</span><span class="drel">${rel}</span></div>
+    html += `<section class="day ${cls}${simple ? ' day-s' : ''}" id="day-${k}"><div class="day-lbl"><span class="dnum">${d.getDate()}</span><span class="dmon">${yr}${d.getMonth() + 1}월 · ${WD[d.getDay()]}요일</span>${rel ? `<span class="drel">${rel}</span>` : ''}</div>
       <div class="day-body">${ac.length ? `<div class="acad-rows">${ac.map(a => `<button type="button" class="acad-row ${ACAD_CLS[a.kind] || 'a5'}" ${a.holiday ? '' : `data-acad="edit" data-id="${a.id}"`} title="학사일정${a.holiday ? ' (공휴일)' : ' · 눌러서 수정'}">
         <span>${ACAD_EMO[a.kind] || '🏫'}</span><b>${esc(a.title)}</b><span class="muted">${a.holiday ? '공휴일' : '학사일정 · ' + esc(a.kind)}${a.endDate && a.endDate !== a.date ? ' · ~' + fmtDate(a.endDate) : ''}</span></button>`).join('')}</div>` : ''}
       ${ev.length ? (simple ? `<div class="evrows">${ev.map(e => openRow.has(e.id) ? `<div class="evrow-open">${evHTML(e, { noDate: true, sibs: gmap.get(gkey(e)) })}<button type="button" class="er-close" data-expand="${e.id}">▴ 간단히</button></div>` : evRow(e, gmap.get(gkey(e)))).join('')}</div>`
@@ -3955,6 +4520,11 @@ function renderSource(src) {
 // 일정 지우기 (되돌리기 가능)
 function snapshot() { return JSON.stringify(state); }
 function restoreSnap(s) { state = JSON.parse(s); save(); render(); toast('되돌렸어요.'); }
+/* 🧾 지운 일정 기억 (state.gone = { 꼬리표: 지운 시각 })
+   선생님이 하나씩 지운 일정은 「전체 다시 읽기」나 폴더 확인 때 다시 들어오지 않게 함.
+   꼬리표 = 날짜+제목, 날짜+원문 줄 (제목을 고친 뒤 지워도 원문 줄로 알아봄). 「○○ 일정 모두 지우기」는 다시 넣을 수 있게 기억하지 않음 */
+// 기본판의 isGone → 웹판 꼬리표(titleKey·sentKey, 클라우드와 같이 씀)로 확인. markGone은 위쪽 「이미 처리한 메시지」 묶음에 있음
+const isGone = (e, d) => { const g = state.gone || {}; if (!e || !e.date) return false; const sk = d ? sentKey(d.received, e.src || '') : ''; return !!(g[titleKey(e.date, (e.title || '').trim())] || (sk && g[sk])); };
 function deleteEvent(id, grp) {
   const snap = snapshot(), e = state.events.find(x => x.id === id); if (!e) return;
   const ids = new Set(grp ? sibsOf(e).map(x => x.id) : [id]);
@@ -3983,7 +4553,7 @@ function renderTodo() {
   const done = items.filter(e => e.done);
   let html = `<div class="toolbar"><span class="muted small-text">제출·마감 분류이거나 "할 일·마감"으로 표시한 일정이에요.</span><span class="sp"></span><label class="inline"><input type="checkbox" id="optDone" ${showDone ? 'checked' : ''}> 완료한 것도 보기 (${done.length})</label></div>`;
   if (!items.length) return html + emptyHTML('할 일이 없어요.');
-  const g = a => `<div class="grid">${a.map(e => evHTML(e)).join('')}</div>`;
+  const g = a => `<div class="grid todo-grid">${a.map(e => evHTML(e)).join('')}</div>`;   // 넓은 화면에서 3~4열로 채움
   if (over.length) html += `<div class="sec-h red">⏰ 기한 지남 · ${over.length}</div>` + g(over);
   // 남은 할 일은 마감일(끝나는 날) 기준으로 오늘 / 이번 주 / 다음 주 / 나중에 묶음
   const due = e => e.endDate || e.date;
@@ -4487,7 +5057,8 @@ function renderMiniCal() {
   for (let i = 0; i < weeks * 7; i++) {
     const d = addDays(start, i), k = ymd(d), n = cnt.get(k) || 0;
     if (d.getMonth() === m) monthN += n;
-    const dots = (lateM.has(k) ? '<i class="lt" title="지난 마감"></i>' : '') + (n > 3 ? `<b class="mn">${n}</b>` : (cats.get(k) || []).slice(0, 3).map(c => `<i class="${c}"></i>`).join(''));
+    // 점 표시 통일: 분류 색 점 3개까지 + 더 있으면 작은 「+」 (숫자 배지는 쓰지 않음)
+    const dots = (lateM.has(k) ? '<i class="lt" title="지난 마감"></i>' : '') + (cats.get(k) || []).slice(0, 3).map(c => `<i class="${c}"></i>`).join('') + (n > 3 ? '<em class="mplus" title="일정 ' + n + '개">+</em>' : '');
     html += `<button type="button" class="mday${d.getMonth() !== m ? ' other' : ''}${k === t ? ' today' : ''}${d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : ''}${acDay.has(k) ? ' hasac' : ''}${n ? ' has' : ''}" data-mday="${k}" aria-label="${fmtDate(k)}${n ? ' · 일정 ' + n + '개' : ''}${acDay.has(k) ? ' · 학사일정' : ''}"><span>${d.getDate()}</span><span class="mdots">${dots}</span></button>`;
   }
   html += `</div><p class="muted small-text mcal-foot">이번 달 일정 ${monthN}개 · 날짜를 누르면 목록이 그날로 가요. <button type="button" class="linkbtn" data-view="cal">큰 달력으로 보기 →</button></p>`;
@@ -4559,48 +5130,75 @@ function mailItems() {
   return msgs.concat(ibs);
 }
 const ibStatusOf = x => x.kind === 'msg' ? 'event' : x.ok ? 'ok' : 'inbox';
+/* 메시지함 (v2): 🐧 쿨메신저 | 💬 카카오톡 두 칸, 칸마다 「보낸 날짜 + 시각」 순 (넓은 화면은 나란히, 좁은 창은 단추로 바꿔 보기)
+   · 카톡은 방 이름 칩으로 한 방만 볼 수 있음 · 직접 넣은 메시지는 쿨메신저 칸 아래 「✏️ 직접」
+   · 보낸 시각을 모르는 예전 메시지는 그날 맨 아래(최신순) / 맨 위(오래된순)가 아니라 늘 그날 끝에 둠 */
+let ibCol = 'cool', ibRoom = '';
+const ibOrder = () => getPref().ibOrder === 'asc' ? 'asc' : 'desc';
+const ibRoomOf = x => String(x.source || '').replace(/^카톡\s*·\s*/, '').trim() || '카톡';
+const ibTime = x => (/^\d{1,2}:\d{2}/.test(x.time || '') ? x.time.slice(0, 5).padStart(5, '0') : '');
+function ibSort(a, b) {
+  const asc = ibOrder() === 'asc';
+  if (a.date !== b.date) return asc ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date);
+  const ta = ibTime(a), tb = ibTime(b);
+  if (!ta !== !tb) return ta ? -1 : 1;                       // 시각 모르는 것은 그날 끝
+  if (ta !== tb) return asc ? ta.localeCompare(tb) : tb.localeCompare(ta);
+  return asc ? (a.at || 0) - (b.at || 0) : (b.at || 0) - (a.at || 0);
+}
 function renderInbox() {
   const all = mailItems();
   const q = ibQuery.trim().toLowerCase();
-  const bySrc = all.filter(x => !ibSrc || x.src === ibSrc);
-  const sCnt = s => bySrc.filter(x => s === '' ? ibStatusOf(x) !== 'ok' : ibStatusOf(x) === s).length;
+  const sCnt = s => all.filter(x => s === '' ? ibStatusOf(x) !== 'ok' : ibStatusOf(x) === s).length;
   const hasPh = x => { const md = mediaOf(x); return !!(md && md.ph); };
-  const base = bySrc.filter(x => ibStatus === 'photo' ? hasPh(x) : ibStatus === '' ? ibStatusOf(x) !== 'ok' : ibStatusOf(x) === ibStatus);
+  const base = all.filter(x => ibStatus === 'photo' ? hasPh(x) : ibStatus === '' ? ibStatusOf(x) !== 'ok' : ibStatusOf(x) === ibStatus);
   const rCnt = r => base.filter(x => x.reason === r).length;
-  const list = base.filter(x => (ibStatus !== 'inbox' || !ibReason || x.reason === ibReason) && (!q || (x.title + ' ' + (x.kind === 'msg' ? x.body : x.excerpt) + ' ' + (x.sender || '')).toLowerCase().includes(q)))
-    .sort((a, b) => b.date.localeCompare(a.date) || (b.time || '').localeCompare(a.time || '') || (b.at || 0) - (a.at || 0));
+  const list = base.filter(x => (ibStatus !== 'inbox' || !ibReason || x.reason === ibReason) && (!q || (x.title + ' ' + (x.kind === 'msg' ? x.body : x.excerpt) + ' ' + (x.sender || '')).toLowerCase().includes(q))).sort(ibSort);
   const chip = (attr, val, cur, label, n) => `<button type="button" class="fchip${cur === val ? ' on' : ''}" data-ib="${attr}" data-v="${val}">${label}${n != null ? ` <i>${n}</i>` : ''}</button>`;
-  const hasMe = all.some(x => x.src === 'me');
-  let html = `<div class="ib-head"><p class="muted small-text">받은 메시지를 모두 모아 둔 곳이에요. <b>📭 미반영</b>은 일정으로 만들지 않은 메시지예요. 필요한 건 <b>+ 일정 만들기</b>, 볼 필요 없는 건 <b>✓ 확인함</b>을 눌러 주세요.</p></div>
+  const cool = list.filter(x => x.src === 'cool'), me = list.filter(x => x.src === 'me'), kkAll = list.filter(x => x.src === 'kk');
+  const rooms = [...new Set(kkAll.map(ibRoomOf))].sort();
+  if (ibRoom && !rooms.includes(ibRoom)) ibRoom = '';
+  const kk = kkAll.filter(x => !ibRoom || ibRoomOf(x) === ibRoom);
+  let html = `<div class="ib-head"><p class="muted small-text">받은 메시지를 쿨메신저·카카오톡으로 나눠 <b>보낸 시각 순</b>으로 모아 둔 곳이에요. <b>📭 미반영</b>은 일정으로 만들지 않은 메시지예요. 필요한 건 <b>+ 일정 만들기</b>, 볼 필요 없는 건 <b>✓ 확인함</b>을 눌러 주세요.</p></div>
     <div class="toolbar ib-tools"><input type="search" id="ibSearch" placeholder="메시지 검색 (제목·내용·보낸 사람)" value="${esc(ibQuery)}">
-      <div class="ib-chips">${chip('status', '', ibStatus, '전체', sCnt(''))}${chip('status', 'event', ibStatus, '📅 일정 있음', sCnt('event'))}${chip('status', 'inbox', ibStatus, '📭 미반영', sCnt('inbox'))}${chip('status', 'photo', ibStatus, '📷 사진 있음', bySrc.filter(hasPh).length)}${chip('status', 'ok', ibStatus, '✓ 확인함', sCnt('ok'))}
-      <span class="ib-sep"></span>${chip('src', '', ibSrc, '모든 출처')}${chip('src', 'cool', ibSrc, '🐧 쿨메')}${chip('src', 'kk', ibSrc, '💬 카톡')}${hasMe ? chip('src', 'me', ibSrc, '✏️ 직접') : ''}</div>
+      <div class="ib-chips">${chip('status', '', ibStatus, '전체', sCnt(''))}${chip('status', 'event', ibStatus, '📅 일정 있음', sCnt('event'))}${chip('status', 'inbox', ibStatus, '📭 미반영', sCnt('inbox'))}${chip('status', 'photo', ibStatus, '📷 사진 있음', all.filter(hasPh).length)}${chip('status', 'ok', ibStatus, '✓ 확인함', sCnt('ok'))}
+      <span class="ib-sep"></span><button type="button" class="fchip ib-order" data-ib="order" title="보낸 시각 순서 바꾸기">${ibOrder() === 'asc' ? '⬆ 오래된순' : '⬇ 최신순'}</button></div>
       ${ibStatus === 'inbox' ? `<div class="ib-chips ib-sub">${chip('reason', '', ibReason, '모든 이유', base.length)}${Object.entries(INBOX_REASON).map(([k, l]) => chip('reason', k, ibReason, l, rCnt(k))).join('')}</div>` : ''}</div>`;
   if (!all.length) return html + emptyHTML('아직 받은 메시지가 없어요. + 메시지 넣기로 쿨메신저·카톡 파일을 넣어 주세요.');
-  if (!list.length) return html + emptyHTML('조건에 맞는 메시지가 없어요.');
+  // 좁은 창: 어느 칸을 볼지 고르는 단추 (넓은 화면에서는 숨김)
+  html += `<div class="ib-coltabs" role="tablist"><button type="button" role="tab" class="ib-ct${ibCol === 'cool' ? ' on' : ''}" data-ib="col" data-v="cool" aria-selected="${ibCol === 'cool'}">🐧 쿨메신저 <i>${cool.length + me.length}</i></button><button type="button" role="tab" class="ib-ct${ibCol === 'kk' ? ' on' : ''}" data-ib="col" data-v="kk" aria-selected="${ibCol === 'kk'}">💬 카카오톡 <i>${kkAll.length}</i></button></div>`;
+  const col = (key, title, items, extra, sub) => `<section class="ib-col ib-col-${key}${ibCol === key ? ' on' : ''}"><h3 class="ib-col-h">${title} <i>${items.length + (sub ? sub.items.length : 0)}</i></h3>${extra || ''}
+      ${items.length ? itemsHTML(items) : `<p class="muted small-text ib-empty">${q || ibStatus ? '조건에 맞는 메시지가 없어요.' : '아직 없어요.'}</p>`}
+      ${sub && sub.items.length ? `<h4 class="ib-group ib-me-h">${sub.title}</h4>${itemsHTML(sub.items, true)}` : ''}</section>`;
+  const roomChips = rooms.length > 1 ? `<div class="ib-chips ib-rooms">${chip('room', '', ibRoom, '모든 방', kkAll.length)}${rooms.map(r => chip('room', r, ibRoom, esc(r), kkAll.filter(x => ibRoomOf(x) === r).length)).join('')}</div>` : '';
+  html += `<div class="ib-cols">${col('cool', '🐧 쿨메신저', cool, '', { title: '✏️ 직접 넣은 메시지', items: me })}${col('kk', '💬 카카오톡', kk, roomChips)}</div>`;
+  return html;
+}
+// 한 칸의 메시지 목록: 받은 날 묶음(오늘·어제·이번 주…) + 줄마다 보낸 시각
+function itemsHTML(items, noGroup) {
   let lastG = '';
-  html += '<div class="ib-list">' + list.slice(0, ibLimit).map(x => {
-    const g = mbGroup(x.date), gh = g !== lastG ? `<h4 class="ib-group">${g}</h4>` : ''; lastG = g;
+  const shown = items.slice(0, ibLimit);
+  return '<div class="ib-list">' + shown.map(x => {
+    const g = mbGroup(x.date), gh = !noGroup && g !== lastG ? `<h4 class="ib-group">${g}</h4>` : ''; lastG = g;
     const open = ibOpen.has(x.id);
     // 제목과 미리보기가 같은 글로 시작하면 미리보기는 그 뒷부분만
     const tt = (x.title || '').replace(/\s+/g, ' ').trim(), ex0 = x.excerpt || '';
     const ex = tt && ex0.startsWith(tt.slice(0, 30)) ? ex0.slice(Math.min(ex0.length, tt.length)).trim() : ex0;
-    const badge = x.src === 'kk' ? `<span class="src-badge sb-kk" title="${esc(x.source)}">💬 카톡</span>` : x.src === 'cool' ? '<span class="src-badge sb-cool" title="쿨메신저">🐧 쿨메</span>' : '<span class="src-badge sb-me">✏️ 직접</span>';
+    // 칸이 이미 쿨메/카톡으로 나뉘어 있으니 출처 배지 대신: 카톡은 방 이름, 그 밖은 없음
+    const badge = x.src === 'kk' ? `<span class="src-badge sb-kk" title="${esc(x.source)}">💬 ${esc(ibRoomOf(x))}</span>` : '';
+    const tm = ibTime(x);
     const st = x.kind === 'msg' ? `<span class="ib-why r-ev">${x.ev ? `📅 일정 ${x.ev}개` : '안내'}</span>` : `<span class="ib-why r-${x.reason}">${x.ok ? '✓ ' : ''}${INBOX_REASON[x.reason] || ''}</span>`;
     const acts = x.kind === 'msg'
       ? `<button type="button" class="cbtn" data-ib="view" data-id="${x.id}">📅 일정 보기</button>`
       : `<button type="button" class="cbtn" data-ib="make" data-id="${x.id}">+ 일정 만들기</button><button type="button" class="cbtn" data-ib="ok" data-id="${x.id}">${x.ok ? '↩ 다시 보기' : '✓ 확인함'}</button>`;
     const md = mediaOf(x);
     return `${gh}<article class="ib-item${x.ok ? ' ok' : ''}${x.kind === 'msg' ? ' has-ev' : ''}${md && md.ph ? ' has-photo' : ''}" data-id="${x.id}">
-      <div class="ib-top">${badge}<b class="ib-from">${esc(x.sender || '')}</b><span class="muted small-text">${fmtDate(x.date)} ${esc(x.time || '')}</span>${mediaChips(x)}${st}</div>
+      <div class="ib-top"><span class="ib-time${tm ? '' : ' none'}" title="보낸 시각">${tm || '--:--'}</span><span class="muted small-text ib-date">${fmtDate(x.date)}</span><b class="ib-from">${esc(x.sender || '')}</b>${badge}${mediaChips(x)}${st}</div>
       <div class="ib-title">${esc(x.title || '(제목 없음)')}</div>
       ${open ? `<pre class="ib-body">${esc(ibOpen.get(x.id) || '')}</pre>` : ex ? `<div class="ib-ex">${esc(ex)}</div>` : ''}
       ${photoHint(md)}
       <div class="ib-acts"><button type="button" class="cbtn" data-ib="orig" data-id="${x.id}">📄 ${open ? '원문 접기' : '원문'}</button>${acts}</div>
     </article>`;
-  }).join('') + '</div>';
-  if (list.length > ibLimit) html += `<div class="ib-more"><button type="button" class="btn" data-ib="more">더 보기 (${list.length - ibLimit}개 남음)</button></div>`;
-  return html;
+  }).join('') + '</div>' + (items.length > ibLimit ? `<div class="ib-more"><button type="button" class="btn" data-ib="more">더 보기 (${items.length - ibLimit}개 남음)</button></div>` : '');
 }
 async function rescanEverything() {
   if (!confirm('메시지를 처음부터 모두 다시 읽어요.\n이미 넣은 일정과 고친 제목은 그대로 두고, 빠진 일정과 미반영 메시지만 더해요.\n\n쿨메신저·카톡 폴더가 연결돼 있으면 그 폴더의 최신 파일을, 아니면 고르는 파일을 읽어요.')) return;
@@ -4614,6 +5212,9 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-ib]'); if (!b || b.tagName === 'INPUT') return;
   const act = b.dataset.ib, it = (state.inbox || []).find(x => x.id === b.dataset.id), msg = state.messages.find(x => x.id === b.dataset.id);
   if (act === 'src') { ibSrc = b.dataset.v; ibLimit = 50; render(); }
+  else if (act === 'col') { ibCol = b.dataset.v; render(); }
+  else if (act === 'room') { ibRoom = b.dataset.v; ibLimit = 50; render(); }
+  else if (act === 'order') { setPref({ ibOrder: ibOrder() === 'asc' ? 'desc' : 'asc' }); render(); }
   else if (act === 'status') { ibStatus = b.dataset.v; ibReason = ''; ibLimit = 50; render(); }
   else if (act === 'reason') { ibReason = b.dataset.v; ibLimit = 50; render(); }
   else if (act === 'more') { ibLimit += 50; render(); }
@@ -4796,7 +5397,8 @@ function render() {
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
   renderStats();
   const v = document.getElementById('view');
-  const out = tab === 'todo' ? renderTodo() : tab === 'academic' ? renderAcademic() : tab === 'messages' ? renderInbox() : tab === 'links' ? renderLinks()
+  if (gReady) gCount();
+  const out = tab === 'gemini' ? (gReady ? gRender() : '<p class="muted small-text">불러오는 중…</p>') : tab === 'todo' ? renderTodo() : tab === 'academic' ? renderAcademic() : tab === 'messages' ? renderInbox() : tab === 'links' ? renderLinks()
     : isCalView() ? `<div class="calview">${renderUpcoming({ headerOnly: true })}${renderBigCalendar()}</div>`
     : (() => { urgentHTML = ''; longHTML = ''; const up = renderUpcoming(); return `<div class="split${getPref().calOpen ? ' cal-open' : ''}"><div class="split-list">${up}</div><aside class="split-cal">${renderMiniCal()}${urgentHTML}${longHTML}</aside></div>`; })();
   // 검색창에 글자를 치는 중이면 그 입력칸은 그대로 두고 나머지만 바꿈 (한글 조합이 끊기지 않게)
@@ -4816,8 +5418,10 @@ function openEvent(id, opts = {}) {
   if (!ev) return;
   const ib = opts.inbox ? (state.inbox || []).find(x => x.id === opts.inbox.id) : null;
   const m = ev.msgId ? state.messages.find(x => x.id === ev.msgId) : ib ? { subject: ib.title, sender: ib.sender, received: ib.date, body: opts.inbox.body } : null;
-  dlg.innerHTML = `<form class="dform" id="evForm">
+  // 넓은 화면: 왼쪽 입력 칸 · 오른쪽 원본 메시지 (CSS .dform.has-src) · 아래 저장 단추는 붙어 있음
+  dlg.innerHTML = `<form class="dform${m ? ' has-src' : ''}" id="evForm">
     <h3>${id ? '일정 수정' : '일정 추가'}</h3>
+    <div class="dl-main">
     <label>제목<input name="title" required value="${esc(ev.title)}"></label>
     <div class="row2"><label>날짜<input type="date" name="date" required value="${ev.date}"></label><label>종료일 (여러 날일 때)<input type="date" name="endDate" value="${ev.endDate || ''}"></label></div>
     <div class="row2"><label>시간<input type="time" name="time" value="${ev.time || ''}"></label><label>교시·기타<input name="period" value="${esc(ev.period)}" placeholder="예: 7교시"></label></div>
@@ -4825,7 +5429,8 @@ function openEvent(id, opts = {}) {
     <label>할 일 (한 줄에 하나씩)<textarea name="todos" rows="3" style="width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font:inherit">${esc(todoList(ev).map(t => t.t).join('\n'))}</textarea></label>
     <div class="row2"><label>분류<select name="category">${catOpts(ev.category)}</select></label>
       <div class="checks"><label class="inline"><input type="checkbox" name="deadline" ${ev.deadline ? 'checked' : ''}> 할 일·마감</label><label class="inline"><input type="checkbox" name="done" ${ev.done ? 'checked' : ''}> 완료</label></div></div>
-    ${m ? `<details class="src" open><summary>원본 메시지 · ${esc(m.subject)}${m.sender ? ' · ' + esc(m.sender) : ''} · ${fmtDate(m.received)}</summary><pre>${esc(m.body)}</pre></details>` : ''}
+    </div>
+    ${m ? `<aside class="dl-src"><details class="src" open><summary>원본 메시지 · ${esc(m.subject)}${m.sender ? ' · ' + esc(m.sender) : ''} · ${fmtDate(m.received)}</summary><pre>${esc(m.body)}</pre></details></aside>` : ''}
     <div class="dlg-actions">${id ? '<button type="button" class="btn danger" data-act="delev">삭제</button>' : ''}<span class="sp"></span>
       <button type="button" class="btn" data-act="close">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>`;
@@ -4846,11 +5451,11 @@ function submitEvent(form) {
   const old = id ? todoList(state.events.find(e => e.id === id)) : [];
   data.todos = String(f.get('todos') || '').split('\n').map(s => s.trim()).filter(Boolean)
     .map(t => ({ t, done: !!(old.find(o => o.t === t) || {}).done }));
-  if (id) { const cur = state.events.find(e => e.id === id); if (cur && cur.src && data.title && data.title !== cur.title) learnTitle(cur.src, data.title); const before = cur ? { title: cur.title, date: cur.date, time: cur.time, period: cur.period } : null; Object.assign(cur, data); if (before) aiLearnEdit(cur, before); }
+  if (id) { const cur = state.events.find(e => e.id === id); if (cur && cur.src && data.title && data.title !== cur.title) learnTitle(cur.src, data.title, cur.title); const before = cur ? { title: cur.title, date: cur.date, time: cur.time, period: cur.period } : null; Object.assign(cur, data); if (before) aiLearnEdit(cur, before); }
   else if (dlgState.inbox) {
     // 미반영 메시지로 일정 만들기: 메시지를 메시지함으로 옮기고 일정과 연결, 미반영 목록에서는 뺌
     const ib = (state.inbox || []).find(x => x.id === dlgState.inbox.id);
-    const msg = { id: uid(), subject: (ib && ib.title) || data.title, sender: ib ? ib.sender : '', received: ib ? ib.date : data.date, body: dlgState.inbox.body || '', source: ib ? ib.source : '', createdAt: Date.now() };
+    const msg = { id: uid(), subject: (ib && ib.title) || data.title, sender: ib ? ib.sender : '', received: ib ? ib.date : data.date, body: dlgState.inbox.body || '', source: ib ? ib.source : '', createdAt: Date.now(), ...(ib && ib.time ? { time: ib.time } : {}) };
     state.messages.push(msg);
     state.events.push({ id: uid(), msgId: msg.id, ...data, addedAt: Date.now(), src: (dlgState.inbox.body || '').split('\n').find(l => l.trim()) || '' });
     if (ib) { state.inbox = state.inbox.filter(x => x !== ib); ibOpen.delete(ib.id); idb.delMany(['body:' + ib.id]).catch(() => {}); }
@@ -4913,6 +5518,7 @@ async function backup() {
   const inboxBodies = {};
   for (const it of state.inbox || []) if (!it.body) inboxBodies[it.id] = await inboxBody(it);
   download(`올댓메시지_백업_${stamp()}.json`, JSON.stringify({ ...state, inboxBodies }, null, 1), 'application/json');
+  setPref({ lastBackup: Date.now() }); backupNag();
 }
 function restore(file) {
   file.text().then(async txt => {
@@ -4989,7 +5595,7 @@ function renderNotif() {
   document.getElementById('nStatus').textContent = !n.on ? '알림이 꺼져 있어요.'
     : perm === 'granted' ? `켜짐 · 매일 ${n.times.slice().sort().join(', ')}에 알려줘요. 윈도우 알림으로 보여요.`
     : `켜짐 · 매일 ${n.times.slice().sort().join(', ')}에 알려줘요. 윈도우 알림이 허용되지 않아 이 창 안에서 알림 상자${n.sound ? '와 소리' : ''}로 알려요.`;
-  document.getElementById('bellIco').textContent = n.on ? '🔔' : '🔕';
+  { const bi = document.getElementById('bellIco'); bi.textContent = '⚙'; bi.dataset.on = n.on ? '1' : '0'; bi.title = n.on ? '알림 켜짐' : '알림 꺼짐'; }   // ⚙ 설정 + 알림이 켜져 있으면 작은 초록 점
 }
 function dueItems(n, offsetMax) {
   const t = todayStr(), list = [];
@@ -5083,7 +5689,7 @@ const WX = c => c === 0 ? ['☀️', '맑음'] : c <= 2 ? ['🌤️', '구름 �
   : c <= 67 ? ['🌧️', '비'] : c <= 77 ? ['❄️', '눈'] : c <= 82 ? ['🌧️', '소나기'] : c <= 86 ? ['🌨️', '눈'] : ['⛈️', '뇌우'];
 async function loadWeather() {
   const city = getPref().wxCity, el = document.getElementById('wxText');
-  if (!city || !CITIES[city]) { el.innerHTML = '<button type="button" class="il-link" data-openpop="popCfg">🌤️ 날씨 지역 고르기</button>'; return; }
+  if (!city || !CITIES[city]) { el.innerHTML = ''; return; }   // 날씨는 설정에서 지역을 고를 때만 (머리말을 가볍게)
   const [lat, lon] = CITIES[city];
   try {
     const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=1`);
@@ -5131,6 +5737,7 @@ document.getElementById('btnMemClear').addEventListener('click', () => {
   if (!confirm(`기억한 제목 ${n}개를 모두 지울까요?`)) return;
   state.titleMemory = []; save(); memInfo(); toast('기억한 제목을 지웠어요.');
 });
+{ const q = document.getElementById('optQuote'); if (q) { q.checked = !!getPref().showQuote; q.addEventListener('change', () => { setPref({ showQuote: q.checked }); render(); }); } }
 const autoCb = document.getElementById('autoSave');
 autoCb.checked = autoSaveOn();
 autoCb.addEventListener('change', () => setPref({ autoSave: autoCb.checked }));
@@ -5181,7 +5788,7 @@ function editTitleInline(btn) {
     const v = inp.value.trim();
     if (ok && v && v !== ev.title) {
       aiLearnEdit({ ...ev, title: v }, { title: ev.title, date: ev.date, time: ev.time, period: ev.period });   // 🤖 다듬은 제목을 고치면 다음 다듬기에 반영
-      const grouped = !!inp.closest('.card').querySelector('.dates'); if (ev.src) learnTitle(ev.src, v);
+      const grouped = !!inp.closest('.card').querySelector('.dates'); if (ev.src) learnTitle(ev.src, v, ev.title);
       // 어떤 종류의 후보를 골랐는지 기억 → 다음에 그 종류 후보에 점수를 조금 더 줌
       if (pickedKind) { state.titlePick = state.titlePick || {}; state.titlePick[pickedKind] = (state.titlePick[pickedKind] || 0) + 1; }
       const oldT = ev.title;
@@ -5600,6 +6207,41 @@ if (!getPref().acadReset1) {
   setPref({ acadReset1: true });
 }
 showStorageWarn(); render(); renderKk(); renderCool();
+if (!BOARD) { backupNag(); const pc = document.getElementById('popCfg'); if (pc) pc.addEventListener('toggle', () => { if (pc.open) backupNag(); }); }
+// 한 번만: 예전에 저장된 메시지에 보낸 시각(time) 채우기 (메시지함을 발송 시간순으로 정리하려고)
+//  · 쿨메신저: 「이미 본 메시지」 기록(cool|날짜|시각|보낸 사람|제목)에서 같은 날짜·보낸 사람·제목을 찾음
+//  · 카톡: 함께 저장한 앞뒤 대화(ctx) 중 이 메시지(me)의 시각
+if (!getPref().msgTimeFix1) {
+  try {
+    const coolKeys = (state.kakaoSeen || []).filter(k => k.startsWith('cool|')).map(k => { const p = k.split('|'); return { date: p[1], time: p[2], sender: p[3], title: p.slice(4).join('|') }; });
+    const flat = s => String(s || '').replace(/\s+/g, '');
+    let n = 0;
+    state.messages.forEach(m => {
+      if (m.time) return;
+      if (Array.isArray(m.ctx)) { const me = m.ctx.find(c => c.me); if (me && me.time) { m.time = me.time; n++; return; } }
+      if (srcOfMsg(m) === 'cool') {
+        const same = coolKeys.filter(k => k.date === m.received && k.sender === (m.sender || ''));
+        const hit = same.find(k => k.title && (flat(m.subject).startsWith(flat(k.title).slice(0, 20)) || flat(k.title).startsWith(flat(m.subject).slice(0, 20)))) || (same.length === 1 ? same[0] : null);
+        if (hit && /^\d{1,2}:\d{2}/.test(hit.time)) { m.time = hit.time.slice(0, 5); n++; }
+      }
+    });
+    if (n) save();
+  } catch (e) {}
+  setPref({ msgTimeFix1: true });
+}
+// 한 번만: 「1/2은」「1/3 정도」「1/2교시」처럼 몫·교시를 날짜로 잘못 읽어 생긴 일정 정리 (되돌리기 가능)
+if (!getPref().fracFix1) {
+  try {
+    const FRAC = /(?<![\d.\/])(\d)\s*\/\s*(\d)(?=\s*교시|\s*(?:은|는|이(?![가-힣])|가|을|를|만|씩|정도|가량|쯤|이상|이하|미만|초과|이내))/;
+    const bad = state.events.filter(e => { const m = e.src && e.src.match(FRAC); if (!m) return false; const mo = +m[1], dd = +m[2]; if (+e.date.slice(5, 7) !== mo || +e.date.slice(8) !== dd) return false; const mm = msgOf(e); return !parseMessage(e.src, mm ? mm.received : todayStr(), '').events.some(x => x.date === e.date); });
+    if (bad.length) {
+      const snap = snapshot(), ids = new Set(bad.map(e => e.id));
+      state.events = state.events.filter(e => !ids.has(e.id)); save(); render();
+      toast(`「1/2은」「1/2교시」처럼 날짜가 아닌 숫자로 만든 일정 ${bad.length}개를 지웠어요: ${bad.map(e => e.title + ' ' + fmtDate(e.date)).join(', ').slice(0, 80)}`, '되돌리기', () => restoreSnap(snap));
+    }
+  } catch (e) {}
+  setPref({ fracFix1: true });
+}
 setTimeout(() => backfillLinks().catch(() => {}), 400);   // 🔗 처음 한 번: 저장된 메시지에서 링크 모으기
 // 한 번만: 「1/2위전」「3/4등」처럼 순위를 날짜로 잘못 읽어 생긴 일정 정리 (되돌리기 가능)
 if (!getPref().rankFix1) {
@@ -5654,6 +6296,10 @@ if (fsSupported) (async () => {
 // ☁️ 웹판: 메시지는 항상(무조건) Gemini로 다듬음 → auto 는 끌 수 없음
 const aiCfg = () => ({ key: '', auto: true, mask: true, model: '', ...(getPref().ai || {}), ...(WEB_BUILD ? { auto: true } : {}) });
 const aiSet = p => { setPref({ ai: { ...aiCfg(), ...p } }); if (typeof aiKeyBar === 'function') aiKeyBar(); };
+// 🔑 구글 로그인으로 쓰기: 키가 없어도 구글 로그인해 있으면 Firebase(올댓메시지 프로젝트)를 거쳐 Gemini를 부름 (cloud.js 의 allthatAI)
+const aiViaLogin = () => !!(window.allthatAI && window.allthatAI.ok && window.allthatAI.ok());
+const aiCanCall = () => !!aiCfg().key || aiViaLogin();
+var aiLoginKick = false;
 let aiRunning = false, aiStopReq = false, aiProg = { done: 0, total: 0, same: 0, auto: 0, warn: 0, newc: 0, msg: '' }, aiFilt = '';
 function aiPendingIds() { const s = new Set(); (state.aiReview || []).forEach(r => { if (r.eid) s.add(r.eid); }); return s; }
 function aiBadgeHTML(e) {
@@ -5694,7 +6340,8 @@ const AI_RECHECK_SCHEMA = { type: 'OBJECT', required: ['items'], properties: { i
 // Gemini 부르기 (시험용으로 window.__aiMock을 쓰면 실제로 보내지 않음)
 async function aiCall(prompt, opt = {}) {
   if (typeof window.__aiMock === 'function') return window.__aiMock(prompt, opt);
-  const c = aiCfg(); if (!c.key) throw new Error('nokey');
+  const c = aiCfg();
+  if (!c.key) { if (aiViaLogin()) return aiCallLogin(prompt, opt, c); throw new Error('nokey'); }
   const model = opt.model || c.model || 'gemini-2.5-flash';
   // 「생각하기」를 줄여 빨리 답하게 (재확인 때는 충분히 생각) — 모델이 모르는 설정이면 빼고 다시
   let th = opt.deep ? null : /2\.5-flash/.test(model) ? { thinkingBudget: 0 } : /gemini-[3-9]/.test(model) ? { thinkingLevel: 'low' } : null;
@@ -5720,6 +6367,27 @@ async function aiCall(prompt, opt = {}) {
   if (!r.ok) throw new Error('http ' + r.status);
   const j = await r.json(), txt = (j.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
   try { return JSON.parse(txt.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, '')); } catch (er) { throw new Error('parse'); }
+}
+// 🔑 구글 로그인으로 Gemini 부르기 (키 없음) — 모델을 못 찾으면 늘 최신을 가리키는 이름으로 한 번 더
+async function aiCallLogin(prompt, opt, c) {
+  let model = opt.model || c.model || 'gemini-2.5-flash';
+  let th = opt.deep ? null : /2\.5-flash/.test(model) ? { thinkingBudget: 0 } : /gemini-[3-9]/.test(model) ? { thinkingLevel: 'low' } : null, sc = opt.schema || null, txt = '';
+  for (let k = 0; k < 4; k++) {
+    try { txt = await window.allthatAI.generate(prompt, { model, generationConfig: { temperature: 0.1, responseMimeType: 'application/json', maxOutputTokens: 16384, ...(sc ? { responseSchema: sc } : {}), ...(th ? { thinkingConfig: th } : {}) } }); break; }
+    catch (er) {
+      const m = String((er && er.message) || er);
+      if (th && /thinking/i.test(m)) { th = null; continue; }
+      if (sc && /schema/i.test(m)) { sc = null; continue; }
+      if (/\b404\b|not found|is not supported/i.test(m) && model !== 'gemini-flash-latest') { model = 'gemini-flash-latest'; th = null; continue; }
+      if (/\b429\b|quota|RESOURCE_EXHAUSTED/i.test(m)) throw new Error(/per\s*day|PerDay|daily/i.test(m) ? 'daily' : 'rate');
+      if (/api-not-enabled|API_NOT_ENABLED|has not been used|is disabled|SERVICE_DISABLED|\b403\b|PERMISSION_DENIED/i.test(m)) throw new Error('noai');
+      if (/nologin/.test(m)) throw new Error('nokey');
+      if (/\b5\d\d\b|unavailable|overloaded/i.test(m)) throw new Error('busy');
+      if (/fetch|network|Failed to fetch/i.test(m)) throw new Error('net');
+      console.error(er); throw new Error('http ai');
+    }
+  }
+  try { return JSON.parse(String(txt).replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, '')); } catch (er) { throw new Error('parse'); }
 }
 // 연결 시험: 쓸 수 있는 모델 중 가장 새 「flash」(묶음 처리용)와 「pro」(재확인용)를 골라 둠
 async function aiTest(key) {
@@ -5894,7 +6562,7 @@ async function aiRecheck(reviews) {
 }
 async function aiRun(onlyIds) {
   if (aiRunning) return; const c = aiCfg();
-  if (!c.key && typeof window.__aiMock !== 'function') { aiProg.msg = '⚙ 설정에서 Gemini API 키를 먼저 넣어 주세요.'; aiRender(); return; }
+  if (!aiCanCall() && typeof window.__aiMock !== 'function') { aiProg.msg = '위쪽 「🔑 Google 로그인」을 누르거나 ⚙ 설정에서 Gemini API 키를 넣어 주세요.'; aiRender(); return; }
   aiRunning = true; aiStopReq = false;
   const items = await aiQueue(onlyIds), N = 6;   // 한 번에 6개씩 (작게 보내야 빠르고 서버가 덜 바빠요)
   aiProg = { done: 0, total: Math.ceil(items.length / N), same: 0, auto: 0, warn: 0, newc: 0, skip: 0, slot: 0, kept: 0, msg: items.length ? '' : '다듬을 메시지가 없어요 👍' };
@@ -5910,7 +6578,8 @@ async function aiRun(onlyIds) {
       catch (er) {
         const m = String(er.message || er);
         if (m === 'daily') { fatal = '오늘 쓸 수 있는 Gemini 양을 다 썼어요. 내일 「다듬기 시작」을 누르면 이어서 해요.'; return null; }
-        if (m === 'badkey' || m === 'nokey') { fatal = 'API 키가 맞지 않아요. ⚙ 설정에서 키를 확인해 주세요.'; return null; }
+        if (m === 'badkey' || m === 'nokey') { fatal = aiCfg().key ? 'API 키가 맞지 않아요. ⚙ 설정에서 키를 확인해 주세요.' : '구글 로그인이 풀렸어요. 위쪽 「🔑 Google 로그인」을 다시 눌러 주세요.'; return null; }
+        if (m === 'noai') { fatal = '구글 로그인으로 다듬기가 아직 켜지지 않았어요 (Firebase → AI Logic 시작하기). 그동안은 ⚙ 설정에 키를 넣어 쓸 수 있어요.'; return null; }
         if (m === 'parse' && batch.length > 1) {   // 답이 너무 길어 잘림 → 반씩
           const h = Math.ceil(batch.length / 2), a = await send(batch.slice(0, h)); if (fatal) return null;
           const b = await send(batch.slice(h)); return { messages: [...((a && a.messages) || []), ...((b && b.messages) || [])] };
@@ -5982,7 +6651,7 @@ function aiLearnEdit(e, before) {
 async function aiRedo(id) {
   const e = state.events.find(x => x.id === id); if (!e) return;
   if (DEMO) { toast('🎬 데모 모드에서는 Gemini에 보내지 않아요.'); return; }
-  if (!aiCfg().key) { toast('⚙ 설정의 「🤖 Gemini 도움」에 키를 먼저 넣어 주세요.'); return; }
+  if (!aiCanCall()) { toast('위쪽 「🔑 Google 로그인」을 누르거나 ⚙ 설정에 Gemini 키를 넣어 주세요.'); return; }
   const m = e.msgId && state.messages.find(x => x.id === e.msgId);
   if (!m) { toast('원래 메시지가 이 기기에 없어서 다시 다듬을 수 없어요. 메시지 파일을 넣은 기기에서 눌러 주세요.'); return; }
   const note = prompt(`「${e.title}」을(를) 다시 다듬어요.\n\n무엇이 잘못됐나요? (예: 날짜는 12월 3일이 맞아요 / 제목에 장소를 넣지 마세요)\n비워 두고 확인을 눌러도 돼요. 적은 내용은 다음 다듬기에도 반영돼요.`, '');
@@ -5998,23 +6667,24 @@ async function aiRedo(id) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-aire]'); if (!b) return; const menu = b.closest('details.cmenu'); if (menu) menu.open = false; aiRedo(b.dataset.aire); });
 function aiAfterSave(ids) {
-  if (!AI_BUILD || DEMO || BOARD || !ids || !ids.length || !aiCfg().auto || !aiCfg().key) return;
+  if (!AI_BUILD || DEMO || BOARD || !ids || !ids.length || !aiCfg().auto || !aiCanCall()) return;
   if (aiRunning) { ids.forEach(i => aiWaitIds.add(i)); return; }   // 다듬는 중이면 끝난 뒤 이어서
   setTimeout(() => aiRun(ids), 600);
 }
 // ☁️ 웹판: 열 때(그리고 키를 처음 넣었을 때) 아직 안 다듬은 메시지를 모두 자동으로 다듬기
 function aiAutoBacklog() {
-  if (!WEB_BUILD || DEMO || BOARD || aiRunning || !aiCfg().key) return;
+  if (!WEB_BUILD || DEMO || BOARD || aiRunning || !aiCanCall()) return;
   aiAutoRun = true; aiRun();
 }
 // 키가 없으면 위쪽에 안내 띠 (웹판은 다듬기가 기본이라서)
 function aiKeyBar() {
   if (!WEB_BUILD || DEMO || BOARD) return;
   let bar = document.getElementById('aiKeyBar');
-  if (aiCfg().key) { if (bar) bar.remove(); return; }
+  if (aiCanCall()) { if (bar) bar.remove(); return; }
   if (!bar) { bar = document.createElement('div'); bar.id = 'aiKeyBar'; const sw = document.getElementById('storageWarn'); if (!sw) return; sw.after(bar); }
-  bar.innerHTML = '<div class="warnbar">🤖 웹판은 모든 메시지를 Gemini로 다듬어요. ⚙ 설정 → 「🤖 Gemini 도움」에 API 키를 넣어 주세요. <button type="button" class="btn small" id="aiKeyOpen">설정 열기</button></div>';
+  bar.innerHTML = '<div class="warnbar">🤖 웹판은 모든 메시지를 Gemini로 다듬어요. <b>구글로 로그인</b>하면 키 없이 바로 다듬어요. <button type="button" class="btn small pri" id="aiLoginBtn">🔑 Google 로그인</button> <button type="button" class="btn small" id="aiKeyOpen">키 넣기(설정)</button></div>';
 }
+document.addEventListener('click', e => { if (e.target.closest('#aiLoginBtn')) { if (window.allthatCloud) window.allthatCloud.signIn(); else toast('로그인 도구를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.'); } });
 document.addEventListener('click', e => { if (e.target.closest('#aiKeyOpen')) { const p = document.getElementById('popCfg'); if (p) { p.open = true; const k = document.getElementById('aiKey'); if (k) setTimeout(() => k.focus(), 50); } } });
 // 확인 목록에서 고르기
 function aiPick(rid, how) {
@@ -6138,7 +6808,7 @@ function aiRender() {
       <details style="margin-top:6px"><summary class="muted small-text">틀린 예문 보기</summary>${B.rows.filter(x => !(x.fin && aiSetEq(x.fin, x.c.exp))).map(x => `<div class="ai-auto"><span class="x">「${esc(x.c.b.replace(/\n/g, ' ').slice(0, 60))}」<br><span class="muted small-text">정답 ${x.c.exp.join(', ') || (x.c.tent ? '미정' : '없음')} · 기존 ${x.rule.join(', ') || '없음'} · Gemini ${(x.gem || []).join(', ') || (x.gemTent ? '미정' : '없음')} · 합친 ${(x.fin || []).join(', ') || '없음'}</span></span></div>`).join('') || '<p class="muted small-text">모두 맞았어요 🎉</p>'}</details>`
       : B && B.msg ? `<p class="muted small-text" style="margin:6px 0 0">${esc(B.msg)}</p>` : last ? `<p class="muted small-text" style="margin:6px 0 0">지난 점검: 기존 ${pct(last.rule, last.n)} · Gemini ${pct(last.gem, last.n)} · 합친 결과 ${pct(last.fin, last.n)}</p>` : ''}</div>`;
   box.innerHTML = `<h3>🤖 Gemini로 다듬기 <span class="sp"></span><button type="button" class="btn small" data-act="close">닫기</button></h3>
-    ${c.key ? '' : '<p class="warnbar">⚙ 설정의 「🤖 Gemini 도움」에 API 키를 먼저 넣어 주세요.</p>'}
+    ${aiCanCall() ? '' : '<p class="warnbar">위쪽 「🔑 Google 로그인」을 누르거나 ⚙ 설정의 「🤖 Gemini 도움」에 API 키를 넣어 주세요.</p>'}
     <div class="ai-box"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>쌓인 일정 다듬기</b><span class="muted small-text">다듬은 메시지 ${doneN}개 · 일정이 있는 메시지 ${evMsgs}개</span><span class="sp" style="flex:1"></span>
       <button type="button" class="btn ${aiRunning ? '' : 'primary'}" data-airun="1">${aiRunning ? '⏸ 잠시 멈춤' : '▶ 다듬기 시작'}</button></div>
       <div class="ai-prog"><i style="width:${p.total ? Math.round(p.done / p.total * 100) : 0}%"></i></div>
@@ -6163,8 +6833,8 @@ function aiCfgSection() {
   if (!AI_BUILD || BOARD || document.getElementById('aiCfg')) return;
   const body = document.querySelector('#popCfg .cfg-body'); if (!body) return;
   const c = aiCfg(), sec = document.createElement('section'); sec.className = 'cfg-sec'; sec.id = 'aiCfg';
-  sec.innerHTML = `<h3>🤖 Gemini 도움 (AI판)</h3>
-    <div class="setlist"><label class="inline" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">API 키 <input type="password" class="ai-key" id="aiKey" value="${esc(c.key)}" placeholder="구글 AI Studio에서 받은 키를 붙여 넣기" autocomplete="off"><button type="button" class="btn small" id="aiTestBtn">연결 시험</button></label>
+  sec.innerHTML = `<h3>🤖 Gemini 도움${WEB_BUILD ? '' : ' (AI판)'}</h3>
+    <div class="setlist">${WEB_BUILD ? `<p class="small-text" style="margin:0 0 6px">🔑 <b>구글로 로그인하면 키가 없어도</b> 다듬기를 써요 (위쪽 「🔑 Google 로그인」). 키를 넣으면 키를 먼저 써요.</p>` : ''}<label class="inline" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">API 키 <input type="password" class="ai-key" id="aiKey" value="${esc(c.key)}" placeholder="구글 AI Studio에서 받은 키를 붙여 넣기" autocomplete="off"><button type="button" class="btn small" id="aiTestBtn">연결 시험</button></label>
     <p class="muted small-text" id="aiTestMsg" style="margin:4px 0 8px">${c.model ? '✓ 모델: ' + esc(c.model) : '키는 이 브라우저에만 저장돼요. 클라우드·백업 파일에도 들어가지 않아요.'}</p>
     ${WEB_BUILD ? '<p class="small-text" style="margin:0 0 4px">✅ <b>웹판은 모든 메시지를 자동으로 다듬어요.</b> 새 메시지는 넣자마자, 아직 안 다듬은 메시지는 웹판을 열 때 다듬어요.</p>' : `<label class="inline"><input type="checkbox" id="aiAuto" ${c.auto ? 'checked' : ''}> 새 메시지를 넣으면 자동으로 다듬기</label>`}
     <label class="inline"><input type="checkbox" id="aiMaskCb" ${c.mask ? 'checked' : ''}> 보내기 전에 학생·학부모 이름과 전화번호 가리기</label>
@@ -6200,6 +6870,283 @@ if (AI_BUILD && !BOARD) {
   if (WEB_BUILD && !DEMO) { aiKeyBar(); setTimeout(aiAutoBacklog, 4000); }   // 웹판: 열면 안 다듬은 메시지부터 자동으로
   document.title = WEB_BUILD ? '올댓메시지 웹판' : '올댓메시지 AI판';
   const h1 = document.getElementById('homeLink'); if (h1) h1.insertAdjacentHTML('afterend', WEB_BUILD ? ' <span class="ai-bdg ai web-bdg" style="vertical-align:middle">☁️ 웹판</span>' : ' <span class="ai-bdg ai" style="vertical-align:middle">AI판</span>');
+}
+
+/* ===================== 🤖 Gemini 정리 탭 (AI판) =====================
+   Gemini가 처음부터 메시지를 읽고 일정을 찾음 → 기존 규칙 결과는 옆에서 「다른 의견」으로만 보여 줌.
+   API 키 없이: 앱이 질문 글을 복사 → 선생님이 구글 로그인된 Gemini 창에 붙여 넣기 → Gemini 답을 앱에 붙여 넣기.
+   앱이 답을 다시 검사(근거 문장·요일·날짜 실마리)한 뒤 카드로 보여 주고, 선생님이 「일정표에 넣기」를 눌러야 일정표에 들어감.
+   아직 넣지 않은 결과는 따로 저장(coolmsg-organizer-gemini) → 기본판·알림판과 같이 쓰는 저장소 모양은 그대로 */
+var gReady = false, G = null, gPaste = '', gFilt = '';
+const GKEY = 'coolmsg-organizer-gemini', GEM_N = 20, GEM_DAYS = 60, GEM_URL = 'https://gemini.google.com/app';
+const GEM_CATS = ['제출·마감', '회의·연수', '행사·학사', '일정'];
+function gLoad() {
+  G = { done: {}, items: [], pending: null };
+  try { const d = JSON.parse(localStorage.getItem(GKEY)); if (d && typeof d === 'object') G = { done: d.done || {}, items: Array.isArray(d.items) ? d.items : [], pending: d.pending || null }; } catch (e) {}
+}
+function gSave() {
+  if (DEMO) return;   // 데모: 저장하지 않음
+  const cut = Date.now() - 60 * 864e5;
+  G.items = G.items.filter(x => x.st === 'wait' || (x.at || 0) > cut).slice(-600);   // 처리한 것은 60일 지나면 정리
+  try { localStorage.setItem(GKEY, JSON.stringify(G)); } catch (e) { toast('Gemini 결과를 저장하지 못했어요. 저장 공간을 확인해 주세요.'); }
+}
+// 아직 Gemini가 안 읽은 메시지: 최근 60일 메시지함 + 미반영 메시지, 최신부터
+function gPool() {
+  const from = ymd(addDays(toDate(todayStr()), -GEM_DAYS));
+  const ms = state.messages.filter(m => m.body && !G.done[m.id] && (m.received || '') >= from).map(m => ({ k: 'msg', id: m.id, date: m.received }));
+  const ib = (state.inbox || []).filter(x => !x.ok && !G.done['ib:' + x.id] && (x.date || '') >= from && x.reason !== 'reply').map(x => ({ k: 'ib', id: 'ib:' + x.id, date: x.date, it: x }));
+  return [...ms, ...ib].sort((a, b) => b.date.localeCompare(a.date));
+}
+async function gBuild(pool) {
+  const pick = pool.slice(0, GEM_N), mIds = pick.filter(x => x.k === 'msg').map(x => x.id);
+  const items = mIds.length ? await aiQueue(mIds) : [];   // 앞뒤대화·관련메시지·이름 가리기는 기존 것 그대로
+  const mask = aiCfg().mask, cut = s => (mask ? aiMask(s) : String(s || '')).slice(0, 1800);
+  for (const p of pick.filter(x => x.k === 'ib')) {
+    let b = ''; try { b = await inboxBody(p.it); } catch (e) { b = p.it.excerpt || ''; }
+    items.push({ id: p.id, kind: 'ib', date: p.it.date, from: [p.it.source, p.it.sender].filter(Boolean).join(' · ').slice(0, 40), body: cut(b), ctx: '', rel: [], evs: [] });
+  }
+  return items.map(x => ({ id: x.id, kind: x.kind, date: x.date, from: x.from, body: x.body, ctx: x.ctx || '', rel: x.rel || [] }));
+}
+function gPrompt(items) {
+  const t = todayStr(), wd = d => `${d}(${WD[toDate(d).getDay()]})`, role = String(aiCfg().role || '').trim();
+  const rules = AI_RULES.split('규칙:')[1].split('답은 JSON만')[0];   // 날짜·상태·제목 규칙은 AI판 것을 그대로 씀
+  return `너는 한국 초등학교 교사가 받은 쿨메신저·카카오톡 메시지에서 일정을 찾아 정리하는 도우미야.
+각 메시지에는 id, 받은날, 보낸곳, 원문, (카톡이면) 앞뒤대화, 관련메시지가 있어. 메시지마다 선생님이 챙겨야 할 일정을 모두 찾아.
+규칙:${rules}12. 메시지는 하나도 빼지 말고 모두 답해. id는 받은 그대로 적고, 일정이 없으면 "events":[] 로 둬.
+13. 「○○○」「010-○○○○-○○○○」는 개인정보를 가린 자리야. 그대로 두고 추측하지 마.
+${role ? `선생님 정보: ${role}. mine은 이 선생님이 챙겨야 하는 일이면 true, 다른 학년·다른 사람만 해당하면 false.` : 'mine은 항상 true로 둬.'}${aiExamples()}
+오늘: ${wd(t)}
+달력표 (날짜는 반드시 여기서 골라):
+${aiCalendar(items)}
+답은 설명 없이 아래 모양의 JSON 하나만 \`\`\`json 코드 블록에 넣어 줘:
+{"messages":[{"id":"메시지 id","events":[{"status":"확정","date":"YYYY-MM-DD 또는 null","end":"","candidates":[],"time":"HH:MM 또는 빈 문자열","period":"","title":"","summary":"","category":"일정","deadline":false,"slots":{},"mine":true,"confidence":0.9,"evidence":"","reason":"20자 이내"}]}]}
+메시지:
+${JSON.stringify(items.map(x => ({ id: x.id, 받은날: wd(x.date), 보낸곳: x.from, 원문: x.body, ...(x.ctx ? { 앞뒤대화: x.ctx } : {}), ...(x.rel && x.rel.length ? { 관련메시지: x.rel } : {}) })))}`;
+}
+async function gCopy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  try { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch (e) { return false; }
+}
+let gAsking = false;
+async function gAsk() {
+  if (gAsking) return; gAsking = true;
+  try {
+    if (!G.pending) {
+      const pool = gPool(); if (!pool.length) { toast('Gemini에게 물어볼 새 메시지가 없어요 👍'); return; }
+      const items = await gBuild(pool);
+      G.pending = { at: Date.now(), items, prompt: gPrompt(items) }; gSave();
+    }
+    const ok = await gCopy(G.pending.prompt);
+    const w = window.open(GEM_URL, 'allthat-gemini');
+    toast(ok ? `질문을 복사했어요 (메시지 ${G.pending.items.length}개). Gemini 창에 붙여 넣고(Ctrl+V) 보내 주세요.${w ? '' : ' 창이 안 열리면 「Gemini 창 열기」를 눌러 주세요.'}`
+      : '자동 복사가 안 됐어요. 「질문 글 보기」를 펼쳐 직접 복사해 주세요.');
+  } finally { gAsking = false; render(); }
+}
+// Gemini 답 읽기: 코드 블록·앞뒤 설명이 붙어 있어도 { … } 부분만 꺼냄
+function gParse(txt) {
+  let s = String(txt || '').replace(/```(?:json)?/gi, '');
+  const a = s.indexOf('{'), b = s.lastIndexOf('}'); if (a < 0 || b <= a) throw new Error('nojson');
+  s = s.slice(a, b + 1);
+  let j; try { j = JSON.parse(s); } catch (e) { j = JSON.parse(s.replace(/,\s*([}\]])/g, '$1')); }
+  return Array.isArray(j) ? j : Array.isArray(j.messages) ? j.messages : [];
+}
+function gApply() {
+  const p = G.pending; if (!p) { toast('먼저 「① 질문 복사하고 Gemini 열기」를 눌러 주세요.'); return; }
+  if (!gPaste.trim()) { toast('Gemini 답을 칸에 붙여 넣어 주세요.'); return; }
+  let out; try { out = gParse(gPaste); } catch (e) { toast('Gemini 답을 읽지 못했어요. 답이 끝까지 나왔는지 보고, 답 전체를 복사해 다시 붙여 넣어 주세요.'); return; }
+  const t = todayStr(), left = []; let got = 0, n = 0;
+  p.items.forEach(item => {
+    const m = out.find(x => x && String(x.id) === String(item.id)); if (!m) { left.push(item); return; }
+    got++;
+    G.items = G.items.filter(x => !(x.src === item.id && x.st === 'wait'));   // 같은 메시지를 다시 물으면 새 답으로
+    const ruleEvs = item.kind === 'msg' ? state.events.filter(e => e.msgId === item.id) : [], gDates = new Set();
+    (Array.isArray(m.events) ? m.events : []).forEach(a => {
+      if (!a || typeof a !== 'object') return;
+      const status = AI_STATUS.includes(a.status) ? a.status : '확정', date = aiValidDate(a.date, item.date) ? a.date : '';
+      if (['확정', '변경', '지난일'].includes(status) && !date) return;   // 날짜를 못 정한 확정은 버림
+      const g = { id: uid(), src: item.id, st: 'wait', at: Date.now(), status, date,
+        end: aiValidDate(a.end, item.date) && date && a.end > date ? a.end : '',
+        cands: (Array.isArray(a.candidates) ? a.candidates : []).filter(d => aiValidDate(d, item.date)).slice(0, 4),
+        time: /^\d{1,2}:\d{2}$/.test(a.time || '') ? a.time : '', period: String(a.period || '').slice(0, 20),
+        title: String(a.title || '').trim().slice(0, 40), summary: String(a.summary || '').trim().slice(0, 60),
+        category: GEM_CATS.includes(a.category) ? a.category : '일정', deadline: !!a.deadline,
+        slots: a.slots && typeof a.slots === 'object' ? a.slots : {}, mine: a.mine !== false,
+        conf: typeof a.confidence === 'number' ? a.confidence : null, evidence: String(a.evidence || '').slice(0, 300), reason: String(a.reason || '').slice(0, 60) };
+      g.why = aiCheck(item, { ...a, date, status });
+      if (g.why.includes('근거 문장이 원문에 없어요')) return;   // 원문에 없는 근거 = 지어냈을 수 있음 → 버림
+      if (date) gDates.add(date);
+      if (status === '미정') {   // 후보 날짜에 기존 규칙이 넣은 일정은 이 카드에서 함께 정리
+        g.cands.forEach(d => gDates.add(d));
+        const ce = ruleEvs.filter(e => g.cands.includes(e.date));
+        g.rule = ce.length ? { k: 'cand', eids: ce.map(e => e.id), d: ce.map(e => e.date) } : ruleEvs.length ? { k: 'diff', d: [...new Set(ruleEvs.map(e => e.date))].sort().slice(0, 3) } : { k: 'none' };
+        G.items.push(g); n++; return;
+      }
+      const same = date && ruleEvs.find(e => e.date === date);
+      g.rule = same ? { k: 'same', eid: same.id } : ruleEvs.length ? { k: 'diff', d: [...new Set(ruleEvs.map(e => e.date))].sort().slice(0, 3) } : { k: 'none' };
+      G.items.push(g); n++;
+    });
+    // 기존 규칙만 찾은 앞으로의 일정 (Gemini는 그날 일정이 없다고 봄)
+    ruleEvs.filter(e => !gDates.has(e.date) && (e.endDate || e.date) >= t).forEach(e => { G.items.push({ id: uid(), src: item.id, st: 'wait', at: Date.now(), status: 'rule', eid: e.id, date: e.date, title: e.title, why: [], rule: { k: 'only' } }); n++; });
+    G.done[item.id] = Date.now();
+  });
+  if (!got) { toast('이번 묶음의 메시지를 답에서 찾지 못했어요. 이번에 복사한 질문의 답이 맞는지 확인해 주세요.'); return; }
+  G.pending = left.length ? { at: Date.now(), items: left, prompt: gPrompt(left) } : null;   // Gemini가 빠뜨린 메시지는 다음 질문으로
+  gPaste = ''; gSave(); render();
+  toast(`Gemini 답을 정리했어요 · 메시지 ${got}개에서 ${n}개를 찾았어요.${left.length ? ` 답에 없던 ${left.length}개는 다음 질문에 다시 넣었어요.` : ''}`);
+}
+// 미반영 메시지에서 넣을 때: 메시지함으로 옮기고(직접 일정 만들 때와 같은 방식) 그 메시지 id를 돌려줌
+async function gMsgId(src) {
+  if (!String(src).startsWith('ib:')) return state.messages.some(m => m.id === src) ? src : null;
+  const it = (state.inbox || []).find(x => 'ib:' + x.id === src); if (!it) return null;
+  let body = ''; try { body = await inboxBody(it); } catch (e) { body = it.excerpt || ''; }
+  const msg = { id: uid(), subject: it.title || '', sender: it.sender || '', received: it.date, body: body || '', source: it.source || '', createdAt: Date.now() };
+  state.messages.push(msg);
+  state.inbox = state.inbox.filter(x => x !== it); ibOpen.delete(it.id); idb.delMany(['body:' + it.id]).catch(() => {});
+  G.items.forEach(x => { if (x.src === src) x.src = msg.id; }); G.done[msg.id] = G.done[src] || Date.now();
+  return msg.id;
+}
+function gLearn(g, pick) {
+  const ruleE = g.rule && g.rule.k === 'same' ? null : g.rule && (g.rule.k === 'diff' || g.rule.k === 'cand') ? g.rule.d.join('/') : g.status === 'rule' ? `${g.date} ${g.title}` : '';
+  if (!ruleE && !['취소', '지난일', '일정아님'].includes(g.status)) return;   // 둘이 같았으면 배울 게 없음
+  state.aiFeedback = (state.aiFeedback || []).concat([{ ev: String(g.evidence || g.title || '').slice(0, 50), rule: String(ruleE || '').slice(0, 40), ai: g.status === 'rule' ? '일정 없음' : `${g.status} ${g.date || g.cands.join('/')} ${g.title}`.slice(0, 50), pick, at: Date.now() }]).slice(-30);
+}
+// 일정표에 넣기: 기존 규칙도 같은 날로 찾았으면 그 일정을 다듬고, 아니면 새로 넣음
+async function gPut(g, date) {
+  const d = date || g.date; if (!d) return false;
+  let same = !date && g.rule && g.rule.k === 'same' ? state.events.find(e => e.id === g.rule.eid) : null;
+  if (date && g.rule && g.rule.k === 'cand') {   // 미정 → 후보 하나로 정함: 그날 기존 일정은 다듬고, 다른 후보 날짜 일정은 뺌
+    const ids = new Set(g.rule.eids); same = state.events.find(e => ids.has(e.id) && e.date === d) || null;
+    markGone(state.events.filter(e => ids.has(e.id) && e !== same));   // 다시 읽어도 되살아나지 않게
+    state.events = state.events.filter(e => !ids.has(e.id) || e === same);
+  }
+  state.aiLog = state.aiLog || [];
+  if (same) {
+    if (aiGoodTitle(g.title) && g.title !== same.title) { state.aiLog.push({ id: uid(), eid: same.id, f: 'title', o: same.title, n: g.title, at: Date.now() }); same.aiOld = same.title; same.alts = [{ t: same.title, from: 'line' }, ...(same.alts || [])].slice(0, 3); same.title = g.title; }
+    if (g.summary) same.aiSum = g.summary;
+    if (!same.time && g.time) same.time = g.time;
+    aiFillSlots(same, g); same.aiBy = 'ai';
+  } else {
+    const msgId = await gMsgId(g.src);
+    if (state.events.some(e => e.date === d && e.msgId && e.msgId === msgId && e.title === g.title)) return true;   // 이미 있음
+    const e = { id: uid(), msgId, title: (aiGoodTitle(g.title) ? g.title : (g.title || '새 일정')).slice(0, 40), todos: [], date: d, endDate: g.end && g.end > d ? g.end : '', time: g.time || '', period: g.period || '', place: '', category: g.category, deadline: g.deadline || g.category === '제출·마감', done: false, addedAt: Date.now(), src: g.evidence.slice(0, 300), aiSum: g.summary, aiBy: 'ai' };
+    if (!g.mine) e.aiNotMine = true;
+    state.events.push(e); aiFillSlots(e, g);
+  }
+  return true;
+}
+async function gAct(id, act) {
+  const g = G.items.find(x => x.id === id); if (!g || g.st !== 'wait') return;
+  const snap = snapshot(), gsnap = JSON.stringify(G);
+  let msg = '';
+  if (act === 'put' || act.startsWith('put:')) { await gPut(g, act.slice(4)); g.st = 'put'; gLearn(g, act === 'put' ? 'Gemini' : '후보 ' + act.slice(4)); msg = '일정표에 넣었어요.'; }
+  else if (act === 'rm') {   // 기존 규칙이 만든 일정을 일정표에서 뺌 (미정이면 후보 날짜 일정 모두)
+    const ids = new Set(g.status === 'rule' ? [g.eid] : g.rule && g.rule.k === 'cand' ? g.rule.eids : [g.rule && g.rule.eid]); markGone(state.events.filter(e => ids.has(e.id))); state.events = state.events.filter(e => !ids.has(e.id));
+    g.st = 'rm'; gLearn(g, g.status === 'rule' ? '둘 다 아님' : 'Gemini'); msg = '일정표에서 뺐어요.';
+  }
+  else if (act === 'keep') { const e = state.events.find(x => x.id === (g.eid || (g.rule && g.rule.eid))); if (e) e.aiBy = 'keep'; g.st = 'keep'; gLearn(g, '기존'); msg = '기존 일정을 그대로 뒀어요.'; }
+  else { g.st = act === 'ok' ? 'ok' : 'drop'; if (act === 'drop') gLearn(g, '둘 다 아님'); msg = act === 'ok' ? '확인했어요.' : '넣지 않았어요.'; }
+  g.at = Date.now(); save(); gSave(); render();
+  toast(msg, '되돌리기', () => { state = JSON.parse(snap); G = JSON.parse(gsnap); save(); gSave(); render(); toast('되돌렸어요.'); });
+}
+const gEasy = x => x.st === 'wait' && ['확정', '변경'].includes(x.status) && x.date && (x.end || x.date) >= todayStr() && !(x.why || []).length && x.mine && x.rule.k !== 'diff';
+async function gPutAll() {
+  const list = G.items.filter(gEasy); if (!list.length) return;
+  const snap = snapshot(), gsnap = JSON.stringify(G);
+  for (const g of list) { await gPut(g); g.st = 'put'; g.at = Date.now(); }
+  save(); gSave(); render();
+  toast(`문제없는 일정 ${list.length}개를 일정표에 넣었어요.`, '되돌리기', () => { state = JSON.parse(snap); G = JSON.parse(gsnap); save(); gSave(); render(); toast('되돌렸어요.'); });
+}
+function gKind(x) {
+  const t = todayStr();
+  if (x.status === 'rule') return 'rule';
+  if (x.status === '미정') return 'tent';
+  if (x.status === '취소') return 'cancel';
+  if (x.status === '일정아님') return 'not';
+  if (x.status === '지난일' || (x.end || x.date) < t) return 'past';
+  return x.status === '변경' ? 'chg' : 'ok';
+}
+function gCount() {
+  const c = document.getElementById('cntGem'); if (!c || !G) return;
+  const n = G.items.filter(x => x.st === 'wait' && !['past', 'not'].includes(gKind(x))).length; c.textContent = n || '';
+}
+function gCard(x) {
+  const k = gKind(x), dt = x.date ? fmtDate(x.date) + (x.end ? '~' + fmtDate(x.end) : '') + (x.time ? ' ' + x.time : x.period ? ' ' + x.period : '') : '';
+  const ST = { ok: '📅 확정', chg: '🔄 변경', tent: '⏳ 미정', cancel: '🚫 취소', past: '🕘 지난 일', not: '일정 아님', rule: '⚙ 기존 규칙만' };
+  const src = String(x.src), ib = src.startsWith('ib:') ? (state.inbox || []).find(y => 'ib:' + y.id === src) : null, m = ib ? null : state.messages.find(y => y.id === src);
+  const body = ib ? (ib.body || ib.excerpt || '') : m ? m.body : '', from = ib ? [ib.source, ib.sender] : m ? [m.source, m.sender] : [], rec = ib ? ib.date : m ? m.received : '';
+  let h = esc(String(body).slice(0, 900)); const ev = esc(String(x.evidence || '').trim()); if (ev.length >= 4) h = h.split(ev).join(`<mark>${ev}</mark>`);
+  const head = k === 'rule' ? `<strong>${esc(fmtDate(x.date))}</strong> <b class="gm-ti">${esc(x.title)}</b>`
+    : k === 'tent' ? `<strong>후보 ${x.cands.map(d => esc(fmtDate(d))).join(' / ') || '없음'}</strong> <b class="gm-ti">${esc(x.title || '—')}</b>`
+    : `${dt ? `<strong>${esc(dt)}</strong>` : ''} <b class="gm-ti">${esc(x.title || '—')}</b>`;
+  const rl = x.rule || {}, rE = rl.eid ? state.events.find(e => e.id === rl.eid) : null;
+  const rule = k === 'rule' ? '<div class="gm-rule only">⚙ 기존 규칙만 이 일정을 찾았어요 · Gemini는 이날 챙길 일정이 없다고 봐요</div>'
+    : rl.k === 'same' ? `<div class="gm-rule same">🤝 기존 규칙도 같은 날로 찾았어요${rE && rE.title !== x.title ? ` · 「${esc(rE.title)}」` : ''}</div>`
+    : rl.k === 'cand' ? `<div class="gm-rule diff">⚙ 기존 규칙은 후보 날짜를 모두 일정으로 넣었어요 (${rl.d.map(d => esc(fmtDate(d))).join(', ')})</div>`
+    : rl.k === 'diff' ? `<div class="gm-rule diff">⚙ 기존 규칙은 ${rl.d.map(d => esc(fmtDate(d))).join(', ')}로 봤어요</div>`
+    : '<div class="gm-rule none">⚙ 기존 규칙은 못 찾았어요 (Gemini만 찾음)</div>';
+  const warn = (x.why || []).length ? `<div class="ai-why" style="color:#c2580a">⚠ 앱 검사: ${esc(x.why.join(' · '))}</div>` : '';
+  const why = k !== 'rule' && (x.reason || x.evidence) ? `<div class="ai-why">근거: ${esc(x.reason || '')}${x.evidence ? ' · 「' + esc(String(x.evidence).slice(0, 60)) + '」' : ''}${x.conf != null ? ` · 확신 ${Math.round(x.conf * 100)}%` : ''}</div>` : '';
+  const B = (act, label, pri) => `<button type="button" class="btn small${pri ? ' pri' : ''}" data-gm="${x.id}|${act}">${label}</button>`;
+  const hasRule = rl.k === 'same' && rE;
+  const btns = k === 'ok' || k === 'chg' ? B('put', hasRule ? '📋 일정표에 반영 (제목·요약 다듬기)' : '📋 일정표에 넣기', 1) + B('drop', '✕ 넣지 않기')
+    : k === 'tent' ? x.cands.map(d => B('put:' + d, `📅 ${esc(fmtDate(d))}로 정하기`, 1)).join('') + (rl.k === 'cand' ? B('rm', '✕ 후보 일정 모두 빼기') + B('keep', '⚙ 그대로 두기') : B('drop', '✕ 아직 넣지 않기'))
+    : k === 'rule' ? B('keep', '⚙ 그대로 두기') + B('rm', '✕ 일정표에서 빼기', 1)
+    : hasRule ? B('rm', k === 'cancel' ? '🚫 일정표에서 빼기' : '✕ 일정표에서 빼기', 1) + B('keep', '⚙ 그대로 두기')
+    : B('ok', '✓ 확인했어요');
+  return `<div class="ai-cmp gm k-${k}">
+    <div class="gm-top"><span class="gm-st k-${k}">${ST[k]}</span>${head}${x.mine === false ? '<span class="ai-bdg" style="background:#f1f1ef;color:#6b6a64">👀 나와 관련 적음</span>' : ''}</div>
+    ${x.summary ? `<div class="muted small-text" style="margin-top:4px">${esc(x.summary)}</div>` : ''}
+    ${rule}${why}${warn}
+    <details class="gm-src"><summary>원문 보기${from.filter(Boolean).length ? ' · ' + esc(from.filter(Boolean).join(' · ')) : ''}${rec ? ' · ' + esc(fmtDate(rec)) : ''}</summary><div class="ai-orig">${h || '원문을 찾지 못했어요.'}</div></details>
+    <div class="ai-acts">${btns}</div></div>`;
+}
+function gRender() {
+  const pool = gPool(), p = G.pending, W = G.items.filter(x => x.st === 'wait'), c = aiCfg();
+  const doneN = Object.keys(G.done).length, total = doneN + pool.length, easy = G.items.filter(gEasy).length;
+  const kinds = [['', '전체'], ['up', '📅 앞으로'], ['tent', '⏳ 미정'], ['rule', '⚙ 기존 규칙만'], ['cancel', '🚫 취소'], ['old', '🕘 지난 일·일정 아님']];
+  const inK = (x, f) => { const k = gKind(x); return !f || (f === 'up' ? k === 'ok' || k === 'chg' : f === 'old' ? k === 'past' || k === 'not' : k === f); };
+  const order = { ok: 0, chg: 0, tent: 1, rule: 2, cancel: 3, past: 4, not: 5 };
+  const list = W.filter(x => inK(x, gFilt)).sort((a, b) => order[gKind(a)] - order[gKind(b)] || String(a.date || (a.cands || [])[0] || '').localeCompare(String(b.date || (b.cands || [])[0] || '')));
+  const shown = gFilt ? list : list.filter(x => !inK(x, 'old')), hidden = gFilt ? 0 : list.length - shown.length;
+  return `<div class="gm-wrap">
+    <div class="ai-box"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>🤖 Gemini가 먼저 읽고 정리해요</b><span class="muted small-text">API 키 없이, 구글에 로그인된 Gemini 창을 써요</span></div>
+      <div class="ai-prog"><i style="width:${total ? Math.round(doneN / total * 100) : 0}%"></i></div>
+      <div class="ai-stat"><span>읽은 메시지 <b>${doneN}</b></span><span>남은 메시지 <b>${pool.length}</b> <span class="muted small-text">(최근 ${GEM_DAYS}일)</span></span><span>확인할 것 <b>${W.filter(x => !inK(x, 'old')).length}</b></span></div>
+      <div class="gm-steps">
+        <div class="gm-step"><h4>① 질문 복사하고 Gemini 열기</h4>
+          <p class="muted small-text" style="margin:0 0 6px">${p ? `이번 묶음: 메시지 <b>${p.items.length}</b>개 · 같은 질문을 다시 복사해요.` : `남은 메시지에서 최신 ${Math.min(GEM_N, pool.length)}개를 묶어 질문을 만들어요.`}</p>
+          <div class="ai-acts"><button type="button" class="btn small pri" data-gmask="1"${!p && !pool.length ? ' disabled' : ''}>📋 질문 복사하고 Gemini 열기</button><a class="btn small" href="${GEM_URL}" target="allthat-gemini" rel="noopener">Gemini 창 열기 ↗</a>${p ? '<button type="button" class="btn small" data-gmnew="1" title="이번 묶음을 버리고 다음에 새로 만들어요">↺ 묶음 새로</button>' : ''}</div>
+          ${p ? `<details class="gm-src"><summary>질문 글 보기 (직접 복사할 때)</summary><textarea readonly rows="4" onclick="this.select()">${esc(p.prompt)}</textarea></details>` : ''}
+          <p class="muted small-text" style="margin:6px 0 0">${c.mask ? '🔒 보내기 전에 학생·학부모 이름과 전화번호를 가려요.' : '⚠ 이름·전화번호 가리기가 꺼져 있어요 (⚙ 설정).'} 학교 구글 계정의 Gemini를 쓰면 더 안전해요.</p></div>
+        <div class="gm-step"><h4>② Gemini 답 붙여 넣기</h4>
+          <textarea id="gemPaste" placeholder="Gemini 답을 통째로 복사해 여기에 붙여 넣어 주세요 (Ctrl+V)">${esc(gPaste)}</textarea>
+          <div class="ai-acts"><button type="button" class="btn small pri" data-gmapply="1"${p ? '' : ' disabled'}>✓ 답 정리하기</button><span class="muted small-text" style="align-self:center">앱이 근거·요일을 다시 검사해요</span></div></div>
+      </div></div>
+    <div class="gm-sec"><b>확인할 것 ${W.length}개</b><span style="flex:1"></span>${easy ? `<button type="button" class="btn small pri" data-gmall="1" title="앞으로의 확정 일정 중 앱 검사에 걸린 것이 없고, 기존 규칙과 날짜가 다르지 않은 것">✓ 문제없는 것 ${easy}개 한꺼번에 넣기</button>` : ''}</div>
+    <div class="ib-chips">${kinds.map(([k, l]) => `<button type="button" class="fchip${gFilt === k ? ' on' : ''}" data-gmf="${k}">${l} <i>${W.filter(x => inK(x, k)).length}</i></button>`).join('')}</div>
+    ${shown.length ? shown.slice(0, 60).map(gCard).join('') : `<p class="muted small-text">${W.length ? '' : doneN ? '확인할 것이 없어요 👍' : '아직 Gemini에게 물어본 메시지가 없어요. ①부터 시작해 주세요.'}</p>`}
+    ${shown.length > 60 ? '<p class="muted small-text">하나씩 정리하면 다음 것이 이어서 나와요.</p>' : ''}
+    ${hidden ? `<p class="muted small-text">🕘 지난 일·일정 아님 ${hidden}개는 위 칸을 눌러 볼 수 있어요.</p>` : ''}
+  </div>`;
+}
+if (AI_BUILD && !BOARD) {
+  gLoad();
+  const tb = document.createElement('button');
+  tb.className = 'tab'; tb.setAttribute('role', 'tab'); tb.dataset.tab = 'gemini'; tb.title = 'Gemini가 먼저 읽고 정리한 일정';
+  tb.innerHTML = '<span class="emo">🤖</span>Gemini 정리<span class="cnt" id="cntGem"></span>';
+  tb.onclick = () => { tab = 'gemini'; setPref({ tab }); render(); };
+  document.querySelector('.tabs[role=tablist]').appendChild(tb);
+  document.addEventListener('input', e => { if (e.target.id === 'gemPaste') gPaste = e.target.value; });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-gm],[data-gmask],[data-gmapply],[data-gmnew],[data-gmf],[data-gmall]'); if (!b || b.disabled) return;
+    if (b.dataset.gmask) gAsk();
+    else if (b.dataset.gmapply) { const ta = document.getElementById('gemPaste'); if (ta) gPaste = ta.value; gApply(); }
+    else if (b.dataset.gmnew) { G.pending = null; gSave(); render(); toast('이번 묶음을 지웠어요. ①을 누르면 새로 만들어요.'); }
+    else if (b.dataset.gmf != null) { gFilt = b.dataset.gmf; render(); }
+    else if (b.dataset.gmall) gPutAll();
+    else if (b.dataset.gm) { const k = b.dataset.gm.indexOf('|'); gAct(b.dataset.gm.slice(0, k), b.dataset.gm.slice(k + 1)); }
+  });
+  gReady = true; render();
 }
 
 /* ===================== 📬 일정 알림판 (#board) =====================
@@ -6567,7 +7514,9 @@ window.allthatBridge = {
     b.hidden = false; b.className = 'cloud-btn ' + st; b.dataset.st = st;
     const name = info && info.displayName ? info.displayName.slice(0, 8) : '';
     b.textContent = { off: '☁️ 클라우드 준비 중', out: '🔑 Google 로그인', sync: '☁️ 맞추는 중…', ok: `☁️ 동기화됨${name ? ' · ' + name : ''}`, err: '⚠ 클라우드 오류' }[st] || '';
-    b.title = { off: '아직 Firebase 설정이 없어요. 일정은 이 브라우저에만 저장돼요.', out: '로그인하면 일정·요약을 휴대폰·학교 PC에서도 볼 수 있어요. (원문은 올리지 않아요)', sync: '클라우드와 일정을 맞추는 중이에요.', ok: '일정·요약이 클라우드와 맞춰져 있어요. 누르면 로그아웃해요.', err: (typeof info === 'string' ? info : '클라우드 연결에 문제가 있어요') + ' · 누르면 로그아웃해요.' }[st] || '';
+    b.title = { off: '아직 Firebase 설정이 없어요. 일정은 이 브라우저에만 저장돼요.', out: '로그인하면 일정·요약을 휴대폰·학교 PC에서도 볼 수 있고, Gemini 키 없이 다듬기를 써요. (원문은 올리지 않아요)', sync: '클라우드와 일정을 맞추는 중이에요.', ok: '일정·요약이 클라우드와 맞춰져 있어요. 누르면 로그아웃해요.', err: (typeof info === 'string' ? info : '클라우드 연결에 문제가 있어요') + ' · 누르면 로그아웃해요.' }[st] || '';
+    // 🔑 구글 로그인 상태가 바뀌면 다듬기 안내 띠를 고치고, 키 없이도 로그인했으면 안 다듬은 메시지를 다듬기 시작
+    if (st === 'ok' || st === 'out') { if (typeof aiKeyBar === 'function') aiKeyBar(); if (st === 'ok' && typeof aiAutoBacklog === 'function' && !aiLoginKick) { aiLoginKick = true; setTimeout(aiAutoBacklog, 1500); } }
   },
 };
 document.getElementById('cloudBtn').addEventListener('click', async () => {
@@ -6580,7 +7529,7 @@ document.getElementById('cloudBtn').addEventListener('click', async () => {
   await C.signOut(clear); toast(clear ? '로그아웃하고 이 브라우저의 내용을 지웠어요.' : '로그아웃했어요.');
 });
 </script>
-<script src="firebase-config.js?v=2026-11-23f"></script>
-<script type="module" src="cloud.js?v=2026-11-23f"></script>
+<script src="firebase-config.js?v=2026-12-15a"></script>
+<script type="module" src="cloud.js?v=2026-12-15a"></script>
 </body>
 </html>

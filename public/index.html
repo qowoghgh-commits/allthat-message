@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>올댓메시지</title>
-<meta name="description" content="쿨메신저·카톡 속 일정을 한곳에 — 초등 교사용 메시지 정리 도우미 (기본판 · AI판 · 웹판)">
+<meta name="description" content="쿨메신저·카톡 속 일정을 한곳에 — 초등 교사용 메시지 정리 도우미 (기본판 · 웹판)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📬</text></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
@@ -18,7 +18,7 @@ a{color:inherit}
 .hero .tagrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .hero .tg{background:rgba(255,255,255,.18);border-radius:999px;padding:2px 12px;font-size:13px}
 /* 탭 */
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-46px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:-46px}
 .tab{background:#fff;border:2px solid transparent;border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;box-shadow:0 6px 20px rgba(20,30,50,.10);font:inherit;color:inherit;transition:.15s}
 .tab:hover{transform:translateY(-2px)}
 .tab:focus-visible{outline:3px solid #9cc3ef;outline-offset:2px}
@@ -102,10 +102,9 @@ footer{text-align:center;font-size:12.5px;color:var(--faint);margin-top:22px}
     <div class="tagrow"><span class="tg">🏫 초등 교사용</span><span class="tg">📅 일정·마감 자동 정리</span><span class="tg">🤖 Gemini 다듬기</span><span class="tg">☁️ 웹·클라우드</span></div></div>
 </div></header>
 <div class="wrap">
-  <div class="tabs" role="tablist" aria-label="올댓메시지 3가지 판">
+  <div class="tabs" role="tablist" aria-label="올댓메시지 2가지 판">
     <button class="tab t1" data-t="1" role="tab" id="tab1" aria-controls="panel1"><div class="no">VERSION 1</div><div class="nm">⚙ 기본판 <span class="chip">AI 없음</span></div><div class="ds">규칙으로 정리 · 내 PC에만 저장 · 인터넷 연결 없음</div></button>
-    <button class="tab t2" data-t="2" role="tab" id="tab2" aria-controls="panel2"><div class="no">VERSION 2</div><div class="nm">🤖 AI판 <span class="chip">Gemini</span></div><div class="ds">기본판 결과를 Gemini가 검토·보정 · 내 PC에 저장</div></button>
-    <button class="tab t3" data-t="3" role="tab" id="tab3" aria-controls="panel3"><div class="no">VERSION 3</div><div class="nm">☁️ 웹판 <span class="chip">Firebase</span></div><div class="ds">AI판 + 웹 주소 + 구글 로그인 · 어디서나 보기</div></button>
+    <button class="tab t3" data-t="3" role="tab" id="tab3" aria-controls="panel3"><div class="no">VERSION 2</div><div class="nm">☁️ 웹판 <span class="chip">Firebase</span></div><div class="ds">기본판 + Gemini 다듬기 + 웹 주소 + 구글 로그인 · 어디서나 보기</div></button>
   </div>
 
   <!-- ① 기본판 -->
@@ -137,45 +136,10 @@ footer{text-align:center;font-size:12.5px;color:var(--faint);margin-top:22px}
     </div>
   </section>
 
-  <!-- ② AI판 -->
-  <section class="panel p2" data-p="2" id="panel2" role="tabpanel" aria-labelledby="tab2">
-    <div class="grid">
-      <div class="card"><h2>🤖 AI판 — 기본판 + Gemini 다듬기</h2>
-        <p class="lead">기본판이 먼저 정리한 결과를 <b>Gemini가 원문과 비교해 검토·보정</b>하고, 앱이 두 결과를 합쳐요. 날짜가 다르면 선생님이 골라요.</p>
-        <ul class="feat">
-          <li><span class="i">📆</span><div><b>달력표로 날짜 확인</b><span>「다음 주 목요일」「22일(화)」을 달력표에서 골라 요일 실수를 줄여요.</span></div></li>
-          <li><span class="i">🧭</span><div><b>확정 · 미정 · 변경 · 취소 · 지난 일</b><span>「10일 혹은 17일」은 후보로, 「26일로 연기」는 날짜 변경으로 알려 줘요.</span></div></li>
-          <li><span class="i">🔍</span><div><b>앱이 다시 검사</b><span>근거 문장이 원문에 있는지, 요일이 맞는지 확인 · 지어낸 일정은 버려요.</span></div></li>
-          <li><span class="i">🔁</span><div><b>갈린 것만 Pro로 재확인 · 선생님 선택으로 배우기</b><span>고른 결과를 다음 질문의 예시로 보내요.</span></div></li>
-          <li><span class="i">🎯</span><div><b>정확도 점검</b><span>예문 20개로 기존·Gemini·합친 결과 점수를 비교해요.</span></div></li>
-        </ul>
-        <div class="btns"><button class="btn pri" data-how="h2" aria-expanded="false" aria-controls="h2">💻 PC에서 여는 방법</button><button class="btn" data-bench aria-expanded="false" aria-controls="benchBox">🎯 점검 결과 예시 보기</button></div>
-        <div class="howto" id="h2">AI판도 <b>PC의 파일</b>로 써요.
-          <ol><li>PC에 둔 <b>「올댓메시지_AI판.html」</b> 파일을 크롬으로 열어요. 파일 이름에 「AI판」이 있어야 Gemini 기능이 켜져요.</li><li>설정에서 <b>내 Gemini 키</b>를 넣어요. 키는 그 PC에만 저장돼요.</li><li>메시지를 넣으면 기본판 정리 → Gemini 검토 → 합치기 순서로 정리돼요.</li></ol></div>
-        <p class="note">🔐 Gemini 키는 이 PC에만 저장하고, 보낼 때 학생·학부모 이름과 전화번호를 ○○○로 가려요.</p>
-      </div>
-      <div class="card"><h3 style="margin-top:0">데이터 흐름</h3>
-        <div class="zone">🔒 내 PC</div>
-        <div class="flow"><div class="node loc"><div class="e">💬🐧</div><b>메시지 파일</b></div><div class="arr">→</div><div class="node loc"><div class="e">⚙</div><b>규칙 정리</b></div><div class="arr">→</div><div class="node loc"><div class="e">🤝</div><b>비교·합치기</b><small>⚠ 갈리면 선생님 확인</small></div></div>
-        <div class="zone">↕ 이름 가린 원문 + 기존 결과만</div>
-        <div class="flow"><div class="node gm"><div class="e">🤖</div><b>Gemini (Flash)</b><small>검토·보정</small></div><div class="node gm"><div class="e">🔁</div><b>Gemini (Pro)</b><small>갈린 것만 재확인</small></div></div>
-        <h3>미리보기</h3>
-        <div class="mini"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="url">file:///…/올댓메시지_AI판.html</span></div><div class="bd">
-          <div class="row" style="--k:#b4560b"><span class="d">D-2</span><b>현장체험학습 동의서 제출</b><span class="ab ai">🤖 AI 보정</span></div>
-          <div class="sum">교무실로 동의서·미제출 명단을 종이로 제출</div>
-          <div class="row" style="--k:#7b4c9c"><span class="d n">D-3</span><b>학년 협의회</b><span class="ab ok">🤝 같음</span></div>
-          <div class="row" style="--k:#c2580a"><span class="d n">미정</span><b>야외 마실</b><span class="ab" style="background:#fff1e3;color:#c2580a">⏳ 11/10·11/17</span></div>
-        </div></div>
-        <div class="cap">그림 속 일정은 꾸며 낸 예시예요.</div>
-        <div id="benchBox" class="store" style="display:none;border-color:#cfc4f7;background:#faf8ff">🎯 점검 결과 (예시): ⚙ 기존 80% · 🤖 Gemini 90% · 🤝 합친 결과 <b>95%</b> — 실제 점수는 선생님 키로 「점검 시작」을 눌러야 나와요.</div>
-      </div>
-    </div>
-  </section>
-
   <!-- ③ 웹판 -->
   <section class="panel p3" data-p="3" id="panel3" role="tabpanel" aria-labelledby="tab3">
     <div class="grid">
-      <div class="card"><h2>☁️ 웹판 — AI판 + 웹 주소 + Firebase</h2>
+      <div class="card"><h2>☁️ 웹판 — 기본판 + Gemini 다듬기 + 웹 주소 + Firebase</h2>
         <p class="lead">웹 주소로 어디서나 열고, <b>구글 로그인</b>한 본인만 볼 수 있어요. 클라우드에는 <b>일정·요약만</b> 저장하고, 메시지 원문은 올리지 않아요.</p>
         <ul class="feat">
           <li><span class="i">🌐</span><div><b>Firebase Hosting 주소</b><span>설치 없이 크롬에서 바로 열어요. (주소는 배포한 뒤 정해져요)</span></div></li>
@@ -185,13 +149,13 @@ footer{text-align:center;font-size:12.5px;color:var(--faint);margin-top:22px}
           <li><span class="i">🎬</span><div><b>데모 모드</b><span>발표 때는 꾸며 낸 예시 데이터로만 보여 줘요.</span></div></li>
         </ul>
         <div class="btns"><a class="btn pri" href="app.html">☁️ 웹판 열기</a><a class="btn" href="app.html?demo=1">🎬 데모로 보기</a><button class="btn" type="button" data-board>📬 알림판 열기</button><a class="btn" data-repo href="#">🐙 GitHub 저장소</a></div>
-        <p class="note">🔐 Gemini 키는 코드에 들어 있지 않아요. 쓰는 사람이 각자 브라우저에서 넣어요.</p>
+        <p class="note">🔑 구글로 로그인하면 Gemini 키 없이 다듬기를 써요. 키를 넣어 쓰고 싶으면 각자 브라우저에서 넣어요(코드에는 키가 없어요). 보낼 때 학생·학부모 이름과 전화번호는 ○○○로 가려요.</p>
       </div>
       <div class="card"><h3 style="margin-top:0">로그인 화면 (미리보기)</h3>
         <div class="mini"><div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="url" id="webUrl">https://(배포 주소).web.app</span></div><div class="bd" id="webBd"></div></div>
         <div class="cap">눌러 볼 수 있는 그림이에요. 실제 로그인은 「웹판 열기」에서 해요.</div>
         <h3>데이터 흐름</h3>
-        <div class="flow"><div class="node loc"><div class="e">💻</div><b>내 브라우저</b><small>파일 넣기 · 규칙 정리</small></div><div class="arr">→</div><div class="node gm"><div class="e">🤖</div><b>Gemini</b><small>내 키로 다듬기</small></div><div class="arr">→</div><div class="node fb"><div class="e">🔥</div><b>Firestore</b><small>일정·요약만</small></div></div>
+        <div class="flow"><div class="node loc"><div class="e">💻</div><b>내 브라우저</b><small>파일 넣기 · 규칙 정리</small></div><div class="arr">→</div><div class="node gm"><div class="e">🤖</div><b>Gemini</b><small>구글 로그인으로 다듬기</small></div><div class="arr">→</div><div class="node fb"><div class="e">🔥</div><b>Firestore</b><small>일정·요약만</small></div></div>
         <div class="flow"><div class="node gh"><div class="e">🐙</div><b>GitHub</b><small>코드 저장소</small></div><div class="arr">→</div><div class="node fb"><div class="e">🌐</div><b>Firebase Hosting</b><small>웹 주소로 배포</small></div></div>
         <div class="store">🔥 Firestore에 저장되는 모양<br><code>users/{내 uid}/events/{id}</code> → 날짜 · 제목 · 한 줄 요약 · 분류 · 완료 여부<br><span style="color:#8a5a00">✕ 원문 · 보낸 사람 전화번호 · 학생 이름은 저장 안 함</span></div>
       </div>
@@ -201,13 +165,13 @@ footer{text-align:center;font-size:12.5px;color:var(--faint);margin-top:22px}
   <!-- 비교표 -->
   <div class="card" style="margin-top:18px"><h2>한눈에 비교</h2>
     <div class="tblwrap"><table>
-      <tr><th></th><th>⚙ 기본판</th><th>🤖 AI판</th><th>☁️ 웹판</th></tr>
-      <tr><th>정리 방식</th><td>규칙</td><td>규칙 + Gemini 검토·보정</td><td>규칙 + Gemini 검토·보정</td></tr>
-      <tr><th>여는 방법</th><td>PC의 파일</td><td>PC의 파일</td><td>웹 주소 + 구글 로그인</td></tr>
-      <tr><th>저장 위치</th><td class="c1">내 PC 브라우저</td><td class="c2">내 PC 브라우저</td><td class="c3">Firestore (일정·요약만)</td></tr>
-      <tr><th>밖으로 나가는 것</th><td>없음</td><td>이름 가린 원문 → Gemini</td><td>이름 가린 원문 → Gemini · 일정·요약 → Firebase</td></tr>
-      <tr><th>여러 기기</th><td>✕</td><td>✕</td><td>○ (휴대폰·학교 PC)</td></tr>
-      <tr><th>추천 상황</th><td>개인정보가 가장 중요할 때</td><td>더 정확한 정리가 필요할 때</td><td>어디서나 보고 싶을 때 · 발표용</td></tr>
+      <tr><th></th><th>⚙ 기본판</th><th>☁️ 웹판</th></tr>
+      <tr><th>정리 방식</th><td>규칙</td><td>규칙 + Gemini 검토·보정</td></tr>
+      <tr><th>여는 방법</th><td>PC의 파일</td><td>웹 주소 + 구글 로그인</td></tr>
+      <tr><th>저장 위치</th><td class="c1">내 PC 브라우저</td><td class="c3">Firestore (일정·요약만)</td></tr>
+      <tr><th>밖으로 나가는 것</th><td>없음</td><td>이름 가린 원문 → Gemini · 일정·요약 → Firebase</td></tr>
+      <tr><th>여러 기기</th><td>✕</td><td>○ (휴대폰·학교 PC)</td></tr>
+      <tr><th>추천 상황</th><td>개인정보가 가장 중요할 때</td><td>더 정확한 정리 · 어디서나 보고 싶을 때 · 발표용</td></tr>
     </table></div>
   </div>
   <footer>📬 올댓메시지 · 초등 교사용 메시지 정리 도우미 · 이 페이지의 예시 일정은 모두 꾸며 낸 내용이에요.</footer>
@@ -223,7 +187,7 @@ const $$ = s => document.querySelectorAll(s);
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2400); }
 
 /* 탭: 주소 끝 #basic / #ai / #web 으로도 바로 열려요. 마지막으로 본 탭을 기억해요. */
-const HASH = { basic: '1', ai: '2', web: '3' };
+const HASH = { basic: '1', ai: '3', web: '3' };   // AI판은 웹판으로 합쳤어요 (#ai 로 와도 웹판)
 function showTab(n, remember) {
   $$('.tab').forEach(b => { const on = b.dataset.t === n; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
   $$('.panel').forEach(p => p.classList.toggle('on', p.dataset.p === n));
@@ -232,7 +196,7 @@ function showTab(n, remember) {
 function firstTab() {
   const h = HASH[location.hash.slice(1)];
   if (h) return h;
-  try { const s = localStorage.getItem(TAB_PREF); if (/^[123]$/.test(s)) return s; } catch (e) {}
+  try { const s = localStorage.getItem(TAB_PREF); if (/^[13]$/.test(s)) return s; } catch (e) {}
   return '3';   // 웹 주소로 들어온 분께는 웹판을 먼저 보여 줘요
 }
 
