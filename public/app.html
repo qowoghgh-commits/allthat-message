@@ -1839,7 +1839,7 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
 // ☁️ 웹판: PC 파일로 여는 기본판·AI판과 저장 공간을 나눠요 (같은 PC에서 열어도 서로 섞이지 않게)
 const WEB_BUILD = true;
 // 웹판 버전: 고쳐서 배포할 때마다 바꿈 → 오래 열어 둔 창(알림판 등)이 새 버전을 알아채고 저절로 새로고침
-const BUILD = '2026-12-15a';
+const BUILD = '2026-12-15b';
 const KEY = 'allthat-web-v1';
 const PREF = 'allthat-web-pref';
 let state = { messages: [], events: [] };
@@ -6369,16 +6369,23 @@ async function aiCall(prompt, opt = {}) {
   try { return JSON.parse(txt.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, '')); } catch (er) { throw new Error('parse'); }
 }
 // 🔑 구글 로그인으로 Gemini 부르기 (키 없음) — 모델을 못 찾으면 늘 최신을 가리키는 이름으로 한 번 더
+// 로그인으로 쓸 모델 (2026-12 확인: 2.5-flash는 새 사용자에게 막힘, flash-latest는 답이 안 옴)
+const AI_LOGIN_MODELS = ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];
 async function aiCallLogin(prompt, opt, c) {
-  let model = opt.model || c.model || 'gemini-2.5-flash';
-  let th = opt.deep ? null : /2\.5-flash/.test(model) ? { thinkingBudget: 0 } : /gemini-[3-9]/.test(model) ? { thinkingLevel: 'low' } : null, sc = opt.schema || null, txt = '';
-  for (let k = 0; k < 4; k++) {
-    try { txt = await window.allthatAI.generate(prompt, { model, generationConfig: { temperature: 0.1, responseMimeType: 'application/json', maxOutputTokens: 16384, ...(sc ? { responseSchema: sc } : {}), ...(th ? { thinkingConfig: th } : {}) } }); break; }
+  const want = opt.model || c.model || '';
+  const list = [...(want && !/2\.5|1\.5|latest/.test(want) ? [want] : []), ...AI_LOGIN_MODELS.filter(x => x !== want)];
+  let mi = 0, model = list[0];
+  const thOf = md => opt.deep ? null : /gemini-[3-9]/.test(md) ? { thinkingLevel: 'low' } : null;
+  let th = thOf(model), sc = opt.schema || null, txt = '';
+  const limit = (p, ms) => Promise.race([p, new Promise((_, j) => setTimeout(() => j(new Error('timeout')), ms))]);
+  for (let k = 0; k < 6; k++) {
+    try { txt = await limit(window.allthatAI.generate(prompt, { model, generationConfig: { temperature: 0.1, responseMimeType: 'application/json', maxOutputTokens: 16384, ...(sc ? { responseSchema: sc } : {}), ...(th ? { thinkingConfig: th } : {}) } }), opt.deep ? 240000 : 150000); break; }
     catch (er) {
       const m = String((er && er.message) || er);
       if (th && /thinking/i.test(m)) { th = null; continue; }
       if (sc && /schema/i.test(m)) { sc = null; continue; }
-      if (/\b404\b|not found|is not supported/i.test(m) && model !== 'gemini-flash-latest') { model = 'gemini-flash-latest'; th = null; continue; }
+      if (/\b404\b|not found|is not supported|no longer available|^timeout$/i.test(m) && mi < list.length - 1) { model = list[++mi]; th = thOf(model); continue; }
+      if (/^timeout$/.test(m)) throw new Error('busy');
       if (/\b429\b|quota|RESOURCE_EXHAUSTED/i.test(m)) throw new Error(/per\s*day|PerDay|daily/i.test(m) ? 'daily' : 'rate');
       if (/api-not-enabled|API_NOT_ENABLED|has not been used|is disabled|SERVICE_DISABLED|\b403\b|PERMISSION_DENIED/i.test(m)) throw new Error('noai');
       if (/nologin/.test(m)) throw new Error('nokey');
@@ -7529,7 +7536,7 @@ document.getElementById('cloudBtn').addEventListener('click', async () => {
   await C.signOut(clear); toast(clear ? '로그아웃하고 이 브라우저의 내용을 지웠어요.' : '로그아웃했어요.');
 });
 </script>
-<script src="firebase-config.js?v=2026-12-15a"></script>
-<script type="module" src="cloud.js?v=2026-12-15a"></script>
+<script src="firebase-config.js?v=2026-12-15b"></script>
+<script type="module" src="cloud.js?v=2026-12-15b"></script>
 </body>
 </html>
