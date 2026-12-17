@@ -1587,10 +1587,15 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
     <div class="titles"><h1><a href="#" id="homeLink" title="처음 화면으로 (새로고침)">올댓메시지</a></h1><span class="sub">쿨메신저·카톡 속 일정을 한곳에</span></div><span class="badge" id="webBadge" title="메시지 원문은 이 브라우저에만 남아요. 클라우드에는 일정·요약만 올려요.">☁️ 웹판 · 원문은 이 브라우저에만</span><button type="button" class="cloud-btn off" id="cloudBtn" hidden></button>
     <!-- 버전·업데이트 날짜: 고칠 때마다 summary의 버전·날짜와 아래 목록만 바꾸면 됨 -->
     <details class="pop verpop" id="popVer">
-      <summary class="verchip" title="버전 · 이번에 바뀐 점 보기">웹판 v0.2<span class="vd"> · 12.16</span></summary>
+      <summary class="verchip" title="버전 · 이번에 바뀐 점 보기">웹판 v0.2<span class="vd"> · 12.17</span></summary>
       <div class="pop-body ver-body">
         <h2>올댓메시지 웹판 v0.2</h2>
-        <p class="muted small-text">업데이트 2026. 12. 16. · 기본판 v2.6을 합침</p>
+        <p class="muted small-text">업데이트 2026. 12. 17. · 기본판 v2.6을 합침</p>
+        <h3>12월 17일 · ⚡ 쪽지가 오면 바로</h3>
+        <ul>
+          <li>⚡ 쿨메신저에 쪽지가 오면 <b>몇 초 안에</b> 웹판에 들어와요. PC 도우미가 쿨메신저 쪽지 파일이 바뀌는 순간 다시 읽고, 웹판은 10초마다 「쿨메_자동.json」이 바뀌었는지만 살펴봐요. (.xls 저장·파일 선택은 안 해도 돼요)</li>
+          <li>폴더 연결은 처음 한 번만 해요. 크롬이 물어볼 때 <b>「모든 방문에서 허용」</b>을 누르면 다음부터는 묻지 않아요.</li>
+        </ul>
         <h3>12월 16일 · ⚡ 쿨메신저 자동 읽기</h3>
         <ul>
           <li>⚡ 학교 PC에 <b>「쿨메 자동읽기 설치」</b>(기본판 폴더에 있어요)를 두 번 누르면, 쿨메신저에서 .xls로 저장하지 않아도 받은 쪽지를 저절로 읽어요. PC 도우미가 1분마다 쪽지를 읽어 쿨메신저 폴더에 「쿨메_자동.json」으로 정리해 두고, 웹판은 그 폴더를 연결해 두면 열 때와 5분마다 그 파일을 읽어요.</li>
@@ -1845,7 +1850,7 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
 // ☁️ 웹판: PC 파일로 여는 기본판·AI판과 저장 공간을 나눠요 (같은 PC에서 열어도 서로 섞이지 않게)
 const WEB_BUILD = true;
 // 웹판 버전: 고쳐서 배포할 때마다 바꿈 → 오래 열어 둔 창(알림판 등)이 새 버전을 알아채고 저절로 새로고침
-const BUILD = '2026-12-16a';
+const BUILD = '2026-12-17a';
 const KEY = 'allthat-web-v1';
 const PREF = 'allthat-web-pref';
 let state = { messages: [], events: [] };
@@ -3750,7 +3755,7 @@ function coolAutoText() {
   if (a.status !== 'ok') return `⚡ <b>자동 읽기</b>: ⚠ ${esc(a.note || '쪽지를 읽지 못했어요.')} (${when}) · 쿨메신저에서 .xls로 저장해서 넣어 주세요.`;
   const stale = a.checked && Date.now() - a.checked.getTime() > 30 * 60 * 1000;
   return stale ? `⚡ <b>자동 읽기</b>: ⚠ ${when} 뒤로 멈춘 것 같아요. 컴퓨터를 다시 켜거나 「쿨메 자동읽기 설치」를 다시 눌러 주세요.`
-    : `⚡ <b>자동 읽기 켜짐</b> · 마지막 확인 ${when} · 최근 쪽지 ${a.count}개`;
+    : `⚡ <b>자동 읽기 켜짐</b> · 쪽지가 오면 바로 들어와요 · 마지막 확인 ${when} · 최근 쪽지 ${a.count}개`;
 }
 async function coolConnect() {
   const h = await pickFolder('cool-export', setCoolStatus);
@@ -3776,6 +3781,7 @@ async function coolScan(interactive) {
     if (!auto) coolAutoInfo = null;
     if (auto) {   // ⚡ 자동 읽기 파일 먼저 (같은 쪽지는 .xls에서 다시 읽어도 한 번만 들어감)
       let res = null;
+      coolAutoSeenMod = auto.lastModified;
       try { res = coolMessagesFromJson(await auto.text()); } catch (e) { coolAutoInfo = { status: 'error', checked: new Date(auto.lastModified), count: 0, note: '자동 읽기 파일을 읽지 못했어요.' }; }
       if (res && coolAutoInfo.status === 'ok') await importCoolMsgs(res, '⚡ 쿨메 자동 읽기', !!newest, !interactive);
       const ab = document.getElementById('coolAuto'); if (ab) ab.innerHTML = coolAutoText();
@@ -3785,6 +3791,22 @@ async function coolScan(interactive) {
     if (auto && coolAutoInfo && coolAutoInfo.status === 'ok' && newest.lastModified < prevCheck - 60000 && !interactive) return;
     await importCoolXls(await newest.arrayBuffer(), newest.name);
   } catch (e) { renderCool('폴더를 읽지 못했어요. 폴더를 다시 연결해 주세요.'); }
+}
+// ⚡ 쪽지가 오면 바로: PC 도우미가 「쿨메_자동.json」을 새로 쓰면(파일 시각이 바뀌면) 곧바로 읽음.
+// 파일 시각만 보는 가벼운 확인이라 10초마다 해도 괜찮음. 폴더 허용이 없으면 묻지 않고 건너뜀.
+let coolAutoSeenMod = 0, coolAutoBusy = false;
+async function coolAutoTick() {
+  if (!coolDir || coolAutoBusy || drafts.length) return;   // 찾은 일정 확인 화면이 열려 있으면 끝날 때까지 기다림
+  coolAutoBusy = true;
+  try {
+    if (await coolDir.queryPermission({ mode: 'read' }) !== 'granted') return;
+    const f = await (await coolDir.getFileHandle(COOL_AUTO_FILE)).getFile();
+    if (f.lastModified === coolAutoSeenMod) return;
+    const res = coolMessagesFromJson(await f.text());
+    coolAutoSeenMod = f.lastModified;
+    if (coolAutoInfo.status === 'ok') await importCoolMsgs(res, '⚡ 쿨메 자동 읽기', false, true);
+    const ab = document.getElementById('coolAuto'); if (ab) ab.innerHTML = coolAutoText();
+  } catch (e) {} finally { coolAutoBusy = false; }
 }
 
 /* ===================== 미리보기(저장 전 확인) ===================== */
@@ -6335,7 +6357,13 @@ if (fsSupported) (async () => {
   try { const h = await idb.get('kkDir'); if (h) { kkDir = h; renderKk(); await kkScan(false); } } catch (e) {}
   if (BOARD) bdPermCheck();
   // ⚡ 쿨메 자동 읽기가 켜져 있으면 큰 화면도 5분마다 새 쪽지 확인 (폴더 허용이 살아 있을 때만, 물어보지 않음)
-  else setInterval(() => { if (coolDir && coolAutoInfo && !document.hidden) coolScan(false).catch(() => {}); }, 5 * 60 * 1000);
+  else {
+    setInterval(() => { if (coolDir && coolAutoInfo && !document.hidden) coolScan(false).catch(() => {}); }, 5 * 60 * 1000);
+    // ⚡ 쪽지가 오면 바로: 10초마다 자동 읽기 파일이 바뀌었는지 보고, 창으로 돌아올 때도 바로 확인
+    setInterval(() => { coolAutoTick(); }, 10 * 1000);
+    window.addEventListener('focus', () => coolAutoTick());
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) coolAutoTick(); });
+  }
 })();
 
 /* ===================== 🤖 Gemini 도움 (AI판) =====================
