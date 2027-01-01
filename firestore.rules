@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // 올댓메시지 웹판 보안 규칙
-// - 로그인한 본인만 자기 칸(users/{내 uid}/events) 아래를 읽고 쓸 수 있어요.
+// - 🔒 주인 선생님 계정(아래 고유번호) 하나만 읽고 쓸 수 있어요. 다른 구글 계정은 로그인해도 모두 막혀요.
 // - 일정 한 개에는 정해진 칸(날짜·제목·한 줄 요약 등)만 넣을 수 있고, 글자 길이도 제한해요.
 //   → 실수로 메시지 원문 같은 긴 글이나 다른 칸이 올라가는 것을 서버에서도 막아요.
 // - 그 밖의 모든 곳(예: 예전 classBoard 데이터)은 아무도 읽고 쓸 수 없어요. (2026-09-17 시험 규칙이 끝난 뒤와 같음)
@@ -9,7 +9,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     function isOwner(uid) {
-      return request.auth != null && request.auth.uid == uid;
+      return request.auth != null && request.auth.uid == 'y5TVCNoLFlaL3YhKHEU0vK7lh1j1' && request.auth.uid == uid;
     }
 
     function str(v, n) {
