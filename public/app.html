@@ -8,6 +8,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <meta name="theme-color" content="#ffffff">
+<script>
+// 📬 알림판 앱: 주소가 /board 이거나 휴대폰이면 「알림판」으로 설치되게 앱 정보를 바꿈
+(() => { const bd = /^\/board$/.test(location.pathname);
+  if (bd || matchMedia('(max-width:700px) and (pointer:coarse), (max-height:500px) and (pointer:coarse)').matches) {
+    document.querySelector('link[rel=manifest]').href = 'board.webmanifest'; document.querySelector('link[rel=apple-touch-icon]').href = 'icons/board-180.png';
+    const m = document.createElement('meta'); m.name = 'apple-mobile-web-app-title'; m.content = '알림판'; document.head.appendChild(m);
+  }
+  if (bd) document.title = '올댓메시지 알림판'; })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
@@ -1608,9 +1617,11 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
 
   /* 아래 메뉴 */
   .tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:0;padding:4px 2px calc(4px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.07);overflow:visible}
-  .tabs .tab{position:relative;flex:1 1 0;min-width:0;height:54px;padding:4px 0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:0;border:0;border-radius:10px}
-  .tabs .tab .emo{font-size:21px;line-height:1;margin:0}
-  .tabs .tab::after{font-size:12px;line-height:1.2;font-weight:600;white-space:nowrap}
+  .tabs .tab,.tabs .tab-home{position:relative;flex:1 1 0;min-width:0;height:54px;padding:4px 0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:0;border:0;border-radius:10px}
+  .tabs .tab-home{background:none;color:var(--muted);font-family:inherit}
+  .tabs .tab-home::after{content:"알림판"}
+  .tabs .tab .emo,.tabs .tab-home .emo{font-size:21px;line-height:1;margin:0}
+  .tabs .tab::after,.tabs .tab-home::after{font-size:12px;line-height:1.2;font-weight:600;white-space:nowrap}
   .tabs .tab[data-tab=upcoming]::after{content:"일정"}
   .tabs .tab[data-tab=academic]::after{content:"학사"}
   .tabs .tab[data-tab=todo]::after{content:"할 일"}
@@ -1665,6 +1676,64 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
   .cloud-btn{padding:5px 8px;font-size:12px}
   .verchip{padding-left:7px;padding-right:7px;font-size:11.5px}
 }
+.bd-inst{display:flex;gap:6px;margin:8px 0 2px}
+.bd-inst .go{flex:1;border:0;border-radius:10px;background:#1f6fc5;color:#fff;font:inherit;font-weight:700;padding:9px 12px;cursor:pointer}
+.bd-inst .x{border:0;background:none;color:var(--muted);font-size:16px;padding:0 10px;cursor:pointer}
+.phone-mode .bd-inst .go{padding:13px 12px;border-radius:12px}
+/* ===== 📱 휴대폰 첫 화면 = 알림판 모양 (body.phone-mode) ===== */
+body.phone-mode{background:var(--panel2);color:var(--text)}
+body.phone-mode #boardRoot{height:100vh;height:100dvh}
+.phone-mode .bd-top,.phone-mode .ph-nav,.phone-mode .bd-it,.phone-mode .bd-tb,.phone-mode .ph-cal{background:var(--bg)}
+.phone-mode .bd-top{padding:calc(12px + env(safe-area-inset-top)) 14px 12px}
+.phone-mode .bd-row h2{font-size:1.4em}
+.phone-mode .bd-tb{height:38px;min-width:42px;font-size:14px;border-radius:10px;color:var(--text)}
+.phone-mode .bd-tb.big{font-size:17px}
+.phone-mode .bd-next{margin-top:10px;padding:12px;border-radius:12px;flex-wrap:wrap;gap:2px 8px;color:#16324f}
+.phone-mode .bd-next .tt{white-space:normal;flex:1 1 100%;order:3;font-size:1.08em;line-height:1.35}
+.phone-mode .bd-next .in{margin-left:auto}
+.phone-mode .bd-next.none .tt{color:inherit}
+.phone-mode .bd-warn{color:#6b4b00;padding:10px 12px}.phone-mode .bd-warn button{min-height:36px;font-size:14px;color:#6b4b00}
+.phone-mode .bd-body{padding:4px 12px 18px;-webkit-overflow-scrolling:touch}
+.phone-mode .bd-sec{margin-top:16px}
+.phone-mode .bd-sh{font-size:1.08em;padding-bottom:8px}
+.phone-mode .bd-sh{white-space:nowrap}
+.phone-mode .bd-sec:not(.hot) .bd-sh .n{background:var(--hover);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.phone-mode .bd-sh .fold{font-size:14px;color:var(--muted);padding:6px 4px}
+.phone-mode .bd-sec.tmr .bd-sh{color:#7a6bd0}
+.phone-mode .bd-it{padding:12px;gap:10px;border-radius:12px;margin-bottom:8px;border-left-width:5px;align-items:center}
+.phone-mode .bd-it .when{min-width:58px;font-size:.9em;padding-top:0;text-align:center}
+.phone-mode .bd-it .when.late,.phone-mode .bd-it .when.dd,.phone-mode .bd-it .when.dd2{padding:4px 6px}
+.phone-mode .bd-it .tt{line-height:1.4;overflow-wrap:anywhere;word-break:keep-all}
+.phone-mode .bd-it .sub{white-space:normal;color:var(--muted);line-height:1.45;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.phone-mode .bd-it .sub.open{-webkit-line-clamp:unset}
+.phone-mode .bd-it input{width:28px;height:28px;margin:0}
+.phone-mode .bd-empty{font-size:1em;color:var(--muted);padding:2px 6px 4px}
+.phone-mode .bd-day{font-size:.95em;margin:12px 4px 6px}
+.phone-mode .bd-long{font-size:.9em}
+.ph-miss{width:100%;display:flex;align-items:center;gap:8px;border:1px solid #f3c2c4;background:#fdecec;color:#c22a32;border-radius:12px;padding:12px;margin-bottom:8px;font:inherit;font-weight:800;text-align:left;cursor:pointer}
+.ph-miss span{margin-left:auto;font-weight:700;font-size:.9em}
+.ph-missall{display:block;margin:0 0 10px auto;border:1px solid #f0b3b6;background:#fff;color:#c22a32;border-radius:999px;padding:8px 14px;font:inherit;font-size:.9em;font-weight:700}
+.ph-cloud{border:0;border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;background:var(--hover);color:var(--muted);white-space:nowrap}
+.ph-cloud.ok{background:#e2f4e8;color:#1f6b3a}.ph-cloud.out,.ph-cloud.err{background:#fff1e3;color:#a84a00}
+.ph-nav{flex:none;display:flex;border-top:1px solid var(--line);padding:5px 6px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.07)}
+.ph-nav button{flex:1;height:58px;border:0;background:none;border-radius:12px;font:inherit;font-size:14px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.ph-nav button i{font-style:normal;font-size:23px;line-height:1}
+.ph-nav button.on{background:var(--hover);color:var(--text)}
+.ph-cal{border:1px solid var(--line);border-radius:14px;padding:8px 6px;margin-top:10px}
+.ph-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.ph-grid b{text-align:center;font-size:13px;padding:4px 0;color:var(--muted)}
+.ph-grid b:first-child{color:#d9363e}.ph-grid b:last-child{color:#1f6fc5}
+.ph-d{border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:var(--text);height:50px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;cursor:pointer}
+.ph-d.sun{color:#e0484f}.ph-d.sat{color:#3b86d8}.ph-d.out{opacity:.35}
+.ph-d.today span{background:#e5484d;color:#fff;border-radius:999px;min-width:28px;line-height:28px}
+.ph-d.sel{background:var(--hover);box-shadow:inset 0 0 0 2px #1f7ad6}
+.ph-d em{display:flex;gap:3px;height:6px}
+.ph-d em u{width:6px;height:6px;border-radius:50%;background:var(--k,#22658d)}
+.ph-d u.c1{--k:#d2691e}.ph-d u.c2{--k:#9a68bd}.ph-d u.c3{--k:#2e9e5b}.ph-d u.c4{--k:#3b86b8}.ph-d u.ac{--k:#9a9993}
+.ph-add{width:100%;min-height:46px;border:1px dashed var(--line);background:none;border-radius:12px;font:inherit;font-weight:700;color:var(--muted);margin-top:4px}
+.phone-mode #toast{bottom:calc(84px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box}
+#tabHome{display:none}
+body.phone-full #tabHome{display:flex}
 /* 🔒 잠금 화면: 주인 선생님 계정으로 로그인하기 전에는 아무것도 보이지 않게 */
 #lockScreen{display:none}
 html.locked body{padding:0!important;overflow:hidden}
@@ -1704,6 +1773,8 @@ html.locked body>#lockScreen{display:flex!important;position:fixed;inset:0;z-ind
         <p class="muted small-text">업데이트 2027. 1. 1. · 기본판 v2.6을 합침</p>
         <h3>1월 1일 · 🔒 나만 쓰기 · 📱 휴대폰 화면 · 📥 앱으로 설치</h3>
         <ul>
+          <li>📬 휴대폰으로 열면 <b>알림판 모양</b>이 첫 화면이에요. 아래 단추로 알림판·달력·일정 추가를 쓰고, 나머지는 「☰ 전체」에 있어요.</li>
+          <li>📬 <b>「알림판 설치」</b>를 누르면 알림판만 따로 앱이 돼요. 바탕화면·홈 화면의 파란 「알림판」 아이콘을 누르면 알림판이 바로 열려요.</li>
           <li>🔒 이제 <b>주인 선생님 구글 계정</b>으로 로그인해야 웹판이 열려요. 다른 계정은 화면도 클라우드도 막혀요. (데모는 예시만 보여요)</li>
           <li>🛡 구글의 「앱 확인」에 웹판을 등록해, 막혔던 <b>로그인 Gemini 다듬기</b>가 다시 되게 했어요.</li>
           <li>📱 휴대폰에서는 탭이 <b>화면 아래 메뉴</b>로 바뀌고, 위쪽 단추가 한 줄에 다 보여요. 일정 추가·수정 창은 화면에 꽉 차게 열려요. (PC 화면은 그대로예요)</li>
@@ -1854,6 +1925,7 @@ html.locked body>#lockScreen{display:flex!important;position:fixed;inset:0;z-ind
     <button class="hbtn outline" id="btnNewEv">+ 일정 추가</button>
     <button class="hbtn" id="btnBoard" type="button" title="작은 창으로 급한 마감·오늘·다음 일정을 띄워 둬요">📬 알림판</button>
     <button class="hbtn" type="button" data-install hidden>📥 앱 설치</button>
+    <button class="hbtn" type="button" data-install="board" hidden>📬 알림판 설치</button>
     <!-- 설정: 알림 · 날씨 · 넣기 설정 · 백업을 한 창에 -->
     <details class="pop" id="popCfg">
       <summary class="hbtn" title="알림·날씨·넣기 설정·백업"><span id="bellIco">🔕</span> 설정<span id="bkDot" class="bk-dot" hidden title="백업한 지 한 달이 넘었어요 · 설정 → 💾 백업 저장">●</span></summary>
@@ -1943,6 +2015,7 @@ html.locked body>#lockScreen{display:flex!important;position:fixed;inset:0;z-ind
   <section class="panel view-panel">
     <div class="tabbar">
       <div class="tabs" role="tablist">
+        <button class="tab-home" id="tabHome" type="button" data-ph="board"><span class="emo">📬</span>알림판</button>
         <button class="tab" role="tab" data-tab="upcoming"><span class="emo">📋</span>일정표·달력<span class="cnt" id="cntUp"></span></button>
         <button class="tab" role="tab" data-tab="academic"><span class="emo">🏫</span>학사일정</button>
         <button class="tab" role="tab" data-tab="todo"><span class="emo">✅</span>할 일·마감<span class="cnt" id="cntTodo"></span></button>
@@ -1970,15 +2043,22 @@ html.locked body>#lockScreen{display:flex!important;position:fixed;inset:0;z-ind
 // ☁️ 웹판: PC 파일로 여는 기본판·AI판과 저장 공간을 나눠요 (같은 PC에서 열어도 서로 섞이지 않게)
 const WEB_BUILD = true;
 // 웹판 버전: 고쳐서 배포할 때마다 바꿈 → 오래 열어 둔 창(알림판 등)이 새 버전을 알아채고 저절로 새로고침
-const BUILD = '2027-01-01c';
+const BUILD = '2027-01-01e';
 const KEY = 'allthat-web-v1';
 const PREF = 'allthat-web-pref';
 let state = { messages: [], events: [] };
 let storageOk = true;
-const BOARD = /^#board/.test(location.hash);   // 📬 일정 알림판 모드 (작은 창)
+const PHONE_MQ = window.matchMedia('(max-width:700px) and (pointer:coarse), (max-height:500px) and (pointer:coarse)');
+const BOARD_APP = /^\/board$/.test(location.pathname);   // 📬 따로 설치한 알림판 앱 (주소 /board)
+const BOARD = /^#board/.test(location.hash) || (BOARD_APP && !PHONE_MQ.matches);   // 📬 일정 알림판 모드 (작은 창) · 휴대폰은 첫 화면이 알림판이라 아래 phoneView로
 // 🤖 AI판: 파일 이름에 「AI판」이 있으면 Gemini 도움을 켬 (원래 올댓메시지는 외부 연결 없음 그대로)
 const AI_BUILD = WEB_BUILD || (() => { try { return /AI판/.test(decodeURIComponent(location.pathname)) || /[?&]ai=1/.test(location.search); } catch (e) { return false; } })();
 let boardReady = false;
+// 📱 휴대폰: 첫 화면을 알림판 모양으로 (board: 알림판 · cal: 달력 · full: 예전 전체 화면)
+let phoneView = 'board', phoneReady = false, phMissOpen = false, phY = 0, phM = 0, phSel = '';
+const phoneHome = () => !BOARD && PHONE_MQ.matches && phoneView !== 'full';
+function phoneClass() { if (BOARD) return; const h = phoneHome(), c = document.body.classList; c.toggle('board-mode', h); c.toggle('phone-mode', h); c.toggle('phone-full', PHONE_MQ.matches && phoneView === 'full'); }
+phoneClass();
 // 🎬 데모 모드 (주소에 ?demo=1): 꾸며 낸 예시 데이터만 보여 주고, 아무것도 저장하거나 밖으로 보내지 않음
 const DEMO = (() => { try { return /[?&]demo=1(?:&|$)/.test(location.search); } catch (e) { return false; } })();
 let demoPref = { ai: { key: '', auto: false, mask: true }, kkSkipPast: false };
@@ -5575,6 +5655,7 @@ function mbarTops() {
 window.addEventListener('resize', () => requestAnimationFrame(mbarTops));
 function render() {
   if (BOARD) { if (boardReady) renderBoard(); return; }
+  if (phoneReady && phoneHome()) { phoneView === 'cal' ? renderPhoneCal() : renderBoard(); return; }
   requestAnimationFrame(mbarTops);
   const t = todayStr();
   document.getElementById('cntUp').textContent = state.events.filter(e => (e.endDate || e.date) >= t).length;
@@ -7362,7 +7443,7 @@ if (AI_BUILD && !BOARD) {
 /* ===================== 📬 일정 알림판 (#board) =====================
    바탕화면 바로가기로 작은 창(주소창 없음)으로 열림. 큰 화면과 같은 저장소를 써서, 한쪽에서 고치면 다른 쪽에 바로 반영됨 */
 // 다른 창(큰 화면 ↔ 알림판)에서 저장하면 바로 다시 읽음
-window.addEventListener('storage', e => { if (e.key === KEY && e.newValue) { load(); render(); } });
+window.addEventListener('storage', e => { if (e.key === KEY && e.newValue) { load(); render(); if (window.allthatCloud) window.allthatCloud.queue(); } });
 // 큰 화면: 알림판에서 제목을 누르면 #day=날짜 로 열림 → 그날로 이동
 if (!BOARD && /^#day=\d{4}-\d{2}-\d{2}$/.test(location.hash)) { const k = location.hash.slice(5); history.replaceState(null, '', location.pathname); setTimeout(() => { setPref({ laterOpen: true }); render(); jumpToDay(k); }, 600); }
 const BELL_DEF = { '1교시': '09:00-09:40', '2교시': '09:50-10:30', '3교시': '10:40-11:20', '4교시': '11:30-12:10', '점심시간': '12:10-13:00', '5교시': '13:00-13:40', '6교시': '13:50-14:30', '방과후': '14:40-16:30' };
@@ -7407,8 +7488,8 @@ function bdItem(e, kind, now) {
 }
 function renderBoard() {
   const root = document.getElementById('boardRoot'); if (!root) return;
-  const now = new Date(), t = todayStr(), p = getPref(), fold = p.boardFold || {};
-  document.documentElement.style.setProperty('--bfs', (p.boardFs || 14) + 'px');
+  const now = new Date(), t = todayStr(), p = getPref(), fold = p.boardFold || {}, ph = phoneHome();
+  document.documentElement.style.setProperty('--bfs', (ph ? p.boardFsM || 17 : p.boardFs || 14) + 'px');
   const vis = e => !e.done || bdDoneShow.has(e.id);
   const todo = state.events.filter(e => isTodo(e) && vis(e)), dueK = e => e.endDate || e.date;
   const miss = todo.filter(e => { const d = diffDays(dueK(e), t); return d < 0 && d >= -7; }).sort((a, b) => dueK(a).localeCompare(dueK(b)));
@@ -7443,30 +7524,41 @@ function renderBoard() {
     nextH = `<div class="bd-next${same && mins <= 30 ? ' soon' : ''}" data-bdopen="${nx.e.id}"><span class="lab">⏭ 다음</span><span class="tt">${same ? (nx.label ? esc(nx.label) + ' ' : '') + hm(nx.s) + ' ' : ''}${esc(nx.e.title)}</span><span class="in">${inTxt}</span></div>`;
   } else nextH = '<div class="bd-next none"><span class="lab">⏭ 다음</span><span class="tt">남은 일정이 없어요 🙂</span></div>';
   const warn = bdPerm === 'need' ? '<div class="bd-warn">📂 새 메시지를 읽으려면 폴더 허용이 필요해요.<button type="button" data-bdperm="1">폴더 허용</button></div>'
-    : drafts.length ? `<div class="bd-warn">📝 새 일정 후보 ${drafts.reduce((a, d) => a + d.events.length, 0)}개를 확인해야 해요.<button type="button" data-bdmain="1">큰 화면에서 확인</button></div>` : '';
+    : drafts.length ? `<div class="bd-warn">📝 새 일정 후보 ${drafts.reduce((a, d) => a + d.events.length, 0)}개를 확인해야 해요.<button type="button" data-bdmain="1">${ph ? '확인하기' : '큰 화면에서 확인'}</button></div>` : '';
   const sec = (id, cls, title, n, html) => `<div class="bd-sec ${cls}"><div class="bd-sh">${title}<span class="n">${n}</span><button type="button" class="fold" data-bdfold="${id}">${fold[id] ? '펼치기 ▾' : '접기 ▴'}</button></div>${fold[id] ? '' : html}</div>`;
   let todayH = '', lined = false;
   today.forEach(e => { const tm = e.ac ? { s: null } : bdTimes(e, t); if (!lined && tm.s && tm.s > now) { todayH += `<div class="bd-nowline">지금 ${hm(now)}</div>`; lined = true; } todayH += bdItem(e, 'today', now); });
   if (today.some(e => !e.ac && bdTimes(e, t).s) && !lined) todayH += `<div class="bd-nowline">지금 ${hm(now)} · 오늘 일정 끝</div>`;
   if (longNow.length) todayH += `<div class="bd-long">⏳ 진행 중인 기간: ${longNow.map(e => `${esc(e.title)} ~${fmtDate(e.endDate)}`).join(', ')}</div>`;
-  const missH = miss.length ? `<div class="bd-miss"><div class="mh">⚠️ 놓친 마감 ${miss.length}개<button type="button" data-bdallmiss="1">모두 완료</button></div>${miss.map(e => bdItem(e, 'hot', now)).join('')}</div>` : '';
+  const missH = !miss.length ? '' : ph ? `<button type="button" class="ph-miss" data-ph="miss" aria-expanded="${phMissOpen}">⚠️ 놓친 마감 ${miss.length}개<span>${phMissOpen ? '접기 ▴' : '보기 ▾'}</span></button>${phMissOpen ? miss.map(e => bdItem(e, 'hot', now)).join('') + '<button type="button" class="ph-missall" data-bdallmiss="1">놓친 마감 모두 완료</button>' : ''}` : `<div class="bd-miss"><div class="mh">⚠️ 놓친 마감 ${miss.length}개<button type="button" data-bdallmiss="1">모두 완료</button></div>${miss.map(e => bdItem(e, 'hot', now)).join('')}</div>`;
   const hotN = miss.length + hot.length;
   const hotS = sec('hot', 'hot', '🔥 급한 것', hotN, hotN ? missH + hot.map(e => bdItem(e, 'hot', now)).join('') : '<div class="bd-empty">급한 마감이 없어요 👍</div>');
   const todayS = sec('today', '', '☀️ 오늘', today.length, today.length || longNow.length ? todayH : '<div class="bd-empty">오늘은 일정이 없어요.</div>');
-  const tmrS = sec('tmr', 'tmr', `🌙 ${ndLabel} 미리보기`, tmr.length, tmr.length ? tmr.map(e => bdItem(e, 'week', now)).join('') : '<div class="bd-empty">일정이 없어요. 편히 쉬세요 🙂</div>');
+  const tmrS = sec('tmr', 'tmr', `🌙 ${ndLabel}${ph ? '' : ' 미리보기'}`, tmr.length, tmr.length ? tmr.map(e => bdItem(e, 'week', now)).join('') : '<div class="bd-empty">일정이 없어요. 편히 쉬세요 🙂</div>');
   let weekH = '', lastK = '';
   week.forEach(e => { const k = isTodo(e) ? dueK(e) : e.date; if (k !== lastK) { const dd = diffDays(k, t); weekH += `<div class="bd-day">${fmtDate(k)} <em>${dd === 1 ? '내일' : 'D-' + dd}</em></div>`; lastK = k; } weekH += bdItem(e, 'week', now); });
   const weekS = sec('week', '', late ? '📅 이번 주 · 다음 주' : '📅 이번 주', week.length, week.length ? weekH : '<div class="bd-empty">남은 일정이 없어요.</div>');
   const last = Math.max(p.coolLastCheck || 0, p.kkLastCheck || 0);
   const bodyEl = root.querySelector('.bd-body'), y = bodyEl ? bodyEl.scrollTop : 0;
+  if (ph) {
+    root.innerHTML = `<div class="bd-top"><div class="bd-row"><h2>${fmtDate(t, true).replace(/^\d{4}년 /, '')}</h2><span class="sp"></span>${phCloudHTML()}
+      <button type="button" class="bd-tb" data-bdfs="-1" aria-label="글자 작게">가-</button><button type="button" class="bd-tb big" data-bdfs="1" aria-label="글자 크게">가+</button></div>${nextH}${warn}</div>
+      <div class="bd-body">${bdInstHTML()}${after ? hotS + tmrS + todayS + weekS : hotS + todayS + weekS}</div>${phNav('board')}`;
+    root.querySelector('.bd-body').scrollTop = y; return;
+  }
   root.innerHTML = `<div class="bd-top"><div class="bd-row"><h2>${fmtDate(t, true).replace(/^\d{4}년 /, '')}</h2><span class="bd-clock">${hm(now)}</span><span class="sp"></span>
       <button type="button" class="bd-tb" data-bdfs="-1" title="글자 작게">가-</button><button type="button" class="bd-tb big" data-bdfs="1" title="글자 크게">가+</button><button type="button" class="bd-tb" data-bdbell="1" title="우리 학교 시정표">⚙</button></div>${nextH}${warn}</div>
-    <div class="bd-body">${after ? hotS + tmrS + todayS + weekS : hotS + todayS + weekS}</div>
+    <div class="bd-body">${bdInstHTML()}${after ? hotS + tmrS + todayS + weekS : hotS + todayS + weekS}</div>
     <div class="bd-foot"><button type="button" data-bdcheck="1">⟳ 새 메시지 확인</button><span class="sp"></span><span class="upd">${hm(now)} 기준<br>${last ? '마지막 확인 ' + (ymd(new Date(last)) === t ? hm(new Date(last)) : fmtDate(ymd(new Date(last)))) : '아직 확인 안 함'}</span><button type="button" data-bdmain="1">열기 ↗</button></div>`;
   const b2 = root.querySelector('.bd-body'); if (b2) b2.scrollTop = y;
   // 창 제목 · 작업 표시줄 아이콘 (숫자 없이)
   document.title = '올댓메시지 알림판';
   bdFavicon(0);
+}
+// 📥 아직 설치하지 않았으면 알림판 맨 위에 설치 단추 (✕로 닫으면 다시 안 나옴)
+function bdInstHTML() {
+  const I = window.allthatInstall; if (!I || !I.show()) return '';
+  return `<div class="bd-inst"><button type="button" class="go" data-install="board">${I.phone ? '📱 이 휴대폰에 알림판 설치' : '🖥 바탕화면에 알림판 설치'}</button><button type="button" class="x" data-instx="1" aria-label="닫기">✕</button></div>`;
 }
 let bdIcoN = -1;
 function bdFavicon(n) {
@@ -7527,7 +7619,7 @@ if (!BOARD) {
   const bb = document.getElementById('btnBoard'); if (bb) bb.addEventListener('click', openBoard);
 }
 function bdOpenMain(day) {
-  const url = location.href.split('#')[0] + (day ? '#day=' + day : '');
+  const url = (BOARD_APP ? '/app.html' + location.search.replace(/[?&]install=1/, '') : location.href.split('#')[0]) + (day ? '#day=' + day : '');
   const w = window.open(url, 'allthat-main'); if (w) try { w.focus(); } catch (e) {}
 }
 function bdBell() {
@@ -7557,9 +7649,15 @@ if (BOARD) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { bdPermCheck(); render(); } });
   // 알림 권한이 아직이면 처음 누를 때 물어봄
   document.addEventListener('click', () => { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {}); }, { once: true });
+}
+{
   document.getElementById('boardRoot').addEventListener('click', async ev => {
     const b = ev.target.closest('[data-bddone],[data-bdallmiss],[data-bdsub],[data-bdopen],[data-bdfold],[data-bdfs],[data-bdbell],[data-bdbellok],[data-bdcheck],[data-bdperm],[data-bdmain]'); if (!b) { const bell = document.querySelector('.bd-bell'); if (bell && !ev.target.closest('.bd-bell')) bell.remove(); return; }
-    const d = b.dataset;
+    const d = b.dataset, ph = phoneHome();
+    if (ph && d.bdopen) { const e = state.events.find(x => String(x.id) === d.bdopen); if (e) { openEvent(e.id); setTimeout(() => { const a = document.activeElement; if (a && a.closest('dialog')) a.blur(); }, 30); } else { phSel = d.bdopen; phY = +phSel.slice(0, 4); phM = +phSel.slice(5, 7); if (phoneView === 'cal') render(); else phoneGo('cal'); } return; }
+    if (ph && d.bdmain) { phoneGo('full'); return; }
+    if (ph && d.bdfs) { setPref({ boardFsM: Math.max(14, Math.min(22, (getPref().boardFsM || 17) + +d.bdfs)) }); render(); return; }
+    if (ph && d.bdallmiss && !confirm('놓친 마감을 모두 완료로 바꿀까요?')) return;
     if (d.bddone) { const e = state.events.find(x => x.id === d.bddone); if (e) bdSetDone([e.id], !e.done); }
     else if (d.bdallmiss) { const t = todayStr(); bdSetDone(state.events.filter(e => isTodo(e) && !e.done && diffDays(e.endDate || e.date, t) < 0 && diffDays(e.endDate || e.date, t) >= -7).map(e => e.id), true); }
     else if (d.bdsub) { bdOpenSub.has(d.bdsub) ? bdOpenSub.delete(d.bdsub) : bdOpenSub.add(d.bdsub); render(); }
@@ -7574,6 +7672,64 @@ if (BOARD) {
     else if (d.bdcheck) { toast('새 메시지를 확인하고 있어요…'); await bdCheckNow(true); }
     else if (d.bdperm) await bdCheckNow(true);
     else if (d.bdmain) bdOpenMain('');
+  });
+}
+
+/* ===================== 📱 휴대폰 첫 화면 (알림판 · 달력) =====================
+   같은 저장소·로그인을 그대로 쓰고 모양만 바꿈. 「☰ 전체」를 누르면 예전 전체 화면 */
+function phCloudHTML() {
+  if (DEMO) return '';
+  const st = document.getElementById('cloudBtn').dataset.st || 'sync';
+  return `<button type="button" class="ph-cloud ${st}" id="phCloud" data-ph="cloud">${{ ok: '☁️ 맞춤', sync: '☁️ …', out: '🔑 로그인', err: '⚠ 연결', off: '☁️ 꺼짐' }[st] || '☁️'}</button>`;
+}
+const phNav = on => `<nav class="ph-nav" aria-label="메뉴">${[['board', '📬', '알림판'], ['cal', '📅', '달력'], ['add', '➕', '일정 추가'], ['full', '☰', '전체']].map(([k, i, l]) => `<button type="button" data-ph="${k}"${k === on ? ' class="on" aria-current="page"' : ''}><i aria-hidden="true">${i}</i>${l}</button>`).join('')}</nav>`;
+function renderPhoneCal() {
+  const root = document.getElementById('boardRoot'), now = new Date(), t = todayStr(), p2 = n => String(n).padStart(2, '0');
+  document.documentElement.style.setProperty('--bfs', (getPref().boardFsM || 17) + 'px');
+  if (!phSel) phSel = t; if (!phY) { phY = +phSel.slice(0, 4); phM = +phSel.slice(5, 7); }
+  const all = state.events.concat(acadList().map(a => ({ ...a, ac: true, id: 'ac' + a.id })));
+  // 마감은 마감 날에, 여러 날 일정은 걸친 날마다
+  const on = k => all.filter(e => !e.ac && isTodo(e) ? (e.endDate || e.date) === k : e.date <= k && (e.endDate || e.date) >= k);
+  const first = new Date(phY, phM - 1, 1), start = addDays(first, -first.getDay()), rows = Math.ceil((first.getDay() + new Date(phY, phM, 0).getDate()) / 7);
+  let g = ['일', '월', '화', '수', '목', '금', '토'].map(x => `<b>${x}</b>`).join('');
+  for (let i = 0; i < rows * 7; i++) {
+    const d = addDays(start, i), k = ymd(d), l = on(k).filter(e => !e.done);
+    const kinds = [...new Set(l.map(e => e.ac ? 'ac' : CAT_CLS[e.category] || 'c4'))].slice(0, 4);
+    g += `<button type="button" class="ph-d${d.getDay() === 0 ? ' sun' : d.getDay() === 6 ? ' sat' : ''}${d.getMonth() !== phM - 1 ? ' out' : ''}${k === t ? ' today' : ''}${k === phSel ? ' sel' : ''}" data-phday="${k}" aria-label="${fmtDate(k)} 일정 ${l.length}개"${k === phSel ? ' aria-pressed="true"' : ''}><span>${d.getDate()}</span><em>${kinds.map(c => `<u class="${c}"></u>`).join('')}</em></button>`;
+  }
+  const key = e => { if (e.ac) return '00'; const tm = bdTimes(e, phSel); return tm.s ? hm(tm.s) : '99'; };
+  const list = on(phSel).filter(e => !e.done || bdDoneShow.has(e.id)).sort((a, b) => key(a).localeCompare(key(b)));
+  const body = root.querySelector('.bd-body'), y = body && root.dataset.v === 'cal' ? body.scrollTop : 0; root.dataset.v = 'cal';
+  root.innerHTML = `<div class="bd-top"><div class="bd-row"><button type="button" class="bd-tb" data-phmon="-1" aria-label="지난달">‹</button><h2>${phY}년 ${phM}월</h2><button type="button" class="bd-tb" data-phmon="1" aria-label="다음 달">›</button><span class="sp"></span><button type="button" class="bd-tb" data-phday="${t}">오늘</button></div></div>
+    <div class="bd-body"><div class="ph-cal"><div class="ph-grid">${g}</div></div>
+      <div class="bd-sec"><div class="bd-sh">${fmtDate(phSel)}${phSel === t ? ' · 오늘' : ''}<span class="n">${list.length}</span></div>${list.map(e => bdItem(e, phSel === t ? 'today' : 'week', now)).join('') || '<div class="bd-empty">일정이 없어요.</div>'}
+      <button type="button" class="ph-add" data-ph="addday">➕ 이 날에 일정 추가</button></div></div>${phNav('cal')}`;
+  root.querySelector('.bd-body').scrollTop = y;
+}
+// 화면 바꾸기: 휴대폰의 「뒤로」를 누르면 앱이 꺼지지 않고 알림판으로 돌아옴
+function phoneShow(v) { phoneView = v; if (v === 'board') document.getElementById('boardRoot').dataset.v = ''; phoneClass(); window.scrollTo(0, 0); render(); const b = document.querySelector('#boardRoot .bd-body'); if (b) b.scrollTop = 0; }
+function phoneGo(v) {
+  if (v === phoneView) { const b = document.querySelector('#boardRoot .bd-body'); if (b) b.scrollTop = 0; return; }
+  const inSub = history.state && history.state.ph;
+  if (v === 'board' && inSub) { history.back(); return; }
+  if (v !== 'board') inSub ? history.replaceState({ ph: v }, '') : history.pushState({ ph: v }, '');
+  phoneShow(v);
+}
+if (!BOARD) {
+  if (history.state && history.state.ph) history.replaceState(null, '');
+  phoneReady = true; phoneClass(); if (phoneHome()) render();
+  window.addEventListener('popstate', ev => { if (PHONE_MQ.matches) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); phoneShow((ev.state && ev.state.ph) || 'board'); } });
+  PHONE_MQ.addEventListener('change', () => { phoneClass(); render(); });
+  setInterval(() => { if (phoneHome() && !document.hidden) render(); }, 30000);   // 「다음 일정」「지금」 시각
+  document.addEventListener('visibilitychange', () => { if (phoneHome() && !document.hidden) render(); });
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-ph],[data-phday],[data-phmon]'); if (!b) return; const d = b.dataset;
+    if (d.phday) { phSel = d.phday; phY = +phSel.slice(0, 4); phM = +phSel.slice(5, 7); render(); }
+    else if (d.phmon) { const m = new Date(phY, phM - 1 + +d.phmon, 1); phY = m.getFullYear(); phM = m.getMonth() + 1; render(); }
+    else if (d.ph === 'miss') { phMissOpen = !phMissOpen; render(); }
+    else if (d.ph === 'cloud') { const st = document.getElementById('cloudBtn').dataset.st; if (st === 'out' || st === 'err') document.getElementById('cloudBtn').click(); else toast(st === 'ok' ? '클라우드와 맞춰져 있어요. (로그아웃은 「☰ 전체」 위쪽에서)' : '클라우드와 맞추는 중이에요.'); }
+    else if (d.ph === 'add' || d.ph === 'addday') { openEvent(null, { date: phoneView === 'cal' && phSel ? phSel : todayStr() }); }
+    else phoneGo(d.ph);
   });
 }
 
@@ -7689,12 +7845,11 @@ function setLock(on) {
   if (was && !on) render();
 }
 function lockMsg(m) { document.getElementById('lockMsg').textContent = m; }
-if (BOARD) { document.getElementById('lockText').textContent = '먼저 웹판 창에서 로그인해 주세요.'; document.getElementById('lockBtn').hidden = true; document.getElementById('lockBtn').style.display = 'none'; }
-document.getElementById('lockBtn').addEventListener('click', () => { if (window.allthatCloud) window.allthatCloud.signIn(); else lockMsg('로그인 준비 중이에요. 잠시 뒤 다시 눌러 주세요.'); });
+document.getElementById('lockBtn').addEventListener('click', () => { if (window.allthatCloud) window.allthatCloud.signIn(); else lockMsg(BOARD ? '웹판 창이 열려 있어요. 그 창에서 로그인해 주세요.' : '로그인 준비 중이에요. 잠시 뒤 다시 눌러 주세요.'); });
 // 다른 창(알림판 등)에서도 함께 잠그고 풀기
 window.addEventListener('storage', e => { if (!DEMO && (e.key === LOCKK || e.key === null)) { let ok = false; try { ok = localStorage.getItem(LOCKK) === '1'; } catch (x) {} document.documentElement.classList.toggle('locked', !ok); if (ok) render(); } });
 window.allthatBridge = {
-  demo: DEMO || BOARD,
+  demo: DEMO, board: BOARD,
   lock: setLock, lockMsg,
   mask: s => aiMask(s),
   toast: m => toast(m),
@@ -7740,6 +7895,7 @@ window.allthatBridge = {
   cloudUi(st, info) {
     const b = document.getElementById('cloudBtn'); if (!b) return;
     b.hidden = false; b.className = 'cloud-btn ' + st; b.dataset.st = st;
+    const pc = document.getElementById('phCloud'); if (pc) pc.outerHTML = phCloudHTML();   // 📱 휴대폰 알림판의 표시도 함께
     const name = info && info.displayName ? info.displayName.slice(0, 8) : '';
     b.textContent = { off: '☁️ 클라우드 준비 중', out: '🔑 Google 로그인', sync: '☁️ 맞추는 중…', ok: `☁️ 동기화됨${name ? ' · ' + name : ''}`, err: '⚠ 클라우드 오류' }[st] || '';
     b.title = { off: '아직 Firebase 설정이 없어요. 일정은 이 브라우저에만 저장돼요.', out: '로그인하면 일정·요약을 휴대폰·학교 PC에서도 볼 수 있고, Gemini 키 없이 다듬기를 써요. (원문은 올리지 않아요)', sync: '클라우드와 일정을 맞추는 중이에요.', ok: '일정·요약이 클라우드와 맞춰져 있어요. 누르면 로그아웃해요.', err: (typeof info === 'string' ? info : '클라우드 연결에 문제가 있어요') + ' · 누르면 로그아웃해요.' }[st] || '';
@@ -7757,8 +7913,8 @@ document.getElementById('cloudBtn').addEventListener('click', async () => {
   await C.signOut(clear); toast(clear ? '로그아웃하고 이 브라우저의 내용을 지웠어요.' : '로그아웃했어요.');
 });
 </script>
-<script src="install.js?v=2027-01-01c"></script>
-<script src="firebase-config.js?v=2027-01-01c"></script>
-<script type="module" src="cloud.js?v=2027-01-01c"></script>
+<script src="install.js?v=2027-01-01e"></script>
+<script src="firebase-config.js?v=2027-01-01e"></script>
+<script type="module" src="cloud.js?v=2027-01-01e"></script>
 </body>
 </html>

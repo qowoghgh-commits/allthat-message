@@ -8,6 +8,7 @@ const B = window.allthatBridge;
 const CFG = window.ALLTHAT_FIREBASE;
 const ONLY = window.ALLTHAT_OWNER_UID || '';   // 🔒 이 계정만 쓸 수 있음 (서버 규칙도 같음)
 const OWNER = 'allthat-web-owner';            // 이 브라우저의 일정이 어느 계정 것인지
+const LEAD = 'allthat-cloud-leader';
 const MAPK = uid => 'allthat-web-sync:' + uid; // 마지막으로 맞춘 내용 (일정 id → 지문)
 
 /* ---------- 올릴 모양 만들기 (여기에 없는 칸은 절대 올라가지 않음) ---------- */
@@ -47,7 +48,15 @@ function resetLocalAll() {
 
 if (!B || B.demo) { /* 🎬 데모: 클라우드를 쓰지 않음 */ }
 else if (!CFG || !CFG.apiKey || !CFG.projectId) { B.lock(false); B.cloudUi('off'); }
-else start().catch(e => { console.error(e); B.cloudUi('err', '클라우드 도구를 불러오지 못했어요'); B.lockMsg('로그인 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'); });
+else if (B.board) {
+  // 📬 알림판: 웹판 창이 열려 있으면 웹판이 클라우드를 맞추고, 알림판만 켜져 있을 때만 여기서 맞춤 (두 창이 함께 올리다 엉키지 않게)
+  if (navigator.locks) navigator.locks.request(LEAD, () => { run(); return new Promise(() => {}); }).catch(() => location.reload());   // 웹판이 열리면 넘겨주고 다시 기다림
+}
+else {
+  if (navigator.locks) navigator.locks.request(LEAD, { steal: true }, () => new Promise(() => {})).catch(() => {});
+  run();
+}
+function run() { start().catch(e => { console.error(e); B.cloudUi('err', '클라우드 도구를 불러오지 못했어요'); B.lockMsg('로그인 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'); }); }
 
 async function start() {
   const [{ initializeApp }, A, F] = await Promise.all([

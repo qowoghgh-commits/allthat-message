@@ -1,0 +1,32 @@
+{
+  "id": "/board",
+  "name": "올댓메시지 알림판",
+  "short_name": "알림판",
+  "description": "급한 마감·오늘·이번 주 일정을 바로 보여 주는 알림판",
+  "lang": "ko",
+  "start_url": "/board",
+  "scope": "/board",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/icons/board-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/board-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/board-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
