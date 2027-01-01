@@ -6,6 +6,7 @@
 const SDK = 'https://www.gstatic.com/firebasejs/12.8.0/';
 const B = window.allthatBridge;
 const CFG = window.ALLTHAT_FIREBASE;
+const ONLY = window.ALLTHAT_OWNER_UID || '';   // 🔒 이 계정만 쓸 수 있음 (서버 규칙도 같음)
 const OWNER = 'allthat-web-owner';            // 이 브라우저의 일정이 어느 계정 것인지
 const MAPK = uid => 'allthat-web-sync:' + uid; // 마지막으로 맞춘 내용 (일정 id → 지문)
 
@@ -45,8 +46,8 @@ function resetLocalAll() {
 }
 
 if (!B || B.demo) { /* 🎬 데모: 클라우드를 쓰지 않음 */ }
-else if (!CFG || !CFG.apiKey || !CFG.projectId) B.cloudUi('off');
-else start().catch(e => { console.error(e); B.cloudUi('err', '클라우드 도구를 불러오지 못했어요'); });
+else if (!CFG || !CFG.apiKey || !CFG.projectId) { B.lock(false); B.cloudUi('off'); }
+else start().catch(e => { console.error(e); B.cloudUi('err', '클라우드 도구를 불러오지 못했어요'); B.lockMsg('로그인 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.'); });
 
 async function start() {
   const [{ initializeApp }, A, F] = await Promise.all([
@@ -145,7 +146,9 @@ async function start() {
     if (unsubGone) { unsubGone(); unsubGone = null; }
     if (unsubLesson) { unsubLesson(); unsubLesson = null; }
     user = null; ready = false;
-    if (!u) { B.cloudUi('out'); return; }
+    if (!u) { B.lock(true); B.cloudUi('out'); return; }
+    // 🔒 주인 계정이 아니면 아무것도 읽거나 올리지 않고 바로 로그아웃
+    if (ONLY && u.uid !== ONLY) { B.lock(true); await A.signOut(auth); B.lockMsg('이 웹판은 주인 선생님 계정으로만 쓸 수 있어요. 다른 계정으로 로그인해서 로그아웃했어요.'); return; }
     let owner = ''; try { owner = localStorage.getItem(OWNER) || ''; } catch (e) {}
     if (owner && owner !== u.uid && B.hasLocal()) {
       // 이 브라우저에는 다른 계정의 일정이 있음 → 섞이지 않게 묻기
@@ -155,17 +158,19 @@ async function start() {
     try { localStorage.setItem(OWNER, u.uid); } catch (e) {}
     // 🛡 이 브라우저 목록이 비어 있는데 예전 맞춘 기록만 남아 있으면(저장 공간이 지워진 경우 등) 기록을 버림 → 클라우드 일정을 지우지 않고 다시 받아 옴
     if (!B.hasLocal()) { try { localStorage.removeItem(MAPK(u.uid)); } catch (e) {} }
-    user = u; B.cloudUi('sync'); listen();
+    B.lock(false); user = u; B.cloudUi('sync'); listen();
   });
 
   window.allthatCloud = {
     queue() { clearTimeout(timer); timer = setTimeout(push, 1500); },
     async signIn() {
-      try { await A.signInWithPopup(auth, new A.GoogleAuthProvider()); }
+      B.lockMsg('');
+      try { const gp = new A.GoogleAuthProvider(); gp.setCustomParameters({ prompt: 'select_account' }); await A.signInWithPopup(auth, gp); }
       catch (e) {
         const c = e.code || '';
         B.cloudUi('out');
-        if (/popup-blocked/.test(c)) B.toast('로그인 창이 막혔어요. 주소창 오른쪽의 팝업 차단 표시에서 「허용」을 누른 뒤 다시 눌러 주세요.');
+        if (/admin-restricted|user-disabled/.test(c)) B.lockMsg('이 웹판은 주인 선생님 계정으로만 쓸 수 있어요.');
+        else if (/popup-blocked/.test(c)) B.toast('로그인 창이 막혔어요. 주소창 오른쪽의 팝업 차단 표시에서 「허용」을 누른 뒤 다시 눌러 주세요.');
         else if (/unauthorized-domain/.test(c)) B.toast('이 주소는 아직 로그인이 허용되지 않았어요. (Firebase → Authentication → 설정 → 승인된 도메인)');
         else if (!/popup-closed|cancelled-popup/.test(c)) { console.error(e); B.toast('로그인하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'); }
       }

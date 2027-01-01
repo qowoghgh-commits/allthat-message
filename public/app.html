@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>올댓메시지 웹판</title>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1216,7 +1216,7 @@ header h1::before{content:"📬";font-size:28px;margin-right:8px;vertical-align:
 .gm-src summary{cursor:pointer;font-size:12.5px;color:var(--faint);margin-top:6px}
 /* 📬 일정 알림판 (#board) */
 body.board-mode{background:#f7f7f5;padding:0;margin:0;font-size:var(--bfs,14px);overflow:hidden}
-body.board-mode > *:not(#boardRoot):not(#toast):not(#nBanner):not(script):not(dialog){display:none!important}
+body.board-mode > *:not(#boardRoot):not(#lockScreen):not(#toast):not(#nBanner):not(script):not(dialog){display:none!important}
 #boardRoot{display:none}
 body.board-mode #boardRoot{display:flex;flex-direction:column;height:100vh}
 .bd-top{background:#fff;padding:10px 12px;border-bottom:1px solid var(--line);flex:none}
@@ -1582,9 +1582,116 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
   .ib-cols{grid-template-columns:1fr}
   .ib-col:not(.on){display:none}
 }
+/* ===== 📱 휴대폰 화면 (너비 700px 이하) =====
+   탭은 화면 아래 메뉴로, 위쪽 단추는 한 줄에 다 보이게, 창은 아래에서 올라오는 넓은 창으로 */
+@media (max-width:700px){
+  html{-webkit-text-size-adjust:100%}
+  body:not(.board-mode){padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  header{padding:0 12px;gap:0 8px}
+  .brand{flex:1 1 100%;min-width:0;padding:8px 0 2px;gap:8px}
+  .brand .titles{flex:none}
+  .brand .titles h1{white-space:nowrap;font-size:22px}
+  .brand .titles>span,.brand .titles h1>span{display:none}   /* 「웹판」 표시는 버전 칩에 있음 */
+  .brand .verpop{margin-left:auto}
+  .cloud-btn{margin-left:0;padding:5px 11px;font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .hacts{flex:1 1 100%;width:100%;min-width:0;gap:6px;padding:4px 0 8px;flex-wrap:wrap}
+  .hacts>details{flex:1 1 auto}
+  .hacts>details>summary.hbtn{width:100%;box-sizing:border-box}
+  .hacts .hbtn,.hacts>details>summary.hbtn,.hacts #btnNewEv{height:40px;padding:0 8px;font-size:14.5px;justify-content:center;flex:1 1 auto;white-space:nowrap;margin:0}
+  .hacts #btnBoard{display:none}   /* 작은 창 알림판은 PC에서만 */
+  .hacts #popCfg{flex:0 0 44px}
+  .hacts #popCfg>summary.hbtn{font-size:0;gap:0;padding:0;border:1px solid var(--line)}
+  .hacts #popCfg>summary.hbtn::before{content:"⚙️";font-size:18px}
+  .hacts #popCfg>summary #bellIco{display:none}
+  .hacts #popCfg>summary .bk-dot{font-size:12px}
+  header .pop-body,.hacts .pop-body{left:8px;right:8px;top:104px;max-height:calc(100vh - 184px);max-height:calc(100dvh - 184px)}
+
+  /* 아래 메뉴 */
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:0;padding:4px 2px calc(4px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.07);overflow:visible}
+  .tabs .tab{position:relative;flex:1 1 0;min-width:0;height:54px;padding:4px 0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:0;border:0;border-radius:10px}
+  .tabs .tab .emo{font-size:21px;line-height:1;margin:0}
+  .tabs .tab::after{font-size:12px;line-height:1.2;font-weight:600;white-space:nowrap}
+  .tabs .tab[data-tab=upcoming]::after{content:"일정"}
+  .tabs .tab[data-tab=academic]::after{content:"학사"}
+  .tabs .tab[data-tab=todo]::after{content:"할 일"}
+  .tabs .tab[data-tab=messages]::after{content:"메시지"}
+  .tabs .tab[data-tab=links]::after{content:"링크"}
+  .tabs .tab[data-tab=gemini]::after{content:"Gemini"}
+  .tabs .tab[aria-selected=true]{background:var(--hover);color:var(--text)}
+  .tabs .tab .cnt,.tabs .tab[aria-selected=true] .cnt{position:absolute;top:2px;left:calc(50% + 6px);margin:0;padding:0 5px;min-width:17px;text-align:center;font-size:11px;line-height:17px;font-weight:700}
+  .tabs .tab .cnt:empty{display:none}
+  .tabbar{border-bottom:0;padding-top:6px}
+  .tabbar .sp{display:none}
+  .stats{width:100%;flex-wrap:nowrap;padding:0}
+  .stats .stat{flex:1 1 0;min-width:0;justify-content:center;min-height:38px}
+
+  /* 일정표 도구 줄: 검색은 한 줄 통째로 */
+  .wrap{padding:0 12px 24px}
+  .lh1 .viewseg{flex:1 1 100%;display:flex}
+  .lh1 .viewseg .vbtn{flex:1;height:40px;justify-content:center}
+  .lh1 .fsearch{flex:1 1 100%;min-height:42px}
+  .lh1 .fbtn,.lh1 .lmode{min-height:38px}
+  .lh1 .lmode button{min-height:36px;padding-left:12px;padding-right:12px}
+  .lh1 .lmode button[data-lmode=table]{display:none}   /* 표·인쇄는 넓은 화면에서 */
+
+  /* 누르기 쉽게 */
+  input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}   /* 아이폰이 칸을 누를 때 화면을 확대하지 않게 */
+  .evrow input[type=checkbox],.card input[type=checkbox]{min-width:22px;min-height:22px}
+  .btn.small{min-height:36px}
+
+  /* 창: 화면 아래에서 올라오는 넓은 창 */
+  dialog:not(#instDlg){width:100vw;max-width:100vw;margin:auto 0 0;left:0;right:auto;bottom:0;box-sizing:border-box;border-radius:16px 16px 0 0;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px)}
+  .dform{padding:18px 16px calc(12px + env(safe-area-inset-bottom))}
+  .dform .row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .dform input,.dform select,.dform textarea{min-width:0;box-sizing:border-box;max-width:100%}
+  .dform .dlg-actions .btn{min-height:44px}
+
+  #toast{bottom:calc(78px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box}
+  #todayFab{right:14px;bottom:calc(78px + env(safe-area-inset-bottom))}
+  body:not(.board-mode) #nBanner{right:16px;bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+/* 휴대폰 세로: 단추 이름을 짧게 해서 한 줄에 */
+@media (max-width:430px){
+  .hacts #popAdd>summary.hbtn,.hacts #btnNewEv{font-size:0;gap:0}
+  .hacts #popAdd>summary.hbtn::after{content:"+ 메시지";font-size:14.5px}
+  .hacts #btnNewEv::after{content:"+ 일정";font-size:14.5px}
+}
+/* 작은 휴대폰 (너비 380px 이하) */
+@media (max-width:380px){
+  .hacts{gap:5px}
+  .hacts .hbtn{padding:0 5px}
+  .hacts #popCfg{flex-basis:38px}
+  .brand .titles h1{font-size:20px}
+  .cloud-btn{padding:5px 8px;font-size:12px}
+  .verchip{padding-left:7px;padding-right:7px;font-size:11.5px}
+}
+/* 🔒 잠금 화면: 주인 선생님 계정으로 로그인하기 전에는 아무것도 보이지 않게 */
+#lockScreen{display:none}
+html.locked body{padding:0!important;overflow:hidden}
+html.locked body>*:not(#lockScreen):not(#toast),html.locked body>#boardRoot{display:none!important}
+html.locked body>#lockScreen{display:flex!important;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;padding:20px;background:var(--panel2,#f7f7f5)}
+.lock-box{width:min(380px,100%);box-sizing:border-box;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:30px 24px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.lock-ico{font-size:44px;line-height:1.2}
+.lock-box h2{margin:8px 0 6px;font-size:22px}
+.lock-box p{margin:0 0 16px;font-size:15px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.lock-box .btn{width:100%;height:48px;font-size:16px}
+#lockMsg{margin:14px 0 0;color:#c2410c;font-weight:600}
+#lockMsg:empty{display:none}
 </style>
+<script>
+// 🔒 화면을 그리기 전에 먼저 잠금: 데모가 아니고, 이 브라우저에서 주인 계정으로 로그인해 있지 않으면
+(() => { let ok = false; try { ok = localStorage.getItem('allthat-web-unlocked') === '1'; } catch (e) {}
+  if (!/[?&]demo=1(?:&|$)/.test(location.search) && !ok) document.documentElement.classList.add('locked'); })();
+</script>
 </head>
 <body>
+<div id="lockScreen" role="dialog" aria-labelledby="lockTitle"><div class="lock-box">
+  <div class="lock-ico" aria-hidden="true">🔒</div>
+  <h2 id="lockTitle">올댓메시지</h2>
+  <p id="lockText">주인 선생님만 쓰는 웹판이에요.<br>선생님 구글 계정으로 로그인해 주세요.</p>
+  <button class="btn primary" type="button" id="lockBtn">🔑 Google 로그인</button>
+  <p id="lockMsg" role="status"></p>
+</div></div>
 <header>
   <div class="brand">
     <div class="logo" aria-hidden="true"></div>
@@ -1595,8 +1702,10 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
       <div class="pop-body ver-body">
         <h2>올댓메시지 웹판 v0.2</h2>
         <p class="muted small-text">업데이트 2027. 1. 1. · 기본판 v2.6을 합침</p>
-        <h3>1월 1일 · 📥 앱으로 설치</h3>
+        <h3>1월 1일 · 🔒 나만 쓰기 · 📱 휴대폰 화면 · 📥 앱으로 설치</h3>
         <ul>
+          <li>🔒 이제 <b>주인 선생님 구글 계정</b>으로 로그인해야 웹판이 열려요. 다른 계정은 화면도 클라우드도 막혀요. (데모는 예시만 보여요)</li>
+          <li>📱 휴대폰에서는 탭이 <b>화면 아래 메뉴</b>로 바뀌고, 위쪽 단추가 한 줄에 다 보여요. 일정 추가·수정 창은 화면에 꽉 차게 열려요. (PC 화면은 그대로예요)</li>
           <li>🖥 PC에서 위쪽 <b>「바탕화면에 설치」</b>를 누르면 바탕화면에 📬 바로가기가 생기고, 주소창 없는 창으로 열려요. (크롬·엣지)</li>
           <li>📱 휴대폰에서는 <b>「앱 설치」</b>를 누르면 홈 화면에 아이콘이 생겨요. 아이폰은 넣는 방법을 알려 줘요.</li>
         </ul>
@@ -1860,7 +1969,7 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
 // ☁️ 웹판: PC 파일로 여는 기본판·AI판과 저장 공간을 나눠요 (같은 PC에서 열어도 서로 섞이지 않게)
 const WEB_BUILD = true;
 // 웹판 버전: 고쳐서 배포할 때마다 바꿈 → 오래 열어 둔 창(알림판 등)이 새 버전을 알아채고 저절로 새로고침
-const BUILD = '2027-01-01a';
+const BUILD = '2027-01-01b';
 const KEY = 'allthat-web-v1';
 const PREF = 'allthat-web-pref';
 let state = { messages: [], events: [] };
@@ -5839,6 +5948,8 @@ document.getElementById('btnRestore').onclick = () => document.getElementById('f
 document.getElementById('fileRestore').onchange = e => { if (e.target.files[0]) restore(e.target.files[0]); e.target.value = ''; };
 document.getElementById('btnIcs').onclick = exportIcs;
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.tab; setPref({ tab }); render(); });
+// 📱 휴대폰: 아래 메뉴를 누르면 그 화면의 맨 위부터 보여 줌
+document.addEventListener('click', e => { if (e.target.closest('.tabs .tab') && window.matchMedia('(max-width:700px)').matches) window.scrollTo(0, 0); });
 // 작은 넣기 창: 바깥을 누르거나 다른 창을 열면 닫기, "일정 찾기"를 누르면 닫고 결과를 보여줌
 const pops = [...document.querySelectorAll('details.pop')];
 pops.forEach(d => d.addEventListener('toggle', () => { if (d.open) pops.forEach(o => { if (o !== d) o.open = false; }); if (d.open && d.id === 'popPaste') setTimeout(() => document.getElementById('input').focus(), 0); }));
@@ -7564,8 +7675,24 @@ if (nOn()) {
 
 /* ===================== ☁️ 클라우드 연결 다리 (cloud.js가 씀) =====================
    cloud.js는 이 다리로만 일정을 읽고 고쳐요. 메시지 원문은 건네지 않아요. */
+// 🔒 잠금: 주인 계정으로 로그인하면 풀고, 로그아웃하거나 다른 계정이면 잠가요 (실제 일정은 firestore.rules 가 서버에서 지킴)
+const LOCKK = 'allthat-web-unlocked';
+function setLock(on) {
+  if (DEMO) return;
+  try { on ? localStorage.removeItem(LOCKK) : localStorage.setItem(LOCKK, '1'); } catch (e) {}
+  if (on) document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  const was = document.documentElement.classList.contains('locked');
+  document.documentElement.classList.toggle('locked', on);
+  if (was && !on) render();
+}
+function lockMsg(m) { document.getElementById('lockMsg').textContent = m; }
+if (BOARD) { document.getElementById('lockText').textContent = '먼저 웹판 창에서 로그인해 주세요.'; document.getElementById('lockBtn').hidden = true; document.getElementById('lockBtn').style.display = 'none'; }
+document.getElementById('lockBtn').addEventListener('click', () => { if (window.allthatCloud) window.allthatCloud.signIn(); else lockMsg('로그인 준비 중이에요. 잠시 뒤 다시 눌러 주세요.'); });
+// 다른 창(알림판 등)에서도 함께 잠그고 풀기
+window.addEventListener('storage', e => { if (!DEMO && (e.key === LOCKK || e.key === null)) { let ok = false; try { ok = localStorage.getItem(LOCKK) === '1'; } catch (x) {} document.documentElement.classList.toggle('locked', !ok); if (ok) render(); } });
 window.allthatBridge = {
   demo: DEMO || BOARD,
+  lock: setLock, lockMsg,
   mask: s => aiMask(s),
   toast: m => toast(m),
   events: () => state.events,
@@ -7627,8 +7754,8 @@ document.getElementById('cloudBtn').addEventListener('click', async () => {
   await C.signOut(clear); toast(clear ? '로그아웃하고 이 브라우저의 내용을 지웠어요.' : '로그아웃했어요.');
 });
 </script>
-<script src="install.js?v=2027-01-01a"></script>
-<script src="firebase-config.js?v=2027-01-01a"></script>
-<script type="module" src="cloud.js?v=2027-01-01a"></script>
+<script src="install.js?v=2027-01-01b"></script>
+<script src="firebase-config.js?v=2027-01-01b"></script>
+<script type="module" src="cloud.js?v=2027-01-01b"></script>
 </body>
 </html>
