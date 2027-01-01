@@ -5,14 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>올댓메시지 웹판</title>
 <link rel="icon" href="icons/icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <meta name="theme-color" content="#ffffff">
 <script>
 // 📬 알림판 앱: 주소가 /board 이거나 휴대폰이면 「알림판」으로 설치되게 앱 정보를 바꿈
-(() => { const bd = /^\/board$/.test(location.pathname);
-  if (bd || matchMedia('(max-width:700px) and (pointer:coarse), (max-height:500px) and (pointer:coarse)').matches) {
-    document.querySelector('link[rel=manifest]').href = 'board.webmanifest'; document.querySelector('link[rel=apple-touch-icon]').href = 'icons/board-180.png';
+//    (앱 정보는 처음부터 하나만 넣음 — 나중에 바꾸면 브라우저가 앞의 것으로 설치할 수 있음)
+// 📱 휴대폰인지: 너비만 보면 「데스크톱 사이트」가 켜진 휴대폰을 PC로 착각함 → 손가락으로 쓰는 화면인지 + 실제 화면 크기·모양도 봄
+window.PHONE_MQ = matchMedia('(max-width:700px) and (pointer:coarse), (max-height:500px) and (pointer:coarse)');
+window.IS_PHONE = (() => { const a = Math.min(screen.width, screen.height), b = Math.max(screen.width, screen.height), u = navigator.userAgent;
+  if (/iPhone|iPod/.test(u) || PHONE_MQ.matches) return true;
+  return !/Windows|CrOS/.test(u) && navigator.maxTouchPoints > 0 && matchMedia('(pointer:coarse)').matches && (a <= 600 || b / a > 1.85); })();
+(() => { const bd = /^\/board$/.test(location.pathname), ph = IS_PHONE || /Android|iPhone|iPad|iPod/.test(navigator.userAgent);
+  // ☀️ 알림판과 휴대폰은 늘 밝은 화면 (휴대폰이 어두운 화면이어도)
+  if (bd || IS_PHONE || /^#board/.test(location.hash)) { document.documentElement.dataset.theme = 'light'; document.documentElement.style.colorScheme = 'only light'; }
+  const l = document.createElement('link'); l.rel = 'manifest'; l.href = bd || ph ? 'board.webmanifest' : 'manifest.webmanifest'; document.head.appendChild(l);
+  if (bd || ph) {
+    document.querySelector('link[rel=apple-touch-icon]').href = 'icons/board-180.png';
     const m = document.createElement('meta'); m.name = 'apple-mobile-web-app-title'; m.content = '알림판'; document.head.appendChild(m);
   }
   if (bd) document.title = '올댓메시지 알림판'; })();
@@ -1737,7 +1745,7 @@ body.phone-full #tabHome{display:flex}
 /* 🔒 잠금 화면: 주인 선생님 계정으로 로그인하기 전에는 아무것도 보이지 않게 */
 #lockScreen{display:none}
 html.locked body{padding:0!important;overflow:hidden}
-html.locked body>*:not(#lockScreen):not(#toast),html.locked body>#boardRoot{display:none!important}
+html.locked body>*:not(#lockScreen):not(#toast):not(#instDlg),html.locked body>#boardRoot{display:none!important}
 html.locked body>#lockScreen{display:flex!important;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;padding:20px;background:var(--panel2,#f7f7f5)}
 .lock-box{width:min(380px,100%);box-sizing:border-box;text-align:center;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:30px 24px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
 .lock-ico{font-size:44px;line-height:1.2}
@@ -1747,6 +1755,19 @@ html.locked body>#lockScreen{display:flex!important;position:fixed;inset:0;z-ind
 #lockMsg{margin:14px 0 0;color:#c2410c;font-weight:600}
 #lockMsg:empty{display:none}
 </style>
+<script>
+// 📱 「데스크톱 사이트」가 켜져 화면이 넓게(글씨가 작게) 잡힌 휴대폰: 그만큼 키우고, 너비 기준도 함께 맞춤
+if (IS_PHONE) (() => {
+  const st = [...document.querySelectorAll('style')].map(el => [el, el.textContent]); let last = 1;
+  const fit = () => {
+    const port = innerWidth <= innerHeight, a = Math.min(screen.width, screen.height), b = Math.max(screen.width, screen.height);
+    const real = port ? (a <= 600 ? a : 412) : (a <= 600 ? b : 880), z = innerWidth > real * 1.25 ? Math.round(innerWidth / real * 100) / 100 : 1;
+    if (z === last) return; last = z; document.documentElement.style.zoom = z === 1 ? '' : z;
+    st.forEach(([el, css]) => { el.textContent = z === 1 ? css : css.replace(/\((max|min)-width:\s*(\d+)px\)/g, (m, k, n) => `(${k}-width:${Math.round(n * z)}px)`).replace(/(\d+(?:\.\d+)?)(d?v[hw])\b/g, (m, n, u) => (n / z).toFixed(3) + u); });
+  };
+  fit(); addEventListener('resize', fit);
+})();
+</script>
 <script>
 // 🔒 화면을 그리기 전에 먼저 잠금: 데모가 아니고, 이 브라우저에서 주인 계정으로 로그인해 있지 않으면
 (() => { let ok = false; try { ok = localStorage.getItem('allthat-web-unlocked') === '1'; } catch (e) {}
@@ -1760,6 +1781,7 @@ html.locked body>#lockScreen{display:flex!important;position:fixed;inset:0;z-ind
   <p id="lockText">주인 선생님만 쓰는 웹판이에요.<br>선생님 구글 계정으로 로그인해 주세요.</p>
   <button class="btn primary" type="button" id="lockBtn">🔑 Google 로그인</button>
   <p id="lockMsg" role="status"></p>
+  <button class="btn" type="button" data-install="board" hidden>📬 알림판 설치</button>
 </div></div>
 <header>
   <div class="brand">
@@ -1771,9 +1793,9 @@ html.locked body>#lockScreen{display:flex!important;position:fixed;inset:0;z-ind
       <div class="pop-body ver-body">
         <h2>올댓메시지 웹판 v0.2</h2>
         <p class="muted small-text">업데이트 2027. 1. 1. · 기본판 v2.6을 합침</p>
-        <h3>1월 1일 · 🔒 나만 쓰기 · 📱 휴대폰 화면 · 📥 앱으로 설치</h3>
+        <h3>1월 1~2일 · 🔒 나만 쓰기 · 📱 휴대폰 화면 · 📥 앱으로 설치</h3>
         <ul>
-          <li>📬 휴대폰으로 열면 <b>알림판 모양</b>이 첫 화면이에요. 아래 단추로 알림판·달력·일정 추가를 쓰고, 나머지는 「☰ 전체」에 있어요.</li>
+          <li>📬 휴대폰으로 열면 <b>알림판 모양</b>이 첫 화면이에요(늘 밝은 화면). 아래 단추로 알림판·달력·일정 추가를 쓰고, 나머지는 「☰ 전체」에 있어요.</li>
           <li>📬 <b>「알림판 설치」</b>를 누르면 알림판만 따로 앱이 돼요. 바탕화면·홈 화면의 파란 「알림판」 아이콘을 누르면 알림판이 바로 열려요.</li>
           <li>🔒 이제 <b>주인 선생님 구글 계정</b>으로 로그인해야 웹판이 열려요. 다른 계정은 화면도 클라우드도 막혀요. (데모는 예시만 보여요)</li>
           <li>🛡 구글의 「앱 확인」에 웹판을 등록해, 막혔던 <b>로그인 Gemini 다듬기</b>가 다시 되게 했어요.</li>
@@ -2043,21 +2065,21 @@ html.locked body>#lockScreen{display:flex!important;position:fixed;inset:0;z-ind
 // ☁️ 웹판: PC 파일로 여는 기본판·AI판과 저장 공간을 나눠요 (같은 PC에서 열어도 서로 섞이지 않게)
 const WEB_BUILD = true;
 // 웹판 버전: 고쳐서 배포할 때마다 바꿈 → 오래 열어 둔 창(알림판 등)이 새 버전을 알아채고 저절로 새로고침
-const BUILD = '2027-01-01e';
+const BUILD = '2027-01-02a';
 const KEY = 'allthat-web-v1';
 const PREF = 'allthat-web-pref';
 let state = { messages: [], events: [] };
 let storageOk = true;
-const PHONE_MQ = window.matchMedia('(max-width:700px) and (pointer:coarse), (max-height:500px) and (pointer:coarse)');
+const isPhone = () => IS_PHONE || PHONE_MQ.matches;
 const BOARD_APP = /^\/board$/.test(location.pathname);   // 📬 따로 설치한 알림판 앱 (주소 /board)
-const BOARD = /^#board/.test(location.hash) || (BOARD_APP && !PHONE_MQ.matches);   // 📬 일정 알림판 모드 (작은 창) · 휴대폰은 첫 화면이 알림판이라 아래 phoneView로
+const BOARD = !isPhone() && (/^#board/.test(location.hash) || BOARD_APP);   // 📬 일정 알림판 모드 (작은 창) · 휴대폰은 첫 화면이 알림판이라 아래 phoneView로
 // 🤖 AI판: 파일 이름에 「AI판」이 있으면 Gemini 도움을 켬 (원래 올댓메시지는 외부 연결 없음 그대로)
 const AI_BUILD = WEB_BUILD || (() => { try { return /AI판/.test(decodeURIComponent(location.pathname)) || /[?&]ai=1/.test(location.search); } catch (e) { return false; } })();
 let boardReady = false;
 // 📱 휴대폰: 첫 화면을 알림판 모양으로 (board: 알림판 · cal: 달력 · full: 예전 전체 화면)
 let phoneView = 'board', phoneReady = false, phMissOpen = false, phY = 0, phM = 0, phSel = '';
-const phoneHome = () => !BOARD && PHONE_MQ.matches && phoneView !== 'full';
-function phoneClass() { if (BOARD) return; const h = phoneHome(), c = document.body.classList; c.toggle('board-mode', h); c.toggle('phone-mode', h); c.toggle('phone-full', PHONE_MQ.matches && phoneView === 'full'); }
+const phoneHome = () => !BOARD && isPhone() && phoneView !== 'full';
+function phoneClass() { if (BOARD) return; const h = phoneHome(), c = document.body.classList; c.toggle('board-mode', h); c.toggle('phone-mode', h); c.toggle('phone-full', isPhone() && phoneView === 'full'); }
 phoneClass();
 // 🎬 데모 모드 (주소에 ?demo=1): 꾸며 낸 예시 데이터만 보여 주고, 아무것도 저장하거나 밖으로 보내지 않음
 const DEMO = (() => { try { return /[?&]demo=1(?:&|$)/.test(location.search); } catch (e) { return false; } })();
@@ -6031,7 +6053,7 @@ document.getElementById('fileRestore').onchange = e => { if (e.target.files[0]) 
 document.getElementById('btnIcs').onclick = exportIcs;
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.tab; setPref({ tab }); render(); });
 // 📱 휴대폰: 아래 메뉴를 누르면 그 화면의 맨 위부터 보여 줌
-document.addEventListener('click', e => { if (e.target.closest('.tabs .tab') && window.matchMedia('(max-width:700px)').matches) window.scrollTo(0, 0); });
+document.addEventListener('click', e => { if (e.target.closest('.tabs .tab') && (IS_PHONE || window.matchMedia('(max-width:700px)').matches)) window.scrollTo(0, 0); });
 // 작은 넣기 창: 바깥을 누르거나 다른 창을 열면 닫기, "일정 찾기"를 누르면 닫고 결과를 보여줌
 const pops = [...document.querySelectorAll('details.pop')];
 pops.forEach(d => d.addEventListener('toggle', () => { if (d.open) pops.forEach(o => { if (o !== d) o.open = false; }); if (d.open && d.id === 'popPaste') setTimeout(() => document.getElementById('input').focus(), 0); }));
@@ -6317,7 +6339,7 @@ document.addEventListener('click', e => {
     return;
   }
   const md = e.target.closest('[data-mday]');
-  if (md) { const k = md.dataset.mday; if (window.matchMedia('(max-width:900px)').matches) setPref({ calOpen: false }); jumpToDay(k); }
+  if (md) { const k = md.dataset.mday; if (IS_PHONE || window.matchMedia('(max-width:900px)').matches) setPref({ calOpen: false }); jumpToDay(k); }
 });
 document.addEventListener('click', e => {
   const cell = e.target.closest('.cal > [data-day]');
@@ -6555,7 +6577,7 @@ if (!getPref().dayFix1) {
 }
 if (acadResetSnap) toast(`예전 학사일정 ${JSON.parse(acadResetSnap).length}개를 지웠어요. 이제 올린 파일에서만 학사일정을 가져와요.`, '되돌리기', () => { state.academic = JSON.parse(acadResetSnap); save(); render(); toast('되돌렸어요.'); });
 // 연결된 폴더가 있으면 열 때마다 새 메시지 확인 (쿨메신저 → 카톡 순서로)
-if (fsSupported) (async () => {
+if (fsSupported && !DEMO) (async () => {   // 데모에서는 선생님 PC의 진짜 폴더를 읽지 않음
   try { const h = await idb.get('coolDir'); if (h) { coolDir = h; renderCool(); await coolScan(false); } } catch (e) {}
   try { const h = await idb.get('kkDir'); if (h) { kkDir = h; renderKk(); await kkScan(false); } } catch (e) {}
   if (BOARD) bdPermCheck();
@@ -7718,7 +7740,7 @@ function phoneGo(v) {
 if (!BOARD) {
   if (history.state && history.state.ph) history.replaceState(null, '');
   phoneReady = true; phoneClass(); if (phoneHome()) render();
-  window.addEventListener('popstate', ev => { if (PHONE_MQ.matches) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); phoneShow((ev.state && ev.state.ph) || 'board'); } });
+  window.addEventListener('popstate', ev => { if (isPhone()) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); phoneShow((ev.state && ev.state.ph) || 'board'); } });
   PHONE_MQ.addEventListener('change', () => { phoneClass(); render(); });
   setInterval(() => { if (phoneHome() && !document.hidden) render(); }, 30000);   // 「다음 일정」「지금」 시각
   document.addEventListener('visibilitychange', () => { if (phoneHome() && !document.hidden) render(); });
@@ -7913,8 +7935,8 @@ document.getElementById('cloudBtn').addEventListener('click', async () => {
   await C.signOut(clear); toast(clear ? '로그아웃하고 이 브라우저의 내용을 지웠어요.' : '로그아웃했어요.');
 });
 </script>
-<script src="install.js?v=2027-01-01e"></script>
-<script src="firebase-config.js?v=2027-01-01e"></script>
-<script type="module" src="cloud.js?v=2027-01-01e"></script>
+<script src="install.js?v=2027-01-02a"></script>
+<script src="firebase-config.js?v=2027-01-02a"></script>
+<script type="module" src="cloud.js?v=2027-01-02a"></script>
 </body>
 </html>

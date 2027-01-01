@@ -42,5 +42,17 @@
         }
       ]
     }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://allthat-message.web.app/manifest.webmanifest",
+      "id": "https://allthat-message.web.app/app.html"
+    },
+    {
+      "platform": "webapp",
+      "url": "https://allthat-message.web.app/board.webmanifest",
+      "id": "https://allthat-message.web.app/board"
+    }
   ]
 }
