@@ -1705,6 +1705,7 @@ html.locked body>#lockScreen{display:flex!important;position:fixed;inset:0;z-ind
         <h3>1월 1일 · 🔒 나만 쓰기 · 📱 휴대폰 화면 · 📥 앱으로 설치</h3>
         <ul>
           <li>🔒 이제 <b>주인 선생님 구글 계정</b>으로 로그인해야 웹판이 열려요. 다른 계정은 화면도 클라우드도 막혀요. (데모는 예시만 보여요)</li>
+          <li>🛡 구글의 「앱 확인」에 웹판을 등록해, 막혔던 <b>로그인 Gemini 다듬기</b>가 다시 되게 했어요.</li>
           <li>📱 휴대폰에서는 탭이 <b>화면 아래 메뉴</b>로 바뀌고, 위쪽 단추가 한 줄에 다 보여요. 일정 추가·수정 창은 화면에 꽉 차게 열려요. (PC 화면은 그대로예요)</li>
           <li>🖥 PC에서 위쪽 <b>「바탕화면에 설치」</b>를 누르면 바탕화면에 📬 바로가기가 생기고, 주소창 없는 창으로 열려요. (크롬·엣지)</li>
           <li>📱 휴대폰에서는 <b>「앱 설치」</b>를 누르면 홈 화면에 아이콘이 생겨요. 아이폰은 넣는 방법을 알려 줘요.</li>
@@ -1969,7 +1970,7 @@ html.locked body>#lockScreen{display:flex!important;position:fixed;inset:0;z-ind
 // ☁️ 웹판: PC 파일로 여는 기본판·AI판과 저장 공간을 나눠요 (같은 PC에서 열어도 서로 섞이지 않게)
 const WEB_BUILD = true;
 // 웹판 버전: 고쳐서 배포할 때마다 바꿈 → 오래 열어 둔 창(알림판 등)이 새 버전을 알아채고 저절로 새로고침
-const BUILD = '2027-01-01b';
+const BUILD = '2027-01-01c';
 const KEY = 'allthat-web-v1';
 const PREF = 'allthat-web-pref';
 let state = { messages: [], events: [] };
@@ -6587,6 +6588,7 @@ async function aiCallLogin(prompt, opt, c) {
       if (/\b404\b|not found|is not supported|no longer available|^timeout$/i.test(m) && mi < list.length - 1) { model = list[++mi]; th = thOf(model); continue; }
       if (/^timeout$/.test(m)) throw new Error('busy');
       if (/\b429\b|quota|RESOURCE_EXHAUSTED/i.test(m)) throw new Error(/per\s*day|PerDay|daily/i.test(m) ? 'daily' : 'rate');
+      if (/app ?check/i.test(m)) { console.error(er); throw new Error('appcheck'); }   // 🛡 앱 확인 표가 없거나 틀림
       if (/api-not-enabled|API_NOT_ENABLED|has not been used|is disabled|SERVICE_DISABLED|\b403\b|PERMISSION_DENIED/i.test(m)) throw new Error('noai');
       if (/nologin/.test(m)) throw new Error('nokey');
       if (/\b5\d\d\b|unavailable|overloaded/i.test(m)) throw new Error('busy');
@@ -6786,6 +6788,7 @@ async function aiRun(onlyIds) {
         const m = String(er.message || er);
         if (m === 'daily') { fatal = '오늘 쓸 수 있는 Gemini 양을 다 썼어요. 내일 「다듬기 시작」을 누르면 이어서 해요.'; return null; }
         if (m === 'badkey' || m === 'nokey') { fatal = aiCfg().key ? 'API 키가 맞지 않아요. ⚙ 설정에서 키를 확인해 주세요.' : '구글 로그인이 풀렸어요. 위쪽 「🔑 Google 로그인」을 다시 눌러 주세요.'; return null; }
+        if (m === 'appcheck') { fatal = '구글이 이 웹판을 확인하지 못해 다듬기를 막았어요. 새로고침해서 다시 해 보고, 계속 안 되면 ⚙ 설정에 키를 넣어 쓸 수 있어요.'; return null; }
         if (m === 'noai') { fatal = '구글 로그인으로 다듬기가 아직 켜지지 않았어요 (Firebase → AI Logic 시작하기). 그동안은 ⚙ 설정에 키를 넣어 쓸 수 있어요.'; return null; }
         if (m === 'parse' && batch.length > 1) {   // 답이 너무 길어 잘림 → 반씩
           const h = Math.ceil(batch.length / 2), a = await send(batch.slice(0, h)); if (fatal) return null;
@@ -7754,8 +7757,8 @@ document.getElementById('cloudBtn').addEventListener('click', async () => {
   await C.signOut(clear); toast(clear ? '로그아웃하고 이 브라우저의 내용을 지웠어요.' : '로그아웃했어요.');
 });
 </script>
-<script src="install.js?v=2027-01-01b"></script>
-<script src="firebase-config.js?v=2027-01-01b"></script>
-<script type="module" src="cloud.js?v=2027-01-01b"></script>
+<script src="install.js?v=2027-01-01c"></script>
+<script src="firebase-config.js?v=2027-01-01c"></script>
+<script type="module" src="cloud.js?v=2027-01-01c"></script>
 </body>
 </html>

@@ -52,7 +52,16 @@ else start().catch(e => { console.error(e); B.cloudUi('err', '클라우드 도�
 async function start() {
   const [{ initializeApp }, A, F] = await Promise.all([
     import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')]);
-  const app = initializeApp(CFG), auth = A.getAuth(app), db = F.getFirestore(app);
+  const app = initializeApp(CFG);
+  // 🛡 앱 확인(App Check): 「이 주소의 웹판이 맞다」는 표를 받아 Gemini를 부를 때 함께 보냄 (화면에 아무것도 안 나옴)
+  //    일정 동기화는 이것이 안 돼도 그대로 됨
+  if (window.ALLTHAT_APPCHECK_KEY) {
+    try {
+      const C = await import(SDK + 'firebase-app-check.js');
+      C.initializeAppCheck(app, { provider: new C.ReCaptchaEnterpriseProvider(window.ALLTHAT_APPCHECK_KEY), isTokenAutoRefreshEnabled: true });
+    } catch (e) { console.error('앱 확인을 시작하지 못했어요', e); }
+  }
+  const auth = A.getAuth(app), db = F.getFirestore(app);
   let user = null, unsub = null, ready = false, timer = null, busy = false, again = false;
   const col = () => F.collection(db, 'users', user.uid, 'events');
   const goneCol = () => F.collection(db, 'users', user.uid, 'gone');
