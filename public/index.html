@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>올댓메시지</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="쿨메신저·카톡 속 일정을 한곳에 — 초등 교사용 메시지 정리 도우미 (기본판 · 웹판)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📬</text></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
@@ -148,7 +151,7 @@ footer{text-align:center;font-size:12.5px;color:var(--faint);margin-top:22px}
           <li><span class="i">🐙</span><div><b>GitHub에 코드 공개</b><span>해커톤 제출용 저장소 · 키·개인정보는 코드에 넣지 않아요.</span></div></li>
           <li><span class="i">🎬</span><div><b>데모 모드</b><span>발표 때는 꾸며 낸 예시 데이터로만 보여 줘요.</span></div></li>
         </ul>
-        <div class="btns"><a class="btn pri" href="app.html">☁️ 웹판 열기</a><a class="btn" href="app.html?demo=1">🎬 데모로 보기</a><button class="btn" type="button" data-board>📬 알림판 열기</button><a class="btn" data-repo href="#">🐙 GitHub 저장소</a></div>
+        <div class="btns"><a class="btn pri" href="app.html">☁️ 웹판 열기</a><button class="btn" type="button" data-install hidden>📥 앱 설치</button><a class="btn" href="app.html?demo=1">🎬 데모로 보기</a><button class="btn" type="button" data-board>📬 알림판 열기</button><a class="btn" data-repo href="#">🐙 GitHub 저장소</a></div>
         <p class="note">🔑 구글로 로그인하면 Gemini 키 없이 다듬기를 써요. 키를 넣어 쓰고 싶으면 각자 브라우저에서 넣어요(코드에는 키가 없어요). 보낼 때 학생·학부모 이름과 전화번호는 ○○○로 가려요.</p>
       </div>
       <div class="card"><h3 style="margin-top:0">로그인 화면 (미리보기)</h3>
@@ -245,4 +248,5 @@ if (location.protocol.startsWith('http') && !/localhost|127\.0\.0\.1/.test(locat
 showTab(firstTab(), false);
 renderWeb();
 </script>
+<script src="install.js?v=2027-01-01a"></script>
 </body></html>

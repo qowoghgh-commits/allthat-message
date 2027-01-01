@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>올댓메시지 웹판</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
 <style>
@@ -1587,10 +1591,15 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
     <div class="titles"><h1><a href="#" id="homeLink" title="처음 화면으로 (새로고침)">올댓메시지</a></h1><span class="sub">쿨메신저·카톡 속 일정을 한곳에</span></div><span class="badge" id="webBadge" title="메시지 원문은 이 브라우저에만 남아요. 클라우드에는 일정·요약만 올려요.">☁️ 웹판 · 원문은 이 브라우저에만</span><button type="button" class="cloud-btn off" id="cloudBtn" hidden></button>
     <!-- 버전·업데이트 날짜: 고칠 때마다 summary의 버전·날짜와 아래 목록만 바꾸면 됨 -->
     <details class="pop verpop" id="popVer">
-      <summary class="verchip" title="버전 · 이번에 바뀐 점 보기">웹판 v0.2<span class="vd"> · 12.17</span></summary>
+      <summary class="verchip" title="버전 · 이번에 바뀐 점 보기">웹판 v0.2<span class="vd"> · 1.1</span></summary>
       <div class="pop-body ver-body">
         <h2>올댓메시지 웹판 v0.2</h2>
-        <p class="muted small-text">업데이트 2026. 12. 17. · 기본판 v2.6을 합침</p>
+        <p class="muted small-text">업데이트 2027. 1. 1. · 기본판 v2.6을 합침</p>
+        <h3>1월 1일 · 📥 앱으로 설치</h3>
+        <ul>
+          <li>🖥 PC에서 위쪽 <b>「바탕화면에 설치」</b>를 누르면 바탕화면에 📬 바로가기가 생기고, 주소창 없는 창으로 열려요. (크롬·엣지)</li>
+          <li>📱 휴대폰에서는 <b>「앱 설치」</b>를 누르면 홈 화면에 아이콘이 생겨요. 아이폰은 넣는 방법을 알려 줘요.</li>
+        </ul>
         <h3>12월 17일 · ⚡ 쪽지가 오면 바로</h3>
         <ul>
           <li>⚡ 쿨메신저에 쪽지가 오면 <b>몇 초 안에</b> 웹판에 들어와요. PC 도우미가 쿨메신저 쪽지 파일이 바뀌는 순간 다시 읽고, 웹판은 10초마다 「쿨메_자동.json」이 바뀌었는지만 살펴봐요. (.xls 저장·파일 선택은 안 해도 돼요)</li>
@@ -1734,6 +1743,7 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
     </details>
     <button class="hbtn outline" id="btnNewEv">+ 일정 추가</button>
     <button class="hbtn" id="btnBoard" type="button" title="작은 창으로 급한 마감·오늘·다음 일정을 띄워 둬요">📬 알림판</button>
+    <button class="hbtn" type="button" data-install hidden>📥 앱 설치</button>
     <!-- 설정: 알림 · 날씨 · 넣기 설정 · 백업을 한 창에 -->
     <details class="pop" id="popCfg">
       <summary class="hbtn" title="알림·날씨·넣기 설정·백업"><span id="bellIco">🔕</span> 설정<span id="bkDot" class="bk-dot" hidden title="백업한 지 한 달이 넘었어요 · 설정 → 💾 백업 저장">●</span></summary>
@@ -1850,7 +1860,7 @@ body.board-mode #nBanner{left:8px;right:8px;width:auto;bottom:8px}
 // ☁️ 웹판: PC 파일로 여는 기본판·AI판과 저장 공간을 나눠요 (같은 PC에서 열어도 서로 섞이지 않게)
 const WEB_BUILD = true;
 // 웹판 버전: 고쳐서 배포할 때마다 바꿈 → 오래 열어 둔 창(알림판 등)이 새 버전을 알아채고 저절로 새로고침
-const BUILD = '2026-12-17a';
+const BUILD = '2027-01-01a';
 const KEY = 'allthat-web-v1';
 const PREF = 'allthat-web-pref';
 let state = { messages: [], events: [] };
@@ -7617,7 +7627,8 @@ document.getElementById('cloudBtn').addEventListener('click', async () => {
   await C.signOut(clear); toast(clear ? '로그아웃하고 이 브라우저의 내용을 지웠어요.' : '로그아웃했어요.');
 });
 </script>
-<script src="firebase-config.js?v=2026-12-16a"></script>
-<script type="module" src="cloud.js?v=2026-12-16a"></script>
+<script src="install.js?v=2027-01-01a"></script>
+<script src="firebase-config.js?v=2027-01-01a"></script>
+<script type="module" src="cloud.js?v=2027-01-01a"></script>
 </body>
 </html>
